@@ -1,0 +1,48 @@
+# Environment files & local secrets (NEVER commit real keys/passwords)
+.env
+.env.*
+!.env.example
+*.env
+!*.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Runtime state, bootstrap credentials & local persistent volumes
+.runtime/
+services/etl-control-plane/.runtime/
+services/rag-knowledge/.local/
+services/rag-knowledge/.implementation/
+services/fusion-orchestrator/.runtime/
+evals/reports/
+!evals/reports/.gitkeep
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node / Frontend
+node_modules/
+dist/
+.pnpm-store/
+*.local
+
+# Scratch, IDE, OS
+.scratch/
+.worktrees/
+.DS_Store
+Thumbs.db
+*.log
+*.sqlite
+*.sqlite3
+*.db
