@@ -1,0 +1,331 @@
+name: managed-etl-agent-rag
+
+networks:
+  etl-internal:
+    driver: bridge
+  rag-internal:
+    driver: bridge
+  obs-internal:
+    driver: bridge
+  fusion-edge:
+    driver: bridge
+
+services:
+  # ===========================================================================
+  # 1. Managed ETL Control Plane (services/etl-control-plane — ZERO INTRUSION)
+  # ===========================================================================
+  etl-postgres:
+    image: postgres:17.6-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: etl
+      POSTGRES_DB: etl_control
+      POSTGRES_PASSWORD: ${ETL_POSTGRES_PASSWORD:?Run python scripts/init_fusion_env.py first}
+    volumes:
+      - etl_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U etl -d etl_control"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks:
+      - etl-internal
+
+  etl-redis:
+    image: redis:7.4.5-alpine
+    restart: unless-stopped
+    environment:
+      ETL_REDIS_PASSWORD: ${ETL_REDIS_PASSWORD:?Run python scripts/init_fusion_env.py first}
+    command:
+      - redis-server
+      - --appendonly
+      - "yes"
+      - --requirepass
+      - ${ETL_REDIS_PASSWORD:?Run python scripts/init_fusion_env.py first}
+    volumes:
+      - etl_redis_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=\"$$ETL_REDIS_PASSWORD\" redis-cli ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks:
+      - etl-internal
+
+  etl-api:
+    build: ./services/etl-control-plane/backend
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql+psycopg://etl:${ETL_POSTGRES_PASSWORD}@etl-postgres:5432/etl_control
+      REDIS_URL: redis://:${ETL_REDIS_PASSWORD:?Run python scripts/init_fusion_env.py first}@etl-redis:6379/0
+      BOOTSTRAP_DIR: /run/identity
+      COOKIE_SECURE: ${ETL_COOKIE_SECURE:-false}
+      EVIDENCE_SIGNING_KEY: ${ETL_EVIDENCE_SIGNING_KEY:?Run python scripts/init_fusion_env.py first}
+      SECRET_PROFILE: encrypted
+      SECRET_MASTER_KEY: ${ETL_SECRET_MASTER_KEY:?Run python scripts/init_fusion_env.py first}
+      CONNECTOR_RESOURCES_FILE: /run/identity/connectors/resources.json
+      DESIGN_MODEL_BASE_URL: ${DESIGN_MODEL_BASE_URL-}
+      DESIGN_MODEL_API_KEY: ${DESIGN_MODEL_API_KEY-}
+      DESIGN_MODEL_NAME: ${DESIGN_MODEL_NAME-}
+      DESIGN_MODEL_PROFILES_JSON: ${DESIGN_MODEL_PROFILES_JSON-}
+      ETL_DESIGN_PRIMARY_KEY: ${ETL_DESIGN_PRIMARY_KEY-}
+      ETL_DESIGN_SECONDARY_KEY: ${ETL_DESIGN_SECONDARY_KEY-}
+    volumes:
+      - ./.runtime/etl:/run/identity
+    ports:
+      - "127.0.0.1:${ETL_API_PORT:-8000}:8000"
+    depends_on:
+      etl-postgres:
+        condition: service_healthy
+      etl-redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health')"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks:
+      etl-internal:
+        # Preserves unmodified services/etl-control-plane/frontend/nginx.conf proxy_pass http://api:8000
+        aliases:
+          - api
+      fusion-edge: {}
+
+  etl-web:
+    build: ./services/etl-control-plane/frontend
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${ETL_WEB_PORT:-8080}:80"
+    depends_on:
+      etl-api:
+        condition: service_healthy
+    networks:
+      - etl-internal
+
+  # ===========================================================================
+  # 2. RAG Knowledge Service (services/rag-knowledge — Multi-Tenant Adapted)
+  # ===========================================================================
+  rag-postgres:
+    platform: linux/amd64
+    restart: unless-stopped
+    build:
+      context: ./services/rag-knowledge/infra/postgres
+      dockerfile: Dockerfile
+    command:
+      - postgres
+      - -c
+      - shared_preload_libraries=pg_search
+      - -c
+      - shared_buffers=128MB
+      - -c
+      - max_connections=60
+    environment:
+      POSTGRES_DB: ${RAG_POSTGRES_DB:-knowledge}
+      POSTGRES_USER: ${RAG_POSTGRES_USER:-knowledge}
+      POSTGRES_PASSWORD: ${RAG_POSTGRES_PASSWORD:?Run python scripts/init_fusion_env.py first}
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256 --auth-local=trust
+    ports:
+      - "127.0.0.1:${RAG_PG_PORT:-55432}:5432"
+    volumes:
+      - rag_postgres_data:/var/lib/postgresql/data
+    shm_size: 256mb
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks:
+      - rag-internal
+
+  rag-api:
+    build:
+      context: ./services
+      dockerfile: rag-knowledge/Dockerfile.api
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://${RAG_POSTGRES_USER:-knowledge}:${RAG_POSTGRES_PASSWORD}@rag-postgres:5432/${RAG_POSTGRES_DB:-knowledge}
+      JWT_SECRET: ${RAG_JWT_SECRET:?Run python scripts/init_fusion_env.py first}
+      MANAGED_KNOWLEDGE_TOKEN: ${MANAGED_KNOWLEDGE_TOKEN:?Run python scripts/init_fusion_env.py first}
+      MANAGED_KNOWLEDGE_STORAGE: postgres
+      MODEL_ENDPOINT_ALLOWLIST: ${RAG_MODEL_ENDPOINT_ALLOWLIST:-http://rag-embedding:80/v1/embeddings}
+      EMBEDDING_BASE_URL: ${RAG_EMBEDDING_BASE_URL-}
+      EMBEDDING_MODEL: ${RAG_EMBEDDING_MODEL-}
+      EMBEDDING_API_KEY: ${RAG_EMBEDDING_API_KEY-}
+      EMBEDDING_DIMENSION: ${RAG_EMBEDDING_DIMENSION:-1024}
+      RERANK_BASE_URL: ${RAG_RERANK_BASE_URL-}
+      RERANK_MODEL: ${RAG_RERANK_MODEL-}
+      RERANK_API_KEY: ${RAG_RERANK_API_KEY-}
+    ports:
+      - "127.0.0.1:${RAG_API_PORT:-18000}:8000"
+    depends_on:
+      rag-postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health')"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks:
+      - rag-internal
+      - fusion-edge
+
+  rag-web:
+    build:
+      context: ./services/rag-knowledge
+      dockerfile: Dockerfile.web
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${RAG_WEB_PORT:-15173}:80"
+    depends_on:
+      rag-api:
+        condition: service_healthy
+    networks:
+      - rag-internal
+
+  rag-embedding:
+    profiles: ["embedding"]
+    restart: unless-stopped
+    image: ghcr.io/huggingface/text-embeddings-inference:cpu-1.8@sha256:8de25e75ce39617f17f2f6c77d60a4f75b65e779ed5005420eb1400072a15c1c
+    pull_policy: ${RAG_EMBEDDING_PULL_POLICY:-if_not_present}
+    ports:
+      - "127.0.0.1:${RAG_EMBEDDING_PORT:-18081}:80"
+    environment:
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      OMP_NUM_THREADS: "4"
+      MKL_NUM_THREADS: "4"
+      RAYON_NUM_THREADS: "4"
+    volumes:
+      - type: bind
+        source: ${BGE_MODEL_PATH:-./.runtime/bge-m3}
+        target: /model
+        read_only: true
+      - type: bind
+        source: ./services/rag-knowledge/infra/embedding/sentence_bert_config.json
+        target: /model/sentence_bert_config.json
+        read_only: true
+    command:
+      - --model-id
+      - /model
+      - --hostname
+      - 0.0.0.0
+      - --pooling
+      - cls
+      - --dtype
+      - float32
+      - --max-batch-tokens
+      - "1024"
+      - --max-batch-requests
+      - "8"
+      - --max-client-batch-size
+      - "8"
+      - --max-concurrent-requests
+      - "8"
+      - --tokenization-workers
+      - "2"
+      - --auto-truncate
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://127.0.0.1:80/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 120s
+    networks:
+      - rag-internal
+
+  # ===========================================================================
+  # 3. Fusion Orchestrator & Lightweight Workbench (services/fusion-orchestrator)
+  # ===========================================================================
+  fusion-orchestrator:
+    build:
+      context: ./services
+      dockerfile: fusion-orchestrator/Dockerfile
+    restart: unless-stopped
+    environment:
+      ETL_BASE_URL: http://etl-api:8000
+      RAG_BASE_URL: http://rag-api:8000
+      MANAGED_KNOWLEDGE_TOKEN: ${MANAGED_KNOWLEDGE_TOKEN:?Run python scripts/init_fusion_env.py first}
+      FUSION_SYNC_STATE_PATH: /run/fusion/sync_state.json
+      FUSION_GLOSSARY_DIR: /app/config/glossaries
+      FUSION_EVAL_REPORTS_DIR: /evals/reports
+      FUSION_DEFAULT_TOP_K: ${FUSION_DEFAULT_TOP_K:-8}
+      FUSION_REPAIR_TOP_K: ${FUSION_REPAIR_TOP_K:-10}
+      FUSION_MAX_REFS: ${FUSION_MAX_REFS:-12}
+      FUSION_MAX_CONTENT_CHARS: ${FUSION_MAX_CONTENT_CHARS:-1800}
+      FUSION_RAG_FAIL_OPEN_ON_TIMEOUT: ${FUSION_RAG_FAIL_OPEN_ON_TIMEOUT:-true}
+      FUSION_CATEGORY_BALANCE_ENABLED: ${FUSION_CATEGORY_BALANCE_ENABLED:-true}
+      FUSION_AUTH_CACHE_TTL_SECONDS: ${FUSION_AUTH_CACHE_TTL_SECONDS:-10}
+      LANGFUSE_ENABLED: ${LANGFUSE_ENABLED:-false}
+      LANGFUSE_HOST: ${LANGFUSE_HOST:-http://langfuse:3000}
+      LANGFUSE_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY-}
+      LANGFUSE_SECRET_KEY: ${LANGFUSE_SECRET_KEY-}
+    volumes:
+      - fusion_state_data:/run/fusion
+      - ./evals/reports:/evals/reports:ro
+    ports:
+      - "127.0.0.1:${FUSION_API_PORT:-18100}:8100"
+    depends_on:
+      etl-api:
+        condition: service_healthy
+      rag-api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import json,sys,urllib.request; d=json.loads(urllib.request.urlopen('http://127.0.0.1:8100/api/v1/health').read()); sys.exit(0 if d.get('status')=='ok' else 1)"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks:
+      - fusion-edge
+
+  # ===========================================================================
+  # 4. Optional Self-Hosted Langfuse Observability (--profile observability)
+  # ===========================================================================
+  langfuse-postgres:
+    profiles: ["observability"]
+    restart: unless-stopped
+    image: postgres:17.6-alpine
+    environment:
+      POSTGRES_USER: langfuse
+      POSTGRES_DB: langfuse
+      POSTGRES_PASSWORD: ${LANGFUSE_DB_PASSWORD:?Run python scripts/init_fusion_env.py first}
+    volumes:
+      - langfuse_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U langfuse -d langfuse"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks:
+      - obs-internal
+
+  langfuse:
+    profiles: ["observability"]
+    restart: unless-stopped
+    image: langfuse/langfuse:2
+    ports:
+      - "127.0.0.1:${LANGFUSE_PORT:-13000}:3000"
+    environment:
+      HOSTNAME: "0.0.0.0"
+      DATABASE_URL: postgresql://langfuse:${LANGFUSE_DB_PASSWORD:?Run python scripts/init_fusion_env.py first}@langfuse-postgres:5432/langfuse
+      NEXTAUTH_URL: http://127.0.0.1:${LANGFUSE_PORT:-13000}
+      NEXTAUTH_SECRET: ${LANGFUSE_NEXTAUTH_SECRET:?Run python scripts/init_fusion_env.py first}
+      SALT: ${LANGFUSE_SALT:?Run python scripts/init_fusion_env.py first}
+      TELEMETRY_ENABLED: "false"
+    depends_on:
+      langfuse-postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/api/public/health >/dev/null 2>&1 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+    networks:
+      - obs-internal
+      - fusion-edge
+
+volumes:
+  etl_postgres_data:
+  etl_redis_data:
+  rag_postgres_data:
+  fusion_state_data:
+  langfuse_postgres_data:

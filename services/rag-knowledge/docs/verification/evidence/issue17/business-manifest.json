@@ -1,0 +1,23 @@
+{
+  "business_report_sha256": "d4195aaab81836d6e13d8e1b3e3f3e648ea33c3978bcba0e7056e4d345381b28",
+  "report_source_baseline": "78a3961799f6daf2e7595da241af685b02f1e56e",
+  "report_tracked_worktree_dirty": true,
+  "runner_sha256": "04f9d55b46d81929393d950da60359c33a5a57fe0221b057cf28344646ae3c8d",
+  "trace_entries": 192,
+  "fixture_seed_rows": 69,
+  "trace_note": "Trace entries include HTTP and decoded SSE records; they are not a visit/PV metric. Fixture seed rows are separate from real HTTP requests.",
+  "screenshots": {
+    "finance-ui.png": ".local\\tmp\\issues-15-17\\issue17-business-accepted-final2.png",
+    "customer-faq-ui.png": ".local\\tmp\\issues-15-17\\issue17-business-accepted-final2-faq.png"
+  },
+  "actual_chat": {
+    "status": "unavailable",
+    "answer_quality": null,
+    "usage": null
+  },
+  "regression": {
+    "passed": 128,
+    "seconds": 448.67
+  },
+  "scope": "Disposable knowledge_t05_test; true PostgreSQL/BGE-M3, protocol-only Chat fixture. Raw report unchanged."
+}

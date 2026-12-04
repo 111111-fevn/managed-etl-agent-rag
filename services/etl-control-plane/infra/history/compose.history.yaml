@@ -1,0 +1,42 @@
+# Standalone deployment fragment: values must point to an operator-owned private network.
+services:
+  history-worker:
+    image: ${HISTORY_WORKER_IMAGE:?pin an immutable worker image}
+    container_name: ${HISTORY_WORKER_CONTAINER:?dedicated container name}
+    restart: "no"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    ipc: private
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+    # The process stays inert until the host has installed/observed the exact firewall.
+    # Directory bind is deliberate: witness/receipt updates use atomic rename.
+    entrypoint: [/bin/sh, -ec, 'while [ ! -f /run/history/armed ]; do sleep 0.2; done; exec "$$@"', history-gate]
+    command: [celery, -A, 'app.celery_app:celery', worker, -Q, managed_history, --concurrency=1, --pool=solo, --loglevel=INFO]
+    env_file:
+      - "${HISTORY_WORKER_ENV:?no signing key, fixed IP PG and Redis only}"
+    environment:
+      HISTORY_DEPLOYMENT_FILE: /run/history/deployment.json
+      HISTORY_NETWORK_RECEIPT_FILE: /run/history/receipt.json
+      HISTORY_NETWORK_WITNESS_FILE: /run/history/witness.json
+      REAL_DEPLOYMENT_MANIFEST_FILE: /run/control/deployment.json
+      REAL_NETWORK_RECEIPT_FILE: /run/control/network-receipt.json
+      REAL_NETWORK_LIVE_WITNESS_FILE: /run/control/network-witness.json
+      CONNECTOR_RESOURCES_FILE: /run/control/resource-policy.json
+    volumes:
+      - type: bind
+        source: ${HISTORY_EVIDENCE_DIR:?private host-owned evidence directory}
+        target: /run/history
+        read_only: true
+      - type: bind
+        source: ${HISTORY_CONTROL_DIR:?readonly scoped policies and provider}
+        target: /run/control
+        read_only: true
+    networks:
+      history-private:
+        ipv4_address: ${HISTORY_WORKER_IP:?fixed private IPv4}
+networks:
+  history-private:
+    external: true
+    name: ${HISTORY_NETWORK_NAME:?pre-created internal network}

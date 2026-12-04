@@ -1,0 +1,461 @@
+{
+  "format": "issue20-real-recovery/v1",
+  "real_l2_qualified": false,
+  "verified_at": "2026-11-15T02:13:14.905639+00:00",
+  "scope": "seeded historical intent; real PostgreSQL and Doris; public ASGI recovery/read routes",
+  "prerequisite_acceptance": "not executed",
+  "matrix": [
+    {
+      "scenario": "before_swap",
+      "passed": true,
+      "first_recovery": {
+        "phase": "unknown",
+        "reason": "before_state_observed_no_replay",
+        "run_status": "publication_pending",
+        "snapshot_count": 0,
+        "owner_retained": true,
+        "recovery_due": true,
+        "retain_seven_days": false
+      },
+      "final": {
+        "phase": "unknown",
+        "reason": "before_state_observed_no_replay",
+        "run_status": "publication_pending",
+        "snapshot_count": 0,
+        "owner_retained": true,
+        "recovery_due": true,
+        "retain_seven_days": false
+      },
+      "injector": null,
+      "fresh_process_requests": 4,
+      "physical_state": "before",
+      "observed_final": {
+        "stable": {
+          "physical_cluster_id": "doris-265047353",
+          "database": "etl_agent_l2",
+          "table": "issue20_6d1d378b5ca842bb8c7fed9e8f3a6b19",
+          "marker": null,
+          "partition_ids": [
+            "1794659093174"
+          ],
+          "schema": [
+            {
+              "name": "id",
+              "type": "bigint(20)",
+              "nullable": false
+            }
+          ],
+          "schema_sha256": "c3aa97a2fe3385a4ee5bf3aca243bd6420801bd40d22f48e98e7c5491de85713"
+        },
+        "shadow": {
+          "physical_cluster_id": "doris-265047353",
+          "database": "etl_agent_l2",
+          "table": "shadow_6c231fce3e906fee5e54d94acffc0edb",
+          "marker": "etl_agent_object:51b556c2-e29c-410d-9b71-06a0e6d72020",
+          "partition_ids": [
+            "1794659093181"
+          ],
+          "schema": [
+            {
+              "name": "id",
+              "type": "bigint(20)",
+              "nullable": false
+            }
+          ],
+          "schema_sha256": "c3aa97a2fe3385a4ee5bf3aca243bd6420801bd40d22f48e98e7c5491de85713"
+        }
+      },
+      "formal_rows": [
+        1
+      ],
+      "old_rows": [
+        2,
+        3
+      ]
+    },
+    {
+      "scenario": "lost_swap_response",
+      "passed": true,
+      "first_recovery": {
+        "phase": "confirmed",
+        "reason": null,
+        "run_status": "published",
+        "snapshot_count": 1,
+        "owner_retained": false,
+        "recovery_due": false,
+        "retain_seven_days": true
+      },
+      "final": {
+        "phase": "confirmed",
+        "reason": null,
+        "run_status": "published",
+        "snapshot_count": 1,
+        "owner_retained": false,
+        "recovery_due": false,
+        "retain_seven_days": true
+      },
+      "injector": null,
+      "fresh_process_requests": 4,
+      "physical_state": "after",
+      "observed_final": {
+        "stable": {
+          "physical_cluster_id": "doris-265047353",
+          "database": "etl_agent_l2",
+          "table": "issue20_7ed6b961d25f4581b475a20f4e8d06b6",
+          "marker": "etl_agent_object:45285d0a-a533-48fc-9c68-30e6f46deea1",
+          "partition_ids": [
+            "1794659093195"
+          ],
+          "schema": [
+            {
+              "name": "id",
+              "type": "bigint(20)",
+              "nullable": false
+            }
+          ],
+          "schema_sha256": "c3aa97a2fe3385a4ee5bf3aca243bd6420801bd40d22f48e98e7c5491de85713"
+        },
+        "shadow": {
+          "physical_cluster_id": "doris-265047353",
+          "database": "etl_agent_l2",
+          "table": "shadow_5479ee8f711969ba2625a4a28b0051c6",
+          "marker": null,
+          "partition_ids": [
+            "1794659093188"
+          ],
+          "schema": [
+            {
+              "name": "id",
+              "type": "bigint(20)",
+              "nullable": false
+            }
+          ],
+          "schema_sha256": "c3aa97a2fe3385a4ee5bf3aca243bd6420801bd40d22f48e98e7c5491de85713"
+        }
+      },
+      "formal_rows": [
+        2,
+        3
+      ],
+      "old_rows": [
+        1
+      ]
+    },
+    {
+      "scenario": "confirmation_commit_failure",
+      "passed": true,
+      "first_recovery": {
+        "phase": "dispatching",
+        "reason": null,
+        "run_status": "publication_pending",
+        "snapshot_count": 0,
+        "owner_retained": true,
+        "recovery_due": true,
+        "retain_seven_days": false
+      },
+      "final": {
+        "phase": "confirmed",
+        "reason": null,
+        "run_status": "published",
+        "snapshot_count": 1,
+        "owner_retained": false,
+        "recovery_due": false,
+        "retain_seven_days": true
+      },
+      "injector": {
+        "insert_succeeded": true,
+        "commit_sqlstate": "23503",
+        "all_rows_rolled_back": true
+      },
+      "fresh_process_requests": 4,
+      "physical_state": "after",
+      "observed_final": {
+        "stable": {
+          "physical_cluster_id": "doris-265047353",
+          "database": "etl_agent_l2",
+          "table": "issue20_18a9ec4f92a7420dab84cfd7fb0b5afb",
+          "marker": "etl_agent_object:b6fb1ba6-ec3c-4985-a2f8-62ba463ea578",
+          "partition_ids": [
+            "1794659093209"
+          ],
+          "schema": [
+            {
+              "name": "id",
+              "type": "bigint(20)",
+              "nullable": false
+            }
+          ],
+          "schema_sha256": "c3aa97a2fe3385a4ee5bf3aca243bd6420801bd40d22f48e98e7c5491de85713"
+        },
+        "shadow": {
+          "physical_cluster_id": "doris-265047353",
+          "database": "etl_agent_l2",
+          "table": "shadow_a437770bddc6e81646812bbb6e21859b",
+          "marker": null,
+          "partition_ids": [
+            "1794659093202"
+          ],
+          "schema": [
+            {
+              "name": "id",
+              "type": "bigint(20)",
+              "nullable": false
+            }
+          ],
+          "schema_sha256": "c3aa97a2fe3385a4ee5bf3aca243bd6420801bd40d22f48e98e7c5491de85713"
+        }
+      },
+      "formal_rows": [
+        2,
+        3
+      ],
+      "old_rows": [
+        1
+      ]
+    }
+  ],
+  "proxy": {
+    "alter_received": 3,
+    "alter_forwarded": 2,
+    "alter_ok_dropped": 1,
+    "blocked_mutations": 0
+  },
+  "unique_worker_processes": 12,
+  "resources_retained": [
+    {
+      "scenario": "before_swap",
+      "command_id": "51b556c2-e29c-410d-9b71-06a0e6d72020",
+      "run_id": "2ab92405-1752-4bd3-8281-aae94f5d13c2",
+      "intent_id": "55f84d0f-d0b2-428e-86de-5c930dc85a47",
+      "before": {
+        "stable": {
+          "physical_cluster_id": "doris-265047353",
+          "database": "etl_agent_l2",
+          "table": "issue20_6d1d378b5ca842bb8c7fed9e8f3a6b19",
+          "marker": null,
+          "partition_ids": [
+            "1794659093174"
+          ],
+          "schema": [
+            {
+              "name": "id",
+              "type": "bigint(20)",
+              "nullable": false
+            }
+          ],
+          "schema_sha256": "c3aa97a2fe3385a4ee5bf3aca243bd6420801bd40d22f48e98e7c5491de85713"
+        },
+        "shadow": {
+          "physical_cluster_id": "doris-265047353",
+          "database": "etl_agent_l2",
+          "table": "shadow_6c231fce3e906fee5e54d94acffc0edb",
+          "marker": "etl_agent_object:51b556c2-e29c-410d-9b71-06a0e6d72020",
+          "partition_ids": [
+            "1794659093181"
+          ],
+          "schema": [
+            {
+              "name": "id",
+              "type": "bigint(20)",
+              "nullable": false
+            }
+          ],
+          "schema_sha256": "c3aa97a2fe3385a4ee5bf3aca243bd6420801bd40d22f48e98e7c5491de85713"
+        }
+      },
+      "after_expected": {
+        "stable": {
+          "physical_cluster_id": "doris-265047353",
+          "database": "etl_agent_l2",
+          "table": "issue20_6d1d378b5ca842bb8c7fed9e8f3a6b19",
+          "marker": "etl_agent_object:51b556c2-e29c-410d-9b71-06a0e6d72020",
+          "partition_ids": [
+            "1794659093181"
+          ],
+          "schema": [
+            {
+              "name": "id",
+              "type": "bigint(20)",
+              "nullable": false
+            }
+          ],
+          "schema_sha256": "c3aa97a2fe3385a4ee5bf3aca243bd6420801bd40d22f48e98e7c5491de85713"
+        },
+        "shadow": {
+          "physical_cluster_id": "doris-265047353",
+          "database": "etl_agent_l2",
+          "table": "shadow_6c231fce3e906fee5e54d94acffc0edb",
+          "marker": null,
+          "partition_ids": [
+            "1794659093174"
+          ],
+          "schema": [
+            {
+              "name": "id",
+              "type": "bigint(20)",
+              "nullable": false
+            }
+          ],
+          "schema_sha256": "c3aa97a2fe3385a4ee5bf3aca243bd6420801bd40d22f48e98e7c5491de85713"
+        }
+      }
+    },
+    {
+      "scenario": "lost_swap_response",
+      "command_id": "45285d0a-a533-48fc-9c68-30e6f46deea1",
+      "run_id": "4d6b27d6-1f90-4484-b93c-385939172fcc",
+      "intent_id": "d2b8afc3-c898-4fc8-8d31-69ab0511cda9",
+      "before": {
+        "stable": {
+          "physical_cluster_id": "doris-265047353",
+          "database": "etl_agent_l2",
+          "table": "issue20_7ed6b961d25f4581b475a20f4e8d06b6",
+          "marker": null,
+          "partition_ids": [
+            "1794659093188"
+          ],
+          "schema": [
+            {
+              "name": "id",
+              "type": "bigint(20)",
+              "nullable": false
+            }
+          ],
+          "schema_sha256": "c3aa97a2fe3385a4ee5bf3aca243bd6420801bd40d22f48e98e7c5491de85713"
+        },
+        "shadow": {
+          "physical_cluster_id": "doris-265047353",
+          "database": "etl_agent_l2",
+          "table": "shadow_5479ee8f711969ba2625a4a28b0051c6",
+          "marker": "etl_agent_object:45285d0a-a533-48fc-9c68-30e6f46deea1",
+          "partition_ids": [
+            "1794659093195"
+          ],
+          "schema": [
+            {
+              "name": "id",
+              "type": "bigint(20)",
+              "nullable": false
+            }
+          ],
+          "schema_sha256": "c3aa97a2fe3385a4ee5bf3aca243bd6420801bd40d22f48e98e7c5491de85713"
+        }
+      },
+      "after_expected": {
+        "stable": {
+          "physical_cluster_id": "doris-265047353",
+          "database": "etl_agent_l2",
+          "table": "issue20_7ed6b961d25f4581b475a20f4e8d06b6",
+          "marker": "etl_agent_object:45285d0a-a533-48fc-9c68-30e6f46deea1",
+          "partition_ids": [
+            "1794659093195"
+          ],
+          "schema": [
+            {
+              "name": "id",
+              "type": "bigint(20)",
+              "nullable": false
+            }
+          ],
+          "schema_sha256": "c3aa97a2fe3385a4ee5bf3aca243bd6420801bd40d22f48e98e7c5491de85713"
+        },
+        "shadow": {
+          "physical_cluster_id": "doris-265047353",
+          "database": "etl_agent_l2",
+          "table": "shadow_5479ee8f711969ba2625a4a28b0051c6",
+          "marker": null,
+          "partition_ids": [
+            "1794659093188"
+          ],
+          "schema": [
+            {
+              "name": "id",
+              "type": "bigint(20)",
+              "nullable": false
+            }
+          ],
+          "schema_sha256": "c3aa97a2fe3385a4ee5bf3aca243bd6420801bd40d22f48e98e7c5491de85713"
+        }
+      }
+    },
+    {
+      "scenario": "confirmation_commit_failure",
+      "command_id": "b6fb1ba6-ec3c-4985-a2f8-62ba463ea578",
+      "run_id": "05095b90-fdfa-44f3-af82-4339e7a276b6",
+      "intent_id": "5a8e5367-d5ff-4de4-8e47-c57bbabc160c",
+      "before": {
+        "stable": {
+          "physical_cluster_id": "doris-265047353",
+          "database": "etl_agent_l2",
+          "table": "issue20_18a9ec4f92a7420dab84cfd7fb0b5afb",
+          "marker": null,
+          "partition_ids": [
+            "1794659093202"
+          ],
+          "schema": [
+            {
+              "name": "id",
+              "type": "bigint(20)",
+              "nullable": false
+            }
+          ],
+          "schema_sha256": "c3aa97a2fe3385a4ee5bf3aca243bd6420801bd40d22f48e98e7c5491de85713"
+        },
+        "shadow": {
+          "physical_cluster_id": "doris-265047353",
+          "database": "etl_agent_l2",
+          "table": "shadow_a437770bddc6e81646812bbb6e21859b",
+          "marker": "etl_agent_object:b6fb1ba6-ec3c-4985-a2f8-62ba463ea578",
+          "partition_ids": [
+            "1794659093209"
+          ],
+          "schema": [
+            {
+              "name": "id",
+              "type": "bigint(20)",
+              "nullable": false
+            }
+          ],
+          "schema_sha256": "c3aa97a2fe3385a4ee5bf3aca243bd6420801bd40d22f48e98e7c5491de85713"
+        }
+      },
+      "after_expected": {
+        "stable": {
+          "physical_cluster_id": "doris-265047353",
+          "database": "etl_agent_l2",
+          "table": "issue20_18a9ec4f92a7420dab84cfd7fb0b5afb",
+          "marker": "etl_agent_object:b6fb1ba6-ec3c-4985-a2f8-62ba463ea578",
+          "partition_ids": [
+            "1794659093209"
+          ],
+          "schema": [
+            {
+              "name": "id",
+              "type": "bigint(20)",
+              "nullable": false
+            }
+          ],
+          "schema_sha256": "c3aa97a2fe3385a4ee5bf3aca243bd6420801bd40d22f48e98e7c5491de85713"
+        },
+        "shadow": {
+          "physical_cluster_id": "doris-265047353",
+          "database": "etl_agent_l2",
+          "table": "shadow_a437770bddc6e81646812bbb6e21859b",
+          "marker": null,
+          "partition_ids": [
+            "1794659093202"
+          ],
+          "schema": [
+            {
+              "name": "id",
+              "type": "bigint(20)",
+              "nullable": false
+            }
+          ],
+          "schema_sha256": "c3aa97a2fe3385a4ee5bf3aca243bd6420801bd40d22f48e98e7c5491de85713"
+        }
+      }
+    }
+  ],
+  "cleanup": "random PG schema removed after verification; all Doris formal/shadow tables retained"
+}

@@ -1,0 +1,5 @@
+{
+  "clean_environment_cpu_ocr": true,
+  "expected": "Refund applications must arrive within seven days.",
+  "actual": "Refund applications must arrive within seven days."
+}

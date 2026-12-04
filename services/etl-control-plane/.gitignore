@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.runtime/
+node_modules/
+dist/
+.worktrees/
+.dsh-permission-recovery/
+artifacts/private/
+frontend/.vite/
+.pnpm-store/

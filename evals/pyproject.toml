@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "managed-etl-rag-evals"
+version = "0.1.0"
+description = "20-case Generation Benchmark comparison, RAGAS RAG eval, and Langfuse Agent eval suite"
+requires-python = ">=3.12"
+dependencies = [
+  "httpx>=0.28,<1",
+  "pydantic>=2.9,<3",
+  "python-dotenv>=1.0,<2",
+]
+
+[project.optional-dependencies]
+ragas = [
+  "ragas>=0.2,<1",
+  "datasets>=3,<4",
+  "langchain-openai>=0.2,<1",
+]
+langfuse = [
+  "langfuse>=2.50,<3",
+]
+all = [
+  "ragas>=0.2,<1",
+  "datasets>=3,<4",
+  "langchain-openai>=0.2,<1",
+  "langfuse>=2.50,<3",
+]
+
+[tool.hatch.build.targets.wheel]
+only-include = [
+  "_env_utils.py",
+  "controlled_provider.py",
+  "run_generation_comparison.py",
+  "run_real_domain_eval.py",
+  "ragas_eval.py",
+  "langfuse_eval.py",
+]

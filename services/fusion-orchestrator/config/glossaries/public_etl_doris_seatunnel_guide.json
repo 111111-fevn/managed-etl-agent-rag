@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "description": "Public Apache Doris & Apache SeaTunnel ETL engineering best practices (compiled from official docs)",
+  "items": [
+    {
+      "ref_id": "rule:public:doris-decimalv3-datetimev2-mapping",
+      "source_kind": "engine_rule",
+      "scope": "global_readonly",
+      "title": "Apache Doris DECIMALV3 与 DATETIMEV2 类型兼容映射规范",
+      "content": "MySQL DECIMAL(p,s) 与 PostgreSQL NUMERIC(p,s) 映射至 Apache Doris 时应使用 DECIMALV3(p,s)（精度 p<=38），禁止有损缩窄精度或隐式转为字符串；MySQL DATETIME(f) 与 PostgreSQL TIMESTAMP 映射至 Doris DATETIMEV2(f) 时目标精度必须大于等于源端精度，避免截断微秒。"
+    },
+    {
+      "ref_id": "rule:public:doris-atomic-swap-publication",
+      "source_kind": "engine_rule",
+      "scope": "global_readonly",
+      "title": "Apache Doris 全量影子表原子交换（swap=true）与空表保护规范",
+      "content": "受管全量覆盖任务写入 Doris 影子表后通过 ALTER TABLE target REPLACE WITH TABLE shadow PROPERTIES('swap' = 'true') 实现单表元数据原子交换并保留旧正式表供 7 天回退。禁止使用 swap=false；除非业务明确批准空表替换，否则 EtlPlan.allow_empty 必须为 false。"
+    },
+    {
+      "ref_id": "rule:public:seatunnel-datavalidator-nullability",
+      "source_kind": "engine_rule",
+      "scope": "global_readonly",
+      "title": "Apache SeaTunnel 数据质量校验与非空分流规范",
+      "content": "SeaTunnel 在写入 Doris 影子表前执行结构化数据质量校验：源端可空列映射至 Doris NOT NULL 列时必须配置 quality.not_null 规则将空值记录分流至 ErrorRecord 错误表；业务过滤条件 filters 匹配源列原始值且命中即拒绝，不静默丢弃；cleaning.trim 仅作用于映射后的非主键文本目标列。"
+    },
+    {
+      "ref_id": "playbook:public:nullability-and-type-mismatch",
+      "source_kind": "error_playbook",
+      "scope": "global_readonly",
+      "title": "门禁错误码排障：nullability 与 type_mismatch 修复指引",
+      "content": "当确定性门禁报 nullability 错误时，检查目标表 nullable=false 且源表 nullable=true 的映射列，在 EtlPlan.quality 中补齐 {\"kind\":\"not_null\",\"field\":\"<target_col>\"}。当报 type_mismatch 时，核对源列与目标列是否同属 integer/decimal/text/date/datetime 类型族且目标宽度/精度不小于源列。"
+    },
+    {
+      "ref_id": "playbook:public:budget-and-tools-violation",
+      "source_kind": "error_playbook",
+      "scope": "global_readonly",
+      "title": "门禁错误码排障：budget_exceeded 与 tool_not_allowed 修复指引",
+      "content": "当门禁报 budget_exceeded 时，将 EtlPlan.budget 收敛至平台硬上限内（max_rows<=100000, max_bytes<=268435456, max_seconds<=600, max_reject_ratio<=0.2, max_amplification<=2.0）。当报 tool_not_allowed 时，确保 tools 仅包含 [<source_kind>.read, doris.write] 且按字典序排列。"
+    }
+  ]
+}

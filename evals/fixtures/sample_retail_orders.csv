@@ -1,0 +1,7 @@
+order_id,customer_name,channel_code,order_amount,order_status
+100001,"  Alice Chen ",APP_IOS,1122.80,DELIVERED
+100002,"Bob Li  ",WEB_MALL,67.96,SHIPPED
+100003," Carol Wang",APP_ANDROID,749.45,CANCELLED
+100004,"David Zhao ",MINI_PROG,500.38,DELIVERED
+100005,"  Eva Sun",INTERNAL_QA,121.39,RETURNED
+100006,"Frank Zhou",APP_IOS,2899.00,DELIVERED

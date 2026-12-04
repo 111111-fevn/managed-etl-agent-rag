@@ -1,0 +1,17 @@
+# 本机 Windows 权限诊断与恢复记录
+.permission-recovery/
+.dsh-write-probe
+.implementation/
+.worktrees/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+playwright-report/
+test-results/
+.local/

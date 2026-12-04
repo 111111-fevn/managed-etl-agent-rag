@@ -1,0 +1,6 @@
+*
+!knowledge_contract_common.py
+!rag-knowledge/pyproject.toml
+!rag-knowledge/src/**
+**/__pycache__
+**/*.py[cod]

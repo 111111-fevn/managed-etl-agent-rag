@@ -1,0 +1,36 @@
+FROM python:3.12-slim
+
+ARG PIP_INDEX_URL=https://mirrors.aliyun.com/pypi/simple/
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_INDEX_URL=${PIP_INDEX_URL}
+
+RUN sed -i 's|http://deb.debian.org|http://mirrors.aliyun.com|g' /etc/apt/sources.list.d/debian.sources \
+    && env -u http_proxy -u https_proxy -u HTTP_PROXY -u HTTPS_PROXY -u all_proxy -u ALL_PROXY \
+       apt-get -o Acquire::Retries=3 update \
+    && env -u http_proxy -u https_proxy -u HTTP_PROXY -u HTTPS_PROXY -u all_proxy -u ALL_PROXY \
+       apt-get install -y --no-install-recommends libgl1 libglib2.0-0 libgomp1 \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN useradd --create-home --uid 10001 appuser
+
+WORKDIR /app
+
+# Build context is ./services so shared knowledge_contract_common.py is packaged as the single source of truth.
+COPY rag-knowledge/pyproject.toml ./
+RUN mkdir -p src/knowledge_platform src/app \
+    && touch src/knowledge_platform/__init__.py src/app/__init__.py \
+    && env -u http_proxy -u https_proxy -u HTTP_PROXY -u HTTPS_PROXY -u all_proxy -u ALL_PROXY \
+       pip install --no-cache-dir --default-timeout=180 --retries=5 -e .
+
+COPY --chown=appuser:appuser knowledge_contract_common.py ./knowledge_contract_common.py
+COPY --chown=appuser:appuser rag-knowledge/src ./src
+RUN pip install --no-cache-dir --no-deps -e . \
+    && chown -R appuser:appuser /app
+
+USER appuser
+
+EXPOSE 8000
+
+CMD ["sh", "-c", "knowledge-platform migrate && exec uvicorn knowledge_platform.app:create_app --factory --host 0.0.0.0 --port 8000"]

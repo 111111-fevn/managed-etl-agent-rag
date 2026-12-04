@@ -1,0 +1,13 @@
+{
+  "evaluation_kind": "calibration-not-held-out-quality",
+  "fixture": true,
+  "dataset_sha256": "a3e5b8032d4115f4567b237196ae04ce1e394b7ffe715927426374021b2e785f",
+  "runs": [
+    {"threshold": 0.82, "min_frequency": 50, "expected_positive": 51, "observed_candidates": 1, "frequency": 54, "true_positive": 51, "false_positive": 3, "missed_positive": 0},
+    {"threshold": 0.89, "min_frequency": 50, "expected_positive": 51, "observed_candidates": 0, "true_positive": 0, "false_positive": 0, "missed_positive": 51}
+  ],
+  "positive_pair_minimum": 0.8941562406502662,
+  "negative_to_positive_pair_minima": [0.8410364665488439, 0.8256285346449638, 0.8633224113334567],
+  "algorithm": "faq-complete-link-cosine-v1",
+  "diagnosis": "Greedy arrival-order assignment admits negative-intent questions before the positive cluster is complete; increasing the threshold fragments positives. No candidate was reviewed or published after either failed assertion."
+}

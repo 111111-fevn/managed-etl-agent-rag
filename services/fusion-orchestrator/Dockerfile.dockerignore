@@ -1,0 +1,7 @@
+*
+!knowledge_contract_common.py
+!fusion-orchestrator/pyproject.toml
+!fusion-orchestrator/src/**
+!fusion-orchestrator/config/**
+**/__pycache__
+**/*.py[cod]

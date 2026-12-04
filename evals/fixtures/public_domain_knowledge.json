@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "description": "Public multi-industry DWH business glossaries (Ecommerce, SaaS MRR, Logistics, Financial Ledger ASC 606, CRM) for real LLM + BGE-M3 RAG comparison",
+  "items": [
+    {
+      "ref_id": "glossary:domain:ecommerce-valid-gmv-orders",
+      "source_kind": "glossary",
+      "title": "电商零售有效 GMV 订单入仓标准口径（ods_retail_orders -> dwd_retail_orders）",
+      "content": "业务口径【电商有效GMV订单口径】定义：源表 ods_retail_orders 同步至目标表 dwd_retail_orders 时，必须在 filters 中剔除取消单 {\"field\": \"order_status\", \"equals\": \"CANCELLED\"}；对目标客户姓名列 customer_name 执行 cleaning trim 去空白；质量规则要求 customer_name 与 channel_code 均声明 not_null，对实付金额列 order_amount 声明 numeric_range（minimum=0.01, maximum=9999999.99）；运行预算收紧为 max_rows=50000, max_bytes=134217728, max_seconds=300, max_reject_ratio=0.1, max_amplification=1.5；allow_empty=false。"
+    },
+    {
+      "ref_id": "glossary:domain:ecommerce-returned-orders-audit",
+      "source_kind": "glossary",
+      "title": "电商逆向退货核对表入仓口径（ods_retail_orders -> dwd_retail_orders）",
+      "content": "业务口径【电商渠道清洗与空跑允许口径】定义：源表 ods_retail_orders 同步至目标表 dwd_retail_orders 时，过滤异常测试渠道 {\"field\": \"channel_code\", \"equals\": \"INTERNAL_QA\"}；对目标字段 customer_name 和 channel_code 均执行 cleaning trim；质量规则要求 customer_name 和 channel_code 均为 not_null；允许无新增单据时空表替换（allow_empty=true）；预算采用默认上限 max_rows=100000, max_bytes=268435456, max_seconds=600, max_reject_ratio=0.2, max_amplification=2.0。"
+    },
+    {
+      "ref_id": "glossary:domain:saas-mrr-active-subscriptions",
+      "source_kind": "glossary",
+      "title": "SaaS 订阅 MRR 有效合约入仓口径（ods_saas_subscriptions -> dwd_saas_mrr_fact）",
+      "content": "业务口径【SaaS活跃MRR标准口径】定义：PostgreSQL 源表 ods_saas_subscriptions 同步至 Doris 目标表 dwd_saas_mrr_fact 时，必须在 filters 中排除已取消合约 {\"field\": \"sub_status\", \"equals\": \"canceled\"}；对目标字段 plan_tier 执行 cleaning trim；质量规则必须包含 plan_tier 的 not_null 以及 mrr_amount 的 numeric_range（minimum=0.0, maximum=500000.0）；运行预算为 max_rows=20000, max_bytes=67108864, max_seconds=180, max_reject_ratio=0.05, max_amplification=1.5；allow_empty=false。"
+    },
+    {
+      "ref_id": "glossary:domain:saas-enterprise-seat-audit",
+      "source_kind": "glossary",
+      "title": "SaaS 席位用量对账入仓口径（ods_saas_subscriptions -> dwd_saas_mrr_fact）",
+      "content": "业务口径【SaaS席位用量合规口径】定义：PostgreSQL 源表 ods_saas_subscriptions 同步至 Doris 目标表 dwd_saas_mrr_fact 时，必须在 filters 中剔除试用脏状态 {\"field\": \"sub_status\", \"equals\": \"trial_expired\"}；对目标字段 plan_tier 执行 cleaning trim；质量规则要求 subscription_id、plan_tier、mrr_amount 全部 not_null 且 seat_count 满足 numeric_range（minimum=1, maximum=100000）；运行预算为 max_rows=30000, max_bytes=134217728, max_seconds=240, max_reject_ratio=0.1, max_amplification=2.0；allow_empty=false。"
+    },
+    {
+      "ref_id": "glossary:domain:logistics-fulfillment-standard",
+      "source_kind": "glossary",
+      "title": "物流履约运单标准入仓口径（ods_logistics_shipments -> dwd_logistics_fulfillment）",
+      "content": "业务口径【物流有效履约运单口径】定义：MySQL 源表 ods_logistics_shipments 同步至 Doris 目标表 dwd_logistics_fulfillment 时，必须在 filters 中过滤退件单 {\"field\": \"ship_status\", \"equals\": \"RETURNED\"}；对目标承运商字段 carrier_code 执行 cleaning trim；质量规则包含 carrier_code 与 tracking_no 的 not_null 以及 freight_cost 的 numeric_range（minimum=0.0, maximum=100000.0）；预算收紧为 max_rows=80000, max_bytes=134217728, max_seconds=300, max_reject_ratio=0.15, max_amplification=2.0；allow_empty=false。"
+    },
+    {
+      "ref_id": "glossary:domain:logistics-3pl-empty-ok",
+      "source_kind": "glossary",
+      "title": "第三方物流（3PL）周末批处理空跑口径（ods_logistics_shipments -> dwd_logistics_fulfillment）",
+      "content": "业务口径【3PL周末空跑容忍口径】定义：MySQL 源表 ods_logistics_shipments 同步至 Doris 目标表 dwd_logistics_fulfillment 时，过滤取消面单 {\"field\": \"ship_status\", \"equals\": \"VOID_LABEL\"}；对 carrier_code 与 tracking_no 均执行 cleaning trim；质量规则要求 carrier_code 和 tracking_no 均 not_null；因周末可能无出库，显式设置 allow_empty=true；预算为 max_rows=10000, max_bytes=33554432, max_seconds=120, max_reject_ratio=0.1, max_amplification=1.5。"
+    },
+    {
+      "ref_id": "glossary:domain:finance-asc606-revenue-ledger",
+      "source_kind": "glossary",
+      "title": "财务总账 ASC 606 收入确认严格风控口径（ods_gl_journal_entries -> dwd_gl_revenue_ledger）",
+      "content": "业务口径【ASC606财务总账风控口径】定义：PostgreSQL 源表 ods_gl_journal_entries 同步至 Doris 目标表 dwd_gl_revenue_ledger 时，必须在 filters 中排除草稿凭证 {\"field\": \"entry_status\", \"equals\": \"DRAFT\"}；对目标科目编码字段 gl_account_code 执行 cleaning trim；质量规则必须包含 gl_account_code、entry_id、recognized_amount 全部 not_null 且 recognized_amount 满足 numeric_range（minimum=-10000000.0, maximum=10000000.0）；财务账本严格收紧预算 max_rows=25000, max_bytes=67108864, max_seconds=180, max_reject_ratio=0.01, max_amplification=1.2；严禁空表替换 allow_empty=false。"
+    },
+    {
+      "ref_id": "glossary:domain:finance-deferred-revenue-csv",
+      "source_kind": "glossary",
+      "title": "财务递延收入 CSV 离线补录口径（ods_csv_deferred_rev -> dwd_gl_revenue_ledger）",
+      "content": "业务口径【CSV递延收入月末补录口径】定义：CSV 源表 ods_csv_deferred_rev 同步至 Doris 目标表 dwd_gl_revenue_ledger 时，必须在 filters 中排除冲销测试行 {\"field\": \"entry_status\", \"equals\": \"TEST_REVERSAL\"}；对目标科目列 gl_account_code 执行 cleaning trim；质量规则要求 gl_account_code 的 not_null 与 recognized_amount 的 numeric_range（minimum=0.0, maximum=5000000.0）；离线文件小批预算 max_rows=5000, max_bytes=10485760, max_seconds=90, max_reject_ratio=0.05, max_amplification=1.5；allow_empty=false。"
+    },
+    {
+      "ref_id": "glossary:domain:crm-customer-master-clean",
+      "source_kind": "glossary",
+      "title": "CRM 企业客户主数据标准入仓口径（ods_csv_crm_customers -> dim_crm_customer）",
+      "content": "业务口径【CRM主数据去脏口径】定义：CSV 源表 ods_csv_crm_customers 同步至 Doris 目标表 dim_crm_customer 时，必须在 filters 中剔除沙箱演示客户 {\"field\": \"segment_code\", \"equals\": \"SANDBOX_DEMO\"}；对目标字段 org_name 和 segment_code 均执行 cleaning trim；质量规则要求 customer_id、org_name、segment_code 全部 not_null；预算为 max_rows=15000, max_bytes=20971520, max_seconds=120, max_reject_ratio=0.05, max_amplification=1.5；allow_empty=false。"
+    },
+    {
+      "ref_id": "glossary:domain:crm-inactive-purge-empty-ok",
+      "source_kind": "glossary",
+      "title": "CRM 沉默客户增量排查空表允许口径（ods_csv_crm_customers -> dim_crm_customer）",
+      "content": "业务口径【CRM合规灰度空跑口径】定义：CSV 源表 ods_csv_crm_customers 同步至 Doris 目标表 dim_crm_customer 时，在 filters 中排除黑名单占位 {\"field\": \"segment_code\", \"equals\": \"BLOCKLIST_TEST\"}；对 org_name 执行 cleaning trim；质量规则要求 org_name 与 segment_code 均为 not_null；灰度窗口允许空结果替换 allow_empty=true；预算为 max_rows=5000, max_bytes=10485760, max_seconds=60, max_reject_ratio=0.1, max_amplification=1.5。"
+    }
+  ]
+}

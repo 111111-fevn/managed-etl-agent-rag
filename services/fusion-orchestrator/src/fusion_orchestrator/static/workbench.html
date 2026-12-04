@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ETL 智能开发与 RAG 知识增强工作台</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --border: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --err: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.5;
+    }
+    header {
+      padding: 16px 24px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+    }
+    header h1 { margin: 0; font-size: 18px; }
+    .badge {
+      display: inline-block; padding: 3px 10px; border-radius: 999px;
+      font-size: 12px; border: 1px solid var(--border); color: var(--accent);
+    }
+    main { max-width: 1280px; margin: 20px auto; padding: 0 20px 40px; display: grid; gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 16px;
+    }
+    .card h2 { margin: 0 0 10px; font-size: 15px; color: var(--accent); }
+    .hint { font-size: 12px; color: var(--muted); margin: 0 0 8px; }
+    label { display: block; font-size: 12px; color: var(--muted); margin: 8px 0 4px; }
+    input, textarea, select {
+      width: 100%; background: #0b1220; color: var(--text); border: 1px solid var(--border);
+      border-radius: 6px; padding: 8px 10px; font-family: inherit; font-size: 13px;
+    }
+    textarea { min-height: 76px; resize: vertical; }
+    button {
+      margin-top: 10px; padding: 8px 14px; border-radius: 6px; border: none; cursor: pointer;
+      background: var(--accent); color: #0b1220; font-weight: 600; font-size: 13px;
+    }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    button.secondary { background: #334155; color: var(--text); margin-left: 6px; }
+    button.danger { background: #7f1d1d; color: #fecaca; margin-left: 6px; }
+    pre {
+      background: #0b1220; border: 1px solid var(--border); border-radius: 6px;
+      padding: 10px; overflow: auto; max-height: 260px; font-size: 12px; color: #cbd5e1; margin: 8px 0 0;
+    }
+    details { margin-top: 8px; }
+    summary { cursor: pointer; font-size: 12px; color: var(--muted); user-select: none; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 12px; }
+    th, td { border-bottom: 1px solid var(--border); padding: 6px 8px; text-align: left; vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; background: #0b1220; }
+    .tag {
+      display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 11px;
+      background: #0b1220; border: 1px solid var(--border); color: var(--accent);
+    }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .ok { color: var(--ok); } .warn { color: var(--warn); } .err { color: var(--err); }
+    a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>ETL 智能开发与 RAG 知识增强工作台</h1>
+      <div style="font-size:12px;color:var(--muted)">
+        表结构增量同步 · 多租户混合检索（BM25 + 向量） · 报错定向二次检索 · A/B 效果对比评测
+      </div>
+    </div>
+    <div class="row">
+      <span id="healthBadge" class="badge">正在检查服务连通状态...</span>
+      <a class="badge" href="/docs" target="_blank">接口文档 /docs</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="grid-2">
+      <section class="card">
+        <h2>1. 账号登录与项目选择</h2>
+        <p class="hint">复用 ETL 后端登录会话，所有检索与同步请求自动校验当前账号所属租户与项目权限。</p>
+        <form id="loginForm" onsubmit="doLogin(event)">
+          <div class="row">
+            <div style="flex:1"><label>租户标识（Slug）</label><input id="tenantSlug" value="demo" required /></div>
+            <div style="flex:1"><label>账号名</label><input id="username" value="maker" required /></div>
+          </div>
+          <label>登录密码（仅发往 ETL 登录接口，不落知识库或日志）</label>
+          <input id="password" type="password" placeholder="输入 .runtime/etl/bootstrap-demo.json 中的初始密码" required />
+          <div class="row">
+            <button id="btnLogin" type="submit">登录并拉取项目</button>
+            <button id="btnRefreshMe" type="button" class="secondary" onclick="refreshMe()">刷新登录态</button>
+            <button id="btnLogout" type="button" class="secondary" onclick="doLogout()">退出登录</button>
+          </div>
+        </form>
+        <div class="row" style="margin-top:8px">
+          <div style="flex:1"><label>租户 ID（Tenant ID）</label><input id="tenantId" placeholder="登录后自动填充" /></div>
+          <div style="flex:1"><label>当前项目（Project）</label><select id="projectSelect"></select></div>
+        </div>
+        <pre id="authOut">正在检查当前登录状态...</pre>
+      </section>
+
+      <section class="card">
+        <h2>2. 表结构与规则知识同步</h2>
+        <p class="hint">
+          从 ETL 后端拉取脱敏后的表结构档案、历史已发布任务模板与校验错误码说明，连同全局业务词典按表和规则切分后增量写入知识库，并自动清理旧表残留片段。
+        </p>
+        <div class="row">
+          <button id="btnSyncInc" type="button" onclick="runSync(false)">增量同步（按水位游标）</button>
+          <button id="btnSyncFull" type="button" class="secondary" onclick="runSync(true)">全量重新同步</button>
+          <button id="btnListKnowledge" type="button" class="secondary" onclick="listKnowledge()">查看本项目知识清单</button>
+        </div>
+        <pre id="syncOut">等待触发同步...</pre>
+      </section>
+    </div>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2>3. 混合检索与报错二次检索调试</h2>
+        <p class="hint">支持自然语言需求检索；填入报错项与错误码可模拟“校验失败后自动定向查排障手册”的二次检索过程。</p>
+        <form id="queryForm" onsubmit="debugQuery(event)">
+          <label>自然语言需求 / 检索问题</label>
+          <textarea id="ragQuery">将 MySQL 订单表 ods_orders 同步到 Doris dwd_orders，注意可空字段非空校验与运行资源上限</textarea>
+          <div class="row">
+            <div style="flex:1"><label>模拟未通过的校验项（逗号分隔，可选）</label><input id="failedGates" placeholder="例如: schema,budget" /></div>
+            <div style="flex:1"><label>模拟校验错误码（逗号分隔，可选）</label><input id="errorCodes" placeholder="例如: nullability,budget_exceeded" /></div>
+          </div>
+          <button id="btnQuery" type="submit">执行混合检索</button>
+        </form>
+        <div id="querySummary"></div>
+        <details open>
+          <summary>查看完整返回 JSON（knowledge_refs + retrieval_trace）</summary>
+          <pre id="queryOut">等待检索...</pre>
+        </details>
+      </section>
+
+      <section class="card">
+        <h2>4. 项目业务口径词典管理</h2>
+        <p class="hint">为当前项目补充专属业务指标口径（仅对本项目可见，自动拦截敏感凭据，禁止覆盖系统自动同步的表结构）。</p>
+        <form id="glossaryForm" onsubmit="upsertGlossary(event)">
+          <div class="row">
+            <div style="flex:1"><label>词条标识（ref_id）</label><input id="glossaryRefId" value="glossary:custom:valid-gmv" required /></div>
+            <div style="flex:1"><label>词条标题</label><input id="glossaryTitle" value="有效GMV订单统计口径" required /></div>
+          </div>
+          <label>口径说明正文</label>
+          <textarea id="glossaryContent">同步订单表时需排除 CANCELLED 取消单，对客户姓名做 trim 去空格，并配置非空与金额大于 0 校验。</textarea>
+          <div class="row">
+            <button id="btnGlossarySave" type="submit">保存项目词条</button>
+            <button id="btnGlossaryDel" type="button" class="danger" onclick="deleteGlossary()">删除该词条</button>
+          </div>
+        </form>
+        <pre id="glossaryOut">等待操作...</pre>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>5. A/B 对照评测看板（无 RAG 基线 vs 开启 RAG 增强）</h2>
+      <p class="hint">
+        读取 <code>evals/</code> 最新产出的对比评测结果，直观对比无知识库（<code>none</code>）与开启知识增强（<code>external_rag</code>）的首次生成通过率、自动修复后通过率与平均检索耗时。
+      </p>
+      <button id="btnEval" type="button" onclick="loadLatestEval()">刷新最新评测结果</button>
+      <div id="evalSummary"></div>
+      <details>
+        <summary>查看原始评测报告 JSON</summary>
+        <pre id="evalOut">加载中...</pre>
+      </details>
+    </section>
+  </main>
+
+  <script>
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    async function api(path, opts = {}) {
+      const res = await fetch(path, {
+        credentials: "include",
+        headers: { "Content-Type": "application/json", ...(opts.headers || {}) },
+        ...opts,
+      });
+      const text = await res.text();
+      let data;
+      try { data = JSON.parse(text); } catch { data = text; }
+      return { ok: res.ok, status: res.status, data };
+    }
+
+    async function withBusy(btnIds, outElId, fn) {
+      const btns = btnIds.map(id => document.getElementById(id)).filter(Boolean);
+      btns.forEach(b => { b.disabled = true; });
+      try {
+        await fn();
+      } catch (err) {
+        if (outElId) {
+          document.getElementById(outElId).textContent = JSON.stringify(
+            { error: err?.message || String(err) },
+            null,
+            2
+          );
+        }
+      } finally {
+        btns.forEach(b => { b.disabled = false; });
+      }
+    }
+
+    function requireScope(outElId) {
+      const tenantId = document.getElementById("tenantId").value.trim();
+      const projectId = document.getElementById("projectSelect").value.trim();
+      if (!tenantId || !projectId) {
+        document.getElementById(outElId).textContent = "请先登录并选择有效的租户与项目。";
+        return null;
+      }
+      return {
+        tenantId: encodeURIComponent(tenantId),
+        projectId: encodeURIComponent(projectId),
+      };
+    }
+
+    async function checkHealth() {
+      const el = document.getElementById("healthBadge");
+      try {
+        const r = await api("/api/v1/health");
+        if (r.ok && r.data.status === "ok") {
+          el.textContent = "服务正常：ETL 后端 + 知识库已连通";
+          el.className = "badge ok";
+        } else {
+          el.textContent = "部分降级：" + (r.data?.status || r.status);
+          el.className = "badge warn";
+        }
+      } catch (err) {
+        el.textContent = "连接异常：网关未就绪";
+        el.className = "badge err";
+      }
+    }
+
+    async function doLogin(event) {
+      if (event) event.preventDefault();
+      await withBusy(["btnLogin", "btnRefreshMe", "btnLogout"], "authOut", async () => {
+        const pwEl = document.getElementById("password");
+        const r = await api("/api/v1/auth/login", {
+          method: "POST",
+          body: JSON.stringify({
+            tenant: document.getElementById("tenantSlug").value.trim(),
+            username: document.getElementById("username").value.trim(),
+            password: pwEl.value,
+          }),
+        });
+        pwEl.value = "";
+        document.getElementById("authOut").textContent = JSON.stringify(r, null, 2);
+        if (r.ok) await refreshMe();
+      });
+    }
+
+    async function doLogout() {
+      await withBusy(["btnLogin", "btnRefreshMe", "btnLogout"], "authOut", async () => {
+        const r = await api("/api/v1/auth/logout", { method: "POST" });
+        document.getElementById("tenantId").value = "";
+        document.getElementById("projectSelect").innerHTML = "";
+        document.getElementById("authOut").textContent = JSON.stringify(r.data, null, 2);
+      });
+    }
+
+    async function refreshMe() {
+      await withBusy(["btnRefreshMe"], "authOut", async () => {
+        const r = await api("/api/v1/auth/me");
+        if (!r.ok) {
+          document.getElementById("authOut").textContent = "尚未登录（请使用上方表单登录）";
+          return;
+        }
+        document.getElementById("authOut").textContent = JSON.stringify(r.data, null, 2);
+        if (r.data && r.data.tenant) {
+          document.getElementById("tenantId").value = r.data.tenant.id;
+          const sel = document.getElementById("projectSelect");
+          sel.innerHTML = "";
+          for (const p of r.data.projects || []) {
+            const opt = document.createElement("option");
+            opt.value = p.id;
+            opt.textContent = `${p.name} (${p.slug}) [${(p.roles || []).join(",")}]`;
+            sel.appendChild(opt);
+          }
+        }
+      });
+    }
+
+    async function runSync(full) {
+      const scope = requireScope("syncOut");
+      if (!scope) return;
+      await withBusy(["btnSyncInc", "btnSyncFull", "btnListKnowledge"], "syncOut", async () => {
+        document.getElementById("syncOut").textContent = "正在同步表结构与规则知识...";
+        const r = await api(`/api/v1/tenants/${scope.tenantId}/projects/${scope.projectId}/sync`, {
+          method: "POST",
+          body: JSON.stringify({ full_refresh: full, include_glossaries: true }),
+        });
+        document.getElementById("syncOut").textContent = JSON.stringify(r.data, null, 2);
+      });
+    }
+
+    async function listKnowledge() {
+      const scope = requireScope("syncOut");
+      if (!scope) return;
+      await withBusy(["btnSyncInc", "btnSyncFull", "btnListKnowledge"], "syncOut", async () => {
+        const r = await api(`/api/v1/tenants/${scope.tenantId}/projects/${scope.projectId}/knowledge/items`);
+        document.getElementById("syncOut").textContent = JSON.stringify(r.data, null, 2);
+      });
+    }
+
+    function renderQueryHits(data) {
+      const box = document.getElementById("querySummary");
+      if (!data || !Array.isArray(data.knowledge_refs)) {
+        box.innerHTML = "";
+        return;
+      }
+      const trace = data.retrieval_trace || {};
+      const citeMap = {};
+      for (const c of (trace.citations || [])) {
+        citeMap[c.ref_id] = c;
+      }
+      const rows = data.knowledge_refs.map((ref, idx) => {
+        const cite = citeMap[ref.ref_id] || {};
+        const score = typeof cite.score === "number" ? cite.score.toFixed(4) : "-";
+        const routes = (cite.routes || []).join("+") || "-";
+        const terms = (cite.matched_terms || []).slice(0, 4).join(", ") || "-";
+        return `<tr>
+          <td>${idx + 1}</td>
+          <td><span class="tag">${escapeHtml(ref.source_kind)}</span></td>
+          <td>${escapeHtml(ref.title)}<br/><span style="color:var(--muted)">${escapeHtml(ref.ref_id)}</span></td>
+          <td>${score}<br/><span style="color:var(--muted)">${escapeHtml(routes)}</span></td>
+          <td>${escapeHtml(terms)}</td>
+        </tr>`;
+      }).join("");
+      box.innerHTML = `<div class="hint" style="margin-top:10px">
+        检索模式：<code>${escapeHtml(trace.retrieval_mode || "-")}</code> ·
+        耗时：<code>${escapeHtml(trace.retrieval_ms ?? 0)} ms</code> ·
+        命中注入：<code>${escapeHtml(trace.injected_count ?? 0)}</code> 条 ·
+        报错二次检索：<code>${trace.error_re_retrieval_triggered ? "已触发" : "否"}</code>
+      </div>` + (rows ? `<table>
+        <thead><tr><th>#</th><th>知识类别</th><th>标题 / ID</th><th>综合分 / 召回路</th><th>精确命中词</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>` : `<div class="hint">暂无匹配片段（请先执行同步）。</div>`);
+    }
+
+    async function debugQuery(event) {
+      if (event) event.preventDefault();
+      const scope = requireScope("queryOut");
+      if (!scope) return;
+      await withBusy(["btnQuery"], "queryOut", async () => {
+        document.getElementById("queryOut").textContent = "正在检索...";
+        const splitCsv = (id) => document.getElementById(id).value.split(",").map(s => s.trim()).filter(Boolean);
+        const r = await api(`/api/v1/tenants/${scope.tenantId}/projects/${scope.projectId}/knowledge/query`, {
+          method: "POST",
+          body: JSON.stringify({
+            query: document.getElementById("ragQuery").value,
+            failed_gates: splitCsv("failedGates"),
+            error_codes: splitCsv("errorCodes"),
+            top_k: 8,
+            debug: true,
+          }),
+        });
+        renderQueryHits(r.data);
+        document.getElementById("queryOut").textContent = JSON.stringify(r.data, null, 2);
+      });
+    }
+
+    async function upsertGlossary(event) {
+      if (event) event.preventDefault();
+      const scope = requireScope("glossaryOut");
+      if (!scope) return;
+      await withBusy(["btnGlossarySave", "btnGlossaryDel"], "glossaryOut", async () => {
+        const r = await api(`/api/v1/tenants/${scope.tenantId}/projects/${scope.projectId}/glossaries`, {
+          method: "POST",
+          body: JSON.stringify({
+            items: [{
+              ref_id: document.getElementById("glossaryRefId").value.trim(),
+              title: document.getElementById("glossaryTitle").value.trim(),
+              content: document.getElementById("glossaryContent").value.trim(),
+              scope: "project_scoped",
+              source_kind: "glossary",
+            }],
+          }),
+        });
+        document.getElementById("glossaryOut").textContent = JSON.stringify(r.data, null, 2);
+      });
+    }
+
+    async function deleteGlossary() {
+      const scope = requireScope("glossaryOut");
+      if (!scope) return;
+      const refId = document.getElementById("glossaryRefId").value.trim();
+      if (!refId) return;
+      await withBusy(["btnGlossarySave", "btnGlossaryDel"], "glossaryOut", async () => {
+        const r = await api(
+          `/api/v1/tenants/${scope.tenantId}/projects/${scope.projectId}/glossaries/${encodeURIComponent(refId)}`,
+          { method: "DELETE" }
+        );
+        document.getElementById("glossaryOut").textContent = JSON.stringify(r.data, null, 2);
+      });
+    }
+
+    function renderEvalSummary(payload) {
+      const box = document.getElementById("evalSummary");
+      if (!payload || !payload.available || !payload.latest) {
+        box.innerHTML = `<div class="hint" style="margin-top:8px">暂无本地评测报告，可运行 <code>python evals/run_generation_comparison.py --mode controlled-demo --run-id demo-local</code> 生成。</div>`;
+        return;
+      }
+      const rep = payload.latest;
+      const n = rep.none_summary || {};
+      const r = rep.external_rag_summary || {};
+      const ks = r.knowledge_summary || {};
+      const pct = (v) => typeof v === "number" ? (v * 100).toFixed(1) + "%" : "-";
+      const guardOk = rep.guardrails?.all_passed ? "全部通过" : "存在异常";
+      box.innerHTML = `<div class="hint" style="margin-top:10px">
+        最新批次：<code>${escapeHtml(payload.latest_run_id)}</code> ·
+        评测模式：<code>${escapeHtml(rep.mode || "-")}</code> ·
+        真实大模型：<code>${rep.real_model ? "是 (real_model=true)" : "否 (离线冒烟演示)"}</code> ·
+        安全隔离校验：<code>${guardOk}</code>
+      </div>
+      <table>
+        <thead>
+          <tr><th>核心指标</th><th>无 RAG 基线 (none)</th><th>开启 RAG 增强 (external_rag)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>首次生成通过率</td><td>${n.first_correct ?? 0}/${n.denominator ?? 0} (${pct(n.first_accuracy)})</td><td><b>${r.first_correct ?? 0}/${r.denominator ?? 0} (${pct(r.first_accuracy)})</b></td></tr>
+          <tr><td>自动修复后通过率</td><td>${n.final_correct ?? 0}/${n.denominator ?? 0} (${pct(n.final_accuracy)})</td><td><b>${r.final_correct ?? 0}/${r.denominator ?? 0} (${pct(r.final_accuracy)})</b></td></tr>
+          <tr><td>知识引用覆盖率 / 平均条数</td><td>0%</td><td>${ks.cases_with_knowledge ?? 0}/${r.denominator ?? 0}（均 ${(ks.avg_citations_per_completed_case ?? 0).toFixed ? ks.avg_citations_per_completed_case.toFixed(1) : "-"} 条/例）</td></tr>
+          <tr><td>平均检索耗时</td><td>0 ms</td><td>${escapeHtml(rep.avg_retrieval_ms ?? 0)} ms</td></tr>
+        </tbody>
+      </table>`;
+    }
+
+    async function loadLatestEval() {
+      await withBusy(["btnEval"], "evalOut", async () => {
+        const r = await api("/api/v1/evals/latest");
+        renderEvalSummary(r.data);
+        document.getElementById("evalOut").textContent = JSON.stringify(r.data, null, 2);
+      });
+    }
+
+    checkHealth();
+    refreshMe();
+    loadLatestEval();
+  </script>
+</body>
+</html>

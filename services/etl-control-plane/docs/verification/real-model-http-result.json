@@ -1,0 +1,350 @@
+{
+  "recorded_date": "2026-11-15",
+  "timezone": "Asia/Shanghai",
+  "code_revision": "7dcc64975d57611cfd796d61d34ad8d6a0df03e1",
+  "source": "verify_real_design_http.py public HTTP assertions with isolated real PostgreSQL",
+  "level": "L2-real-model-public-http-real-postgresql",
+  "models": [
+    "step-3.5-flash",
+    "step-3.7-flash"
+  ],
+  "fallback": false,
+  "passed": true,
+  "exit_code": 0,
+  "versions": [
+    {
+      "id": "8eb1c091-4fca-4a30-bcd0-6407ae562893",
+      "model": "step-3.5-flash",
+      "bundle_sha256": "9bea03593f90f14fb3cdaab890fb75d9671dc311896fe973cd597dddc17a4ab7"
+    },
+    {
+      "id": "31ed41db-4b0a-43d2-9493-c32c11a49cf5",
+      "model": "step-3.7-flash",
+      "bundle_sha256": "9bea03593f90f14fb3cdaab890fb75d9671dc311896fe973cd597dddc17a4ab7"
+    }
+  ],
+  "gates_passed_for_both": [
+    "syntax",
+    "resources",
+    "tools",
+    "budget",
+    "mapping",
+    "schema",
+    "quality"
+  ],
+  "repair": [
+    {
+      "attempt": 1,
+      "status": "human_required",
+      "outcome": "human_required"
+    },
+    {
+      "attempt": 2,
+      "status": "human_required",
+      "outcome": "human_required"
+    }
+  ],
+  "repair_gate_evidence": {
+    "applies_to_successful_real_runs": ["22:11", "22:18"],
+    "historical_assertion": "Only checked nonempty gates when assessment was truthy; missing assessments or missing gate names could pass.",
+    "full_repair_responses_preserved": false,
+    "every_real_proposal_has_complete_seven_gates_verified": false,
+    "historical_backfill_possible": false,
+    "controlled_http_supplement": {
+      "script": "scripts/verify_design_repair_http.py:214-216",
+      "record": "docs/verification/issues-18-23-integration.md:30",
+      "complete_seven_gate_check_passed": true,
+      "level": "controlled HTTP with real isolated PostgreSQL; not real-model per-proposal proof"
+    },
+    "current_assertion": "after is not None requires assessment and all seven gate names; failed gates allowed",
+    "new_offline_contract_tests": 3,
+    "current_assertion_real_model_rerun": true,
+    "current_assertion_real_model_evidence": "supplemental_evidence.targeted_repair_run (22:44); historical successful runs remain unverified for this assertion"
+  },
+  "repair_cap": 2,
+  "third_repair_http_status": 409,
+  "real_negative_model": "__real_acceptance_missing_model__",
+  "negative_result": {
+    "status": "failed",
+    "failure": {
+      "code": "model_unavailable"
+    },
+    "plan": null,
+    "candidate_id": null,
+    "fallback": false,
+    "persistent": true
+  },
+  "checks": [
+    "missing-parameters-interrupt",
+    "same-workflow-fresh-process-resume",
+    "wrong-project-404",
+    "stale-revision-409",
+    "two-managed-real-models",
+    "deterministic-gates",
+    "immutable-versions",
+    "real-upstream-rejection-no-fallback",
+    "no-execution-run",
+    "public-response-secret-scan"
+  ],
+  "scope": {
+    "provider_response_injected": false,
+    "product_files_changed": false,
+    "engine_run_submitted": false,
+    "browser_ui_verified": false,
+    "full_parent_benchmark_verified": false,
+    "temporary_schema_removed": true
+  },
+  "prior_attempts": [
+    {
+      "passed": false,
+      "error": "generated_business_choice_changed",
+      "cause": "Acceptance script treated absent allow_empty and explicit false as different; product default semantics are equivalent."
+    },
+    {
+      "passed": false,
+      "error": "conversation_history_missing",
+      "cause": "Acceptance script assumed three message entries; product records one object per question-answer round."
+    }
+  ],
+  "followup_runs": [
+    {
+      "product_revision": "f6eb022",
+      "recorded_time": "22:15",
+      "passed": false,
+      "exit_code": 1,
+      "stage": "real_second_profile_complete_requirement",
+      "error": "real_workflow_failed",
+      "failure_code": null,
+      "classification": "unclassified; temporary schema removed before safe fixed-code diagnostic was added",
+      "prior_stages_passed": ["missing-parameters-interrupt", "same-workflow-fresh-process-resume"],
+      "root_cause_proven": false
+    },
+    {
+      "product_revision": "f6eb022",
+      "recorded_time": "22:18",
+      "acceptance_patch": "fixed-code-only failure diagnostics; product and model settings unchanged",
+      "passed": true,
+      "exit_code": 0,
+      "first_version_id": "3b463a19-73ef-416e-8671-bb7be9671ddf",
+      "second_version_id": "944035c3-14d8-4847-9982-50aa3fb1c460",
+      "both_bundle_sha256": "6e43c7a86253c745b0510aae9fd4e607fb0e3fa356ea9d9c005475b94a6824a1",
+      "both_models_seven_gates_passed": true,
+      "repair": [
+        {"attempt": 1, "status": "blocked", "outcome": "blocked"},
+        {"attempt": 2, "status": "repair_exhausted", "outcome": "repair_exhausted"}
+      ],
+      "repair_cap": 2,
+      "third_repair_http_status": 409,
+      "negative_model_fail_closed": true,
+      "prior_failure_reproduced": false,
+      "offline_contract_tests": 5
+    }
+  ],
+  "supplemental_evidence": {
+    "product_revision": "4c0aaca",
+    "acceptance_base_revision": "cfe6150a5f86a0c50099c2249758faa93b5fee1f",
+    "strengthened_full_run": {
+      "recorded_time": "22:36",
+      "passed": false,
+      "exit_code": 1,
+      "stage": "real_second_profile_complete_requirement",
+      "error": "real_workflow_failed:model_output_invalid",
+      "failure_code": "model_output_invalid",
+      "repair_gate_observations": [],
+      "prior_stages_passed": [
+        "missing-parameters-interrupt",
+        "same-workflow-fresh-process-resume",
+        "primary-freeze"
+      ],
+      "schema_cleanup_verified": true,
+      "raw_response_saved": false,
+      "root_cause_proven": false
+    },
+    "diagnostic_probe": {
+      "scenario": "one exact secondary complete requirement through public HTTP",
+      "model": "step-3.7-flash",
+      "requirement_chars": 865,
+      "status": "ready",
+      "response_shape": {
+        "response_bytes": 10134,
+        "finish_reason": "stop",
+        "content_chars": 1125,
+        "reasoning_chars": 2851,
+        "prompt_tokens": 2584,
+        "completion_tokens": 1462,
+        "total_tokens": 4046,
+        "content_json_valid": true,
+        "proposal_has_plan": true,
+        "proposal_has_questions": false,
+        "proposal_extra_fields": 0,
+        "proposal_schema_valid": true
+      },
+      "historical_failure_reproduced": false,
+      "historical_root_cause_proven": false,
+      "raw_response_saved": false
+    },
+    "hypotheses": [
+      {
+        "hypothesis": "4096 completion token truncation",
+        "current_probe": "finish_reason stop; 1462 completion tokens; not observed",
+        "historical_conclusion": "unknown"
+      },
+      {
+        "hypothesis": "missing or non-string content",
+        "current_probe": "string content length 1125; not observed",
+        "historical_conclusion": "unknown"
+      },
+      {
+        "hypothesis": "JSON or strict ModelProposal schema invalid",
+        "current_probe": "JSON and strict ModelProposal valid; not observed",
+        "historical_conclusion": "unknown"
+      },
+      {
+        "hypothesis": "long complete requirement changes output shape",
+        "current_probe": "same 865-character requirement produced a valid plan; not reproduced",
+        "historical_conclusion": "unknown"
+      }
+    ],
+    "targeted_repair_run": {
+      "recorded_time": "22:44",
+      "level": "L2-real-model-public-http-real-postgresql",
+      "scenario": "repair-only",
+      "models": [
+        "step-3.5-flash",
+        "step-3.7-flash"
+      ],
+      "fallback": false,
+      "passed": true,
+      "exit_code": 0,
+      "repair": [
+        {
+          "attempt": 1,
+          "status": "human_required",
+          "outcome": "human_required",
+          "after_present": false
+        },
+        {
+          "attempt": 2,
+          "status": "repair_exhausted",
+          "outcome": "repair_exhausted",
+          "after_present": true
+        }
+      ],
+      "repair_cap": 2,
+      "third_repair_http_status": 409,
+      "repair_gate_observations": [
+        {
+          "attempt": 2,
+          "outcome": "repair_exhausted",
+          "gates": [
+            {
+              "gate": "syntax",
+              "passed": true
+            },
+            {
+              "gate": "resources",
+              "passed": true
+            },
+            {
+              "gate": "tools",
+              "passed": true
+            },
+            {
+              "gate": "budget",
+              "passed": false
+            },
+            {
+              "gate": "mapping",
+              "passed": true
+            },
+            {
+              "gate": "schema",
+              "passed": true
+            },
+            {
+              "gate": "quality",
+              "passed": true
+            }
+          ]
+        }
+      ],
+      "every_actual_proposal_complete_seven_gates": true,
+      "at_least_one_actual_proposal": true,
+      "checks": [
+        "real-primary-generated-blocked-seed",
+        "real-secondary-profile-repair",
+        "protected-budget-preserved",
+        "persistent-cap-two",
+        "no-execution-run",
+        "public-response-and-audit-secret-scan"
+      ],
+      "model_response_shapes": [
+        {
+          "model": "step-3.5-flash",
+          "purpose": "blocked seed",
+          "response_bytes": 6977,
+          "finish_reason": "stop",
+          "content_chars": 1126,
+          "reasoning_chars": 1612,
+          "prompt_tokens": 2592,
+          "completion_tokens": 1030,
+          "total_tokens": 3622,
+          "content_json_valid": true,
+          "proposal_has_plan": true,
+          "proposal_has_questions": false,
+          "proposal_extra_fields": 0,
+          "proposal_schema_valid": true
+        },
+        {
+          "model": "step-3.7-flash",
+          "purpose": "repair attempt 1",
+          "response_bytes": 20769,
+          "finish_reason": "stop",
+          "content_chars": 252,
+          "reasoning_chars": 4900,
+          "prompt_tokens": 3081,
+          "completion_tokens": 2357,
+          "total_tokens": 5438,
+          "content_json_valid": true,
+          "proposal_has_plan": false,
+          "proposal_has_questions": true,
+          "proposal_extra_fields": 0,
+          "proposal_schema_valid": true
+        },
+        {
+          "model": "step-3.7-flash",
+          "purpose": "repair attempt 2",
+          "response_bytes": 5609,
+          "finish_reason": "stop",
+          "content_chars": 1107,
+          "reasoning_chars": 901,
+          "prompt_tokens": 3267,
+          "completion_tokens": 763,
+          "total_tokens": 4030,
+          "content_json_valid": true,
+          "proposal_has_plan": true,
+          "proposal_has_questions": false,
+          "proposal_extra_fields": 0,
+          "proposal_schema_valid": true
+        }
+      ],
+      "provider_response_injected": false,
+      "product_files_changed": false,
+      "raw_response_saved": false,
+      "full_chain_rerun": false,
+      "temporary_schema_cleanup": "isolated_api fixture finally"
+    }
+  },
+  "offline_checks": {
+    "safe_endpoint_cli": 1,
+    "safe_public_http": 1,
+    "business_semantics": 2,
+    "safe_fixed_failure_code": 1,
+    "repair_gate_contracts": 4,
+    "shape_diagnostics": 3,
+    "total_contract_tests": 12,
+    "compileall": true,
+    "diff_check": true,
+    "staged_authorized_value_scan": true
+  }
+}

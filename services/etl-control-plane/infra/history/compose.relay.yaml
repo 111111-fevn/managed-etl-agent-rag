@@ -1,0 +1,42 @@
+# Four owned relays. They are the only history worker egress endpoints.
+services:
+  history-relay-postgres:
+    image: ${HISTORY_RELAY_IMAGE:?immutable relay image digest}
+    container_name: history-relay-postgres
+    command: [--listen-port, "5432", --upstream-host, "172.19.0.2", --upstream-port, "5432"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs: [/tmp:rw,noexec,nosuid,size=4m]
+    networks: {history-private: {ipv4_address: ${HISTORY_RELAY_PG_IP:?fixed relay IP}}, etl-agent_default: {}}
+  history-relay-redis:
+    image: ${HISTORY_RELAY_IMAGE:?immutable relay image digest}
+    container_name: history-relay-redis
+    command: [--listen-port, "6379", --upstream-host, "172.19.0.3", --upstream-port, "6379"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs: [/tmp:rw,noexec,nosuid,size=4m]
+    networks: {history-private: {ipv4_address: ${HISTORY_RELAY_REDIS_IP:?fixed relay IP}}, etl-agent_default: {}}
+  history-relay-sql:
+    image: ${HISTORY_RELAY_IMAGE:?immutable relay image digest}
+    container_name: history-relay-sql
+    command: [--listen-port, "9030", --upstream-host, "172.19.0.6", --upstream-port, "9030"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs: [/tmp:rw,noexec,nosuid,size=4m]
+    networks: {history-private: {ipv4_address: ${HISTORY_RELAY_SQL_IP:?fixed relay IP}}, etl-agent_default: {}}
+  history-relay-backend:
+    image: ${HISTORY_RELAY_IMAGE:?immutable relay image digest}
+    container_name: history-relay-backend
+    command: [--listen-port, "8040", --upstream-host, "172.20.0.10", --upstream-port, "8040"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs: [/tmp:rw,noexec,nosuid,size=4m]
+    networks: {history-private: {ipv4_address: ${HISTORY_RELAY_BE_IP:?fixed relay IP}}, etl-connectors: {}}
+networks:
+  history-private: {external: true, name: ${HISTORY_NETWORK_NAME:?internal network}}
+  etl-agent_default: {external: true}
+  etl-connectors: {external: true}

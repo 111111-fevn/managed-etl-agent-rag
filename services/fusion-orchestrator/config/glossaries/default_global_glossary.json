@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "description": "Configurable global_readonly ETL domain business & compiler glossary synced into rag-knowledge",
+  "items": [
+    {
+      "ref_id": "glossary:global:etl-plan-tools-order",
+      "source_kind": "glossary",
+      "scope": "global_readonly",
+      "title": "EtlPlan tools 声明与排序规范",
+      "content": "EtlPlan 的 tools 字段必须严格等于按字典序排序后的 [<source_kind>.read, doris.write]，例如 MySQL 源为 [\"doris.write\", \"mysql.read\"]，PostgreSQL 源为 [\"doris.write\", \"postgresql.read\"]，CSV 源为 [\"csv.read\", \"doris.write\"]。不得添加未授权工具名。"
+    },
+    {
+      "ref_id": "glossary:global:not-null-quality-contract",
+      "source_kind": "glossary",
+      "scope": "global_readonly",
+      "title": "可空源列到非空目标列的非空质量规则口径",
+      "content": "当源表某列 nullable=true 且映射至目标 Doris 表 nullable=false 的字段时，必须在 EtlPlan.quality 中显式声明 {\"kind\": \"not_null\", \"field\": \"<target_field>\"}，否则确定性门禁将返回 nullability 错误。"
+    },
+    {
+      "ref_id": "glossary:global:trim-and-filter-rules",
+      "source_kind": "glossary",
+      "scope": "global_readonly",
+      "title": "文本去空格清洗（trim）与过滤条件（filters）口径",
+      "content": "cleaning 仅允许对已映射的非主键文本目标字段执行 trim（{\"kind\": \"trim\", \"field\": \"<target_text_field>\"}）；filters 仅允许对源表中的整型或文本列执行受支持比较运算，且不得使用自由 SQL 表达式。"
+    },
+    {
+      "ref_id": "glossary:global:bounded-incremental-and-dimension",
+      "source_kind": "glossary",
+      "scope": "global_readonly",
+      "title": "有界增量同步与当前维度刷新业务口径",
+      "content": "bounded_incremental 仅支持 MySQL 源且必须具备非空 BIGINT UTC 微秒时间列与单整数主键；current_dimension 必须搭配 mode=bounded_incremental 使用，不能用于全量覆盖或 PostgreSQL/CSV 源。"
+    },
+    {
+      "ref_id": "glossary:global:default-budget-limits",
+      "source_kind": "glossary",
+      "scope": "global_readonly",
+      "title": "受管 ETL 运行预算上限与默认安全值",
+      "content": "默认预算需满足平台确定性上限：max_rows<=100000，max_bytes<=268435456（256MiB），max_seconds<=600，0<=max_reject_ratio<=0.2，1<=max_amplification<=2.0。allow_empty 默认为 false，仅在需求明确允许空结果替换时设为 true。"
+    }
+  ]
+}

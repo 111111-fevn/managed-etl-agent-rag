@@ -1,0 +1,182 @@
+# Standalone Linux/amd64 delivery. Does not extend or address the shared etl-agent project.
+name: etl-delivery
+x-runtime: &runtime
+  DATABASE_URL: postgresql+psycopg://etl:${POSTGRES_PASSWORD:?Run delivery.py init}@postgres:5432/etl_control
+  REDIS_URL: redis://redis:6379/0
+  SECRET_PROFILE: ${SECRET_PROFILE:-encrypted}
+  SECRET_MASTER_KEY: ${SECRET_MASTER_KEY-}
+  COMMAND_PUBLIC_KEY: ${COMMAND_PUBLIC_KEY-}
+  EXECUTION_ADAPTER: real
+  CONNECTOR_RESOURCES_FILE: ${CONNECTOR_RESOURCES_FILE:-/run/identity/connectors/resources.json}
+  REAL_NETWORK_RECEIPT_FILE: /run/identity/real/network-receipt.json
+  REAL_INGRESS_HMAC_KEY: ${REAL_INGRESS_HMAC_KEY-}
+  VAULT_ADDR: ${VAULT_ADDR-}
+  VAULT_TOKEN_FILE: ${VAULT_TOKEN_FILE-}
+  VAULT_KV_MOUNT: ${VAULT_KV_MOUNT:-secret}
+  VAULT_KV_PREFIX: ${VAULT_KV_PREFIX:-etl-agent}
+  VAULT_CACERT: ${VAULT_CACERT-}
+  VAULT_ALLOW_INSECURE_HTTP: ${VAULT_ALLOW_INSECURE_HTTP:-false}
+x-app: &app
+  image: etl-delivery-api:issue29
+  build: ./backend
+  environment: *runtime
+  volumes:
+    - ./.runtime:/run/identity
+    - ./.runtime/vault:/run/vault:ro
+  depends_on:
+    api: {condition: service_healthy}
+  restart: unless-stopped
+  networks: [control, data]
+services:
+  postgres:
+    image: postgres:17.6-alpine
+    environment:
+      POSTGRES_USER: etl
+      POSTGRES_DB: etl_control
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes: [postgres_data:/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U etl -d etl_control']
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    networks: [control]
+  redis:
+    image: redis:7.4.5-alpine
+    command: [redis-server, --appendonly, 'yes']
+    volumes: [redis_data:/data]
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    networks: [control]
+  api:
+    <<: *app
+    environment:
+      <<: *runtime
+      BOOTSTRAP_DIR: ${BOOTSTRAP_DIR:-/run/identity}
+      EVIDENCE_SIGNING_KEY: ${EVIDENCE_SIGNING_KEY:?Run delivery.py init}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      DESIGN_MODEL_BASE_URL: ${DESIGN_MODEL_BASE_URL-}
+      DESIGN_MODEL_API_KEY: ${DESIGN_MODEL_API_KEY-}
+      DESIGN_MODEL_NAME: ${DESIGN_MODEL_NAME-}
+      DESIGN_MODEL_PROFILES_JSON: ${DESIGN_MODEL_PROFILES_JSON-}
+      ETL_DESIGN_PRIMARY_KEY: ${ETL_DESIGN_PRIMARY_KEY-}
+      ETL_DESIGN_SECONDARY_KEY: ${ETL_DESIGN_SECONDARY_KEY-}
+    ports: ['127.0.0.1:${DELIVERY_API_PORT:-18000}:8000']
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health')"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  worker:
+    <<: *app
+    command: [celery, -A, app.celery_app:celery, worker, --loglevel=INFO, --concurrency=2, -Q, managed_commands]
+  publisher:
+    <<: *app
+    command: [python, -m, app.outbox_publisher]
+  schedule-worker:
+    <<: *app
+    command: [celery, -A, app.schedule_runtime:celery, worker, --loglevel=INFO, --concurrency=1, -Q, preparation_schedules]
+  beat:
+    <<: *app
+    command: [celery, -A, app.schedule_runtime:celery, beat, --loglevel=INFO, --schedule=/tmp/celerybeat-schedule]
+  web:
+    image: etl-delivery-web:issue29
+    build: ./frontend
+    ports: ['127.0.0.1:${DELIVERY_WEB_PORT:-18080}:80']
+    depends_on:
+      api: {condition: service_healthy}
+    networks: [control]
+  mysql:
+    image: mysql:8.0.46
+    platform: linux/amd64
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Run delivery.py init}
+      MYSQL_DATABASE: etl_demo
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./infra/delivery/source.sql:/docker-entrypoint-initdb.d/source.sql:ro
+    healthcheck:
+      test: [CMD-SHELL, 'MYSQL_PWD="$$MYSQL_ROOT_PASSWORD" mysql -uroot -e "SELECT 1"']
+      interval: 5s
+      timeout: 5s
+      retries: 60
+    networks: [data]
+  doris-fe:
+    image: etl-delivery-doris-fe:3.0.8
+    build: ./infra/delivery/doris-fe
+    platform: linux/amd64
+    environment:
+      FE_SERVERS: fe1:172.31.29.10:9010
+      FE_ID: '1'
+    volumes: [doris_meta:/opt/apache-doris/fe/doris-meta, doris_fe_log:/opt/apache-doris/fe/log]
+    healthcheck:
+      test: [CMD-SHELL, "curl -fsS http://127.0.0.1:8030/api/bootstrap | grep -Eq '\"code\"[[:space:]]*:[[:space:]]*0([,}]|[[:space:]])'"]
+      interval: 10s
+      timeout: 5s
+      retries: 60
+    networks:
+      data: {ipv4_address: 172.31.29.10}
+  doris-be:
+    image: apache/doris:be-3.0.8@sha256:a337e2b17a65c86c22a1205467a825d46dc3380c94ba8024e53eea033641f12e
+    platform: linux/amd64
+    environment:
+      FE_SERVERS: fe1:172.31.29.10:9010
+      BE_ADDR: 172.31.29.11:9050
+    volumes: [doris_storage:/opt/apache-doris/be/storage, doris_be_log:/opt/apache-doris/be/log]
+    depends_on:
+      doris-fe: {condition: service_healthy}
+    healthcheck:
+      test: [CMD-SHELL, 'curl -fsS http://127.0.0.1:8040/api/health']
+      interval: 10s
+      timeout: 5s
+      retries: 60
+    networks:
+      data: {ipv4_address: 172.31.29.11}
+  seatunnel:
+    image: etl-delivery-seatunnel:2.3.12-java17
+    build:
+      context: .
+      dockerfile: infra/delivery/seatunnel.Dockerfile
+    platform: linux/amd64
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    volumes:
+      - seatunnel_logs:/opt/seatunnel/logs
+      - ./.runtime/real/csv:/run/identity/real/csv:ro
+    healthcheck:
+      test: [CMD-SHELL, 'curl -fsS http://127.0.0.1:8080/overview']
+      interval: 10s
+      timeout: 5s
+      retries: 60
+    networks: [data]
+  vault:
+    image: hashicorp/vault:1.18.3
+    profiles: [vault]
+    cap_add: [IPC_LOCK]
+    command: [server]
+    volumes:
+      - ./infra/delivery/vault.hcl:/vault/config/local.hcl:ro
+      - vault_data:/vault/file
+    networks: [control]
+networks:
+  control:
+  data:
+    internal: true
+    ipam:
+      config: [{subnet: 172.31.29.0/24}]
+volumes:
+  postgres_data:
+  redis_data:
+  mysql_data:
+  doris_meta:
+  doris_storage:
+  doris_fe_log:
+  doris_be_log:
+  seatunnel_logs:
+  vault_data:

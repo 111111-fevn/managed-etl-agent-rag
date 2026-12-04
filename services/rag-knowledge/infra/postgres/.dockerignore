@@ -1,0 +1,8 @@
+*
+!Dockerfile
+!initdb/
+!initdb/**
+!verify.sql
+!.implementation/
+!.implementation/pg_search-0.26.4.deb
+!.implementation/pgvector-0.8.6.tar.gz

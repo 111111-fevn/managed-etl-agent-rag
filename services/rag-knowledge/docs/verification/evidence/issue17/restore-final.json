@@ -1,0 +1,4929 @@
+{
+  "schema": 1,
+  "purpose": "issue17 remaining restore verification",
+  "checks": {
+    "pg_restore_exit_on_error": true,
+    "real_login": true,
+    "raw_download_matches_backup": true,
+    "fixture_document_citation_readable_before_delete": true,
+    "fixture_history_answer_visible_before_delete": true,
+    "actual_delete": true,
+    "fixture_old_snapshot_citation_denied_after_delete": true,
+    "fixture_history_answer_denied_after_delete": true,
+    "original_http_readable": true,
+    "deleted_public_document_routes_denied": true,
+    "baseline_all_tables_equal": true,
+    "all_required_checks_passed": true
+  },
+  "http": [
+    {
+      "label": "restored-user-login:7a8ad72b232a",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "request_id": "3f2fe2f9-2180-43b1-95af-60bd982bb542",
+      "body_bytes": 1219,
+      "body_sha256": "aa1a20ad852559d103c5950e13ec6bcfceae550f69b193ff50d089d9677cb1cc"
+    },
+    {
+      "label": "restored-user-login:65a10e1c600b",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "request_id": "326c7888-a936-40db-a66c-9b2aed46f5b2",
+      "body_bytes": 1194,
+      "body_sha256": "d8faff0263cb7ca8d8151f7a1904bc0ed8a061f22a7d98f85dd5552d6e262d9e"
+    },
+    {
+      "label": "restored-current-identity",
+      "method": "GET",
+      "path": "/auth/me",
+      "status": 200,
+      "request_id": "222f1a71-4845-4728-b4f1-64cd4ae46372",
+      "body_bytes": 843,
+      "body_sha256": "0f49d6fc0e0438f092c84278b3a6895acce0f84f24a8563d6ba2554e367f4323"
+    },
+    {
+      "label": "restored-document-read",
+      "method": "GET",
+      "path": "/documents/fc30c0e5-8372-4465-ad0d-2019edcb1780",
+      "status": 200,
+      "request_id": "bb21b69c-894c-4380-9765-a469aba4b8ce",
+      "body_bytes": 596,
+      "body_sha256": "c88265cb5051cb8b5d692b1f5a10455223da1b002026c0f96446de07da9d44ec"
+    },
+    {
+      "label": "restored-original-download",
+      "method": "GET",
+      "path": "/documents/fc30c0e5-8372-4465-ad0d-2019edcb1780/download",
+      "status": 200,
+      "request_id": "559fe0f0-b310-478b-ae50-5201349bca81",
+      "body_bytes": 158,
+      "body_sha256": "1252837023b1c4753fa44de348d451fb628cbdd5a02e78b314339aee7d9790b6"
+    },
+    {
+      "label": "restored-chunks-read",
+      "method": "GET",
+      "path": "/documents/fc30c0e5-8372-4465-ad0d-2019edcb1780/chunks",
+      "status": 200,
+      "request_id": "cda948ab-76dc-4290-8489-4b40a3a8db72",
+      "body_bytes": 1060,
+      "body_sha256": "a424292749cc9ef8e9215f0e372b77c0221f217925e5e1a79101300a0d3a0cc6"
+    },
+    {
+      "label": "restored-published-faq-read",
+      "method": "GET",
+      "path": "/faqs/f1526868-f229-4fd5-b2d6-67b6a54433fc",
+      "status": 200,
+      "request_id": "46d4c586-adf8-4e21-a2ed-82d309488e4c",
+      "body_bytes": 562,
+      "body_sha256": "d678037a5c1b5ac899df0de91f36f6390587f0bd3ce485c5706a34407978c896"
+    },
+    {
+      "label": "restored-citation-owner-read",
+      "method": "GET",
+      "path": "/citations/40f14c4c-97fa-4af4-a6ee-5da402ea8e05",
+      "status": 200,
+      "request_id": "5e48e74a-1d65-47ad-939c-0a7050e1ccbc",
+      "body_bytes": 493,
+      "body_sha256": "8b2a8e5add629ec86f0a01f3a943fccce87f9f4f29a811bb2d20a4b83fa6e7bd"
+    },
+    {
+      "label": "restored-history-before-delete",
+      "method": "GET",
+      "path": "/chat/conversations/b671d0cb-700e-4d8e-8d12-c87d07dc96bb",
+      "status": 200,
+      "request_id": "0685555d-56c3-4466-aaac-72bb43f9f7af",
+      "body_bytes": 451,
+      "body_sha256": "ba37b963a39718f49b2625f8062941c7728f6230fcafd6c72f8d4f29184e6519"
+    },
+    {
+      "label": "unauthenticated-citation-denied",
+      "method": "GET",
+      "path": "/citations/40f14c4c-97fa-4af4-a6ee-5da402ea8e05",
+      "status": 401,
+      "request_id": "2659190d-d9cf-40ed-bc7b-194feaf4292f",
+      "body_bytes": 123,
+      "body_sha256": "9c386b5f6b0f83165df70aa54fbffb9cf2527f87ca4121d4176b82814d12a07e"
+    },
+    {
+      "label": "fixture-document-citation-before-delete",
+      "method": "GET",
+      "path": "/citations/154a18e1-de45-45da-a5e6-9d7141d8a1cc",
+      "status": 200,
+      "request_id": "6dc0d5b0-c0f9-4464-b552-2a5f493b08f5",
+      "body_bytes": 1227,
+      "body_sha256": "01b22cf3203798af8504528e01a881065b9f5e07ad59c0e2f93a1f74cb5721f4"
+    },
+    {
+      "label": "fixture-document-history-before-delete",
+      "method": "GET",
+      "path": "/chat/conversations/928a5a5c-8fd7-415f-bee3-0e6dc783d01f",
+      "status": 200,
+      "request_id": "69976ffb-d586-4073-b2c7-e5fda089c6cb",
+      "body_bytes": 426,
+      "body_sha256": "8c04057119341c7005d3a067ef9f59d97adcf9470593d11f81b1114fe20e75db"
+    },
+    {
+      "label": "fixture-document-citation-other-user-denied",
+      "method": "GET",
+      "path": "/citations/154a18e1-de45-45da-a5e6-9d7141d8a1cc",
+      "status": 404,
+      "request_id": "2d6a712e-bd17-4c18-91f8-9f9515fdb373",
+      "body_bytes": 99,
+      "body_sha256": "88820ecea76841c7684bc7fac709633fa42d5473f261bc116909e97739ebe05d"
+    },
+    {
+      "label": "restored-document-delete",
+      "method": "DELETE",
+      "path": "/documents/fc30c0e5-8372-4465-ad0d-2019edcb1780?revision=2",
+      "status": 200,
+      "request_id": "e500de8c-6b36-4881-bd7b-348423471680",
+      "body_bytes": 73,
+      "body_sha256": "1bb2047c1a3f5805239c17f3ad8490a0a73d2114633cf1b77b0c0dd6c601ed38"
+    },
+    {
+      "label": "document-denied-after-delete",
+      "method": "GET",
+      "path": "/documents/fc30c0e5-8372-4465-ad0d-2019edcb1780",
+      "status": 404,
+      "request_id": "d1b4c0d3-ae08-40cf-befd-f34763d9fd2f",
+      "body_bytes": 99,
+      "body_sha256": "3d539f458d0e697b450f825b2137b8f980b4d7aac209265cfbace3637299eef3"
+    },
+    {
+      "label": "download-denied-after-delete",
+      "method": "GET",
+      "path": "/documents/fc30c0e5-8372-4465-ad0d-2019edcb1780/download",
+      "status": 404,
+      "request_id": "abee7bb8-4d31-489b-b1a1-e3019464eb0f",
+      "body_bytes": 99,
+      "body_sha256": "a6e7c373f9bc805018e18ff4f2446eac4f07b999b5bc5d9f532a9fb3dd893cce"
+    },
+    {
+      "label": "chunks-denied-after-delete",
+      "method": "GET",
+      "path": "/documents/fc30c0e5-8372-4465-ad0d-2019edcb1780/chunks",
+      "status": 404,
+      "request_id": "5ed50f6b-3ee3-4202-a145-5ca537df280a",
+      "body_bytes": 99,
+      "body_sha256": "1a09947594c183ea96a3a97864c479c7a7b712958b0ab616982d85d59cbafa13"
+    },
+    {
+      "label": "original-independent-faq-citation-after-document-delete",
+      "method": "GET",
+      "path": "/citations/40f14c4c-97fa-4af4-a6ee-5da402ea8e05",
+      "status": 200,
+      "request_id": "40eb9363-9881-4552-89a5-258a762ed66b",
+      "body_bytes": 493,
+      "body_sha256": "8b2a8e5add629ec86f0a01f3a943fccce87f9f4f29a811bb2d20a4b83fa6e7bd"
+    },
+    {
+      "label": "original-independent-faq-history-after-document-delete",
+      "method": "GET",
+      "path": "/chat/conversations/b671d0cb-700e-4d8e-8d12-c87d07dc96bb",
+      "status": 200,
+      "request_id": "809793d6-ae23-4b9f-afa0-3dd945def5a0",
+      "body_bytes": 451,
+      "body_sha256": "ba37b963a39718f49b2625f8062941c7728f6230fcafd6c72f8d4f29184e6519"
+    },
+    {
+      "label": "fixture-old-snapshot-document-citation-after-delete",
+      "method": "GET",
+      "path": "/citations/154a18e1-de45-45da-a5e6-9d7141d8a1cc",
+      "status": 404,
+      "request_id": "a25cccc9-e465-4a88-a178-6f2d0d3969c4",
+      "body_bytes": 99,
+      "body_sha256": "cf600e313941533158a8f20bd6e9f416b360d063a77ee41f6303b80eddde2228"
+    },
+    {
+      "label": "fixture-document-history-after-delete",
+      "method": "GET",
+      "path": "/chat/conversations/928a5a5c-8fd7-415f-bee3-0e6dc783d01f",
+      "status": 200,
+      "request_id": "ee17eaa1-3f8a-45f1-9bdb-7699048e4b2b",
+      "body_bytes": 418,
+      "body_sha256": "8cf659ea52ce29b2ae2f0ff119c58f91212b3366ba3cbd633407b040bda56cbb"
+    }
+  ],
+  "limitations": [
+    "Existing restored enabled-user passwords reset only in restore database for actual login; original credential values not available. Baseline comparisons precede this change.",
+    "Original backup had no deleted document and only FAQ-backed chat. Document-backed citation/history revocation is supplemental restore-only fixture, not original backup data.",
+    "Restored-user login validates the actual credential hashing/session/JWT path after a restore-only credential reset; original forgotten credentials were not recovered.",
+    "Internal immutable store with a pre-delete authorization pin retains bytes. Public document/citation/history routes enforce live authorization; no claim of physical byte erasure.",
+    "Docker API access from child subprocess was denied; parent executed pg_restore via its available tool channel. All restore attempts reused the same unique restore database name; no backup was rerun."
+  ],
+  "safety": {
+    "old_databases_written": false,
+    "credentials_emitted": false,
+    "product_code_modified": false,
+    "new_restore_database_cleaned": true,
+    "restore_database_absent_independent_check": true
+  },
+  "original_backup_verification": {
+    "schema": 1,
+    "purpose": "issue17 remaining restore verification",
+    "checks": {
+      "pg_restore_exit_on_error": true,
+      "real_login": true,
+      "raw_download_matches_backup": true,
+      "actual_delete": true
+    },
+    "http": [
+      {
+        "label": "restored-user-login:7a8ad72b232a",
+        "method": "POST",
+        "path": "/auth/login",
+        "status": 200,
+        "request_id": "1148bea2-0816-47a7-8568-c846b79e5ae4",
+        "body_bytes": 1219,
+        "body_sha256": "517c13fa6233efc0678b22a94d948567ee7ed4098fea724353e26e3d76c47a6a"
+      },
+      {
+        "label": "restored-user-login:65a10e1c600b",
+        "method": "POST",
+        "path": "/auth/login",
+        "status": 200,
+        "request_id": "bbd6e26f-669f-42f1-8ccd-244d4c3673a8",
+        "body_bytes": 1194,
+        "body_sha256": "f07640d6ef268b81e754a260b6a5acf4a2a6d1d3d5bf4cccb7ae2fb144993bfa"
+      },
+      {
+        "label": "restored-current-identity",
+        "method": "GET",
+        "path": "/auth/me",
+        "status": 200,
+        "request_id": "53c711dd-f353-4846-b668-786a52d845cc",
+        "body_bytes": 843,
+        "body_sha256": "0f49d6fc0e0438f092c84278b3a6895acce0f84f24a8563d6ba2554e367f4323"
+      },
+      {
+        "label": "restored-document-read",
+        "method": "GET",
+        "path": "/documents/fc30c0e5-8372-4465-ad0d-2019edcb1780",
+        "status": 200,
+        "request_id": "2eb99536-998c-4ae2-92fa-8606e6f1e993",
+        "body_bytes": 596,
+        "body_sha256": "c88265cb5051cb8b5d692b1f5a10455223da1b002026c0f96446de07da9d44ec"
+      },
+      {
+        "label": "restored-original-download",
+        "method": "GET",
+        "path": "/documents/fc30c0e5-8372-4465-ad0d-2019edcb1780/download",
+        "status": 200,
+        "request_id": "e62d85c5-8bc1-4cd4-86a3-1bb219fa30e5",
+        "body_bytes": 158,
+        "body_sha256": "1252837023b1c4753fa44de348d451fb628cbdd5a02e78b314339aee7d9790b6"
+      },
+      {
+        "label": "restored-chunks-read",
+        "method": "GET",
+        "path": "/documents/fc30c0e5-8372-4465-ad0d-2019edcb1780/chunks",
+        "status": 200,
+        "request_id": "7b8dd882-f03a-4e79-98b1-3f2a5ce9316d",
+        "body_bytes": 1060,
+        "body_sha256": "a424292749cc9ef8e9215f0e372b77c0221f217925e5e1a79101300a0d3a0cc6"
+      },
+      {
+        "label": "restored-published-faq-read",
+        "method": "GET",
+        "path": "/faqs/f1526868-f229-4fd5-b2d6-67b6a54433fc",
+        "status": 200,
+        "request_id": "8702a3a9-6e48-4170-879e-d506579f318c",
+        "body_bytes": 562,
+        "body_sha256": "d678037a5c1b5ac899df0de91f36f6390587f0bd3ce485c5706a34407978c896"
+      },
+      {
+        "label": "restored-citation-owner-read",
+        "method": "GET",
+        "path": "/citations/40f14c4c-97fa-4af4-a6ee-5da402ea8e05",
+        "status": 200,
+        "request_id": "f11f6659-660d-49c2-88ca-dc625788c7ff",
+        "body_bytes": 493,
+        "body_sha256": "8b2a8e5add629ec86f0a01f3a943fccce87f9f4f29a811bb2d20a4b83fa6e7bd"
+      },
+      {
+        "label": "restored-history-before-delete",
+        "method": "GET",
+        "path": "/chat/conversations/b671d0cb-700e-4d8e-8d12-c87d07dc96bb",
+        "status": 200,
+        "request_id": "caa014e9-fa4b-412e-8b43-32ab03dd22f0",
+        "body_bytes": 451,
+        "body_sha256": "ba37b963a39718f49b2625f8062941c7728f6230fcafd6c72f8d4f29184e6519"
+      },
+      {
+        "label": "unauthenticated-citation-denied",
+        "method": "GET",
+        "path": "/citations/40f14c4c-97fa-4af4-a6ee-5da402ea8e05",
+        "status": 401,
+        "request_id": "15d22a72-ab5c-4b21-8ac1-6364b781c99e",
+        "body_bytes": 123,
+        "body_sha256": "a6c79cd6f24fa8905a64393038005d7cdb9dec1d359c122f1166ce8f9a68d641"
+      },
+      {
+        "label": "restored-document-delete",
+        "method": "DELETE",
+        "path": "/documents/fc30c0e5-8372-4465-ad0d-2019edcb1780?revision=2",
+        "status": 200,
+        "request_id": "6ab73dc2-cbb4-410b-943f-c1ed947d4746",
+        "body_bytes": 73,
+        "body_sha256": "1bb2047c1a3f5805239c17f3ad8490a0a73d2114633cf1b77b0c0dd6c601ed38"
+      },
+      {
+        "label": "document-denied-after-delete",
+        "method": "GET",
+        "path": "/documents/fc30c0e5-8372-4465-ad0d-2019edcb1780",
+        "status": 404,
+        "request_id": "5961bef2-738f-475e-a110-ce2a3973dff5",
+        "body_bytes": 99,
+        "body_sha256": "1fcf41092b2c57368d93baa512e718d170c7295e1fa281f9e18695d591036c43"
+      },
+      {
+        "label": "download-denied-after-delete",
+        "method": "GET",
+        "path": "/documents/fc30c0e5-8372-4465-ad0d-2019edcb1780/download",
+        "status": 404,
+        "request_id": "6ea5d069-f409-4b0c-abd1-0727bfc0b3c4",
+        "body_bytes": 99,
+        "body_sha256": "db80317fc142bae48e5182ead97de25454ed9b7ac71f53bb63839699aa2cd57f"
+      },
+      {
+        "label": "chunks-denied-after-delete",
+        "method": "GET",
+        "path": "/documents/fc30c0e5-8372-4465-ad0d-2019edcb1780/chunks",
+        "status": 404,
+        "request_id": "b0cf8dfa-939d-44af-8460-771f171ee5f5",
+        "body_bytes": 99,
+        "body_sha256": "2337d65362856bbbd3ecab7b48dadf88dceb6c42b880f693ec274a41f2694a7c"
+      },
+      {
+        "label": "original-independent-faq-citation-after-document-delete",
+        "method": "GET",
+        "path": "/citations/40f14c4c-97fa-4af4-a6ee-5da402ea8e05",
+        "status": 200,
+        "request_id": "25d20f2f-ce8b-4dd8-bb2f-a9014b69d283",
+        "body_bytes": 493,
+        "body_sha256": "8b2a8e5add629ec86f0a01f3a943fccce87f9f4f29a811bb2d20a4b83fa6e7bd"
+      },
+      {
+        "label": "original-independent-faq-history-after-document-delete",
+        "method": "GET",
+        "path": "/chat/conversations/b671d0cb-700e-4d8e-8d12-c87d07dc96bb",
+        "status": 200,
+        "request_id": "2b9795c8-d693-473e-bfe3-fa0851d6b734",
+        "body_bytes": 451,
+        "body_sha256": "ba37b963a39718f49b2625f8062941c7728f6230fcafd6c72f8d4f29184e6519"
+      }
+    ],
+    "limitations": [
+      "Existing restored enabled-user passwords reset only in restore database for actual login; original credential values not available. Baseline comparisons precede this change."
+    ],
+    "safety": {
+      "old_databases_written": false,
+      "credentials_emitted": false,
+      "product_code_modified": false,
+      "new_restore_database_cleaned": true
+    },
+    "dump": {
+      "sha256": "5b785894d80d2ba29f70de173bc1bbd586b6cc10a72fe29ce493992474d70b17",
+      "size_bytes": 241059,
+      "existing_backup_reused": true,
+      "backup_not_rerun": true
+    },
+    "source_database": "<owned-delivery-redacted>",
+    "restore_database": "knowledge_restore_final_05ec24e911aa48cc",
+    "phase": "completed",
+    "restore_executor": "parent authorized Docker channel",
+    "comparison": {
+      "timing": "before any restore DB fixture or login mutation",
+      "tables": [
+        {
+          "table": "public.analytics_pending",
+          "source_rows": 0,
+          "restored_rows": 0,
+          "all_columns": [
+            "request_id",
+            "changed_at"
+          ],
+          "field_equal": {
+            "request_id": true,
+            "changed_at": true
+          },
+          "row_association_equal": true,
+          "source_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "restored_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "public.analytics_turns",
+          "source_rows": 1,
+          "restored_rows": 1,
+          "all_columns": [
+            "request_id",
+            "owner_id",
+            "accepted_at",
+            "fact",
+            "projected_at",
+            "projection_version"
+          ],
+          "field_equal": {
+            "request_id": true,
+            "owner_id": true,
+            "accepted_at": true,
+            "fact": true,
+            "projected_at": true,
+            "projection_version": true
+          },
+          "row_association_equal": true,
+          "source_digest": "5e994638fa5e5f850a20378a545ac5d428642366e350018ad7e82fb5e5c8b3d3",
+          "restored_digest": "5e994638fa5e5f850a20378a545ac5d428642366e350018ad7e82fb5e5c8b3d3"
+        },
+        {
+          "table": "public.analytics_visits",
+          "source_rows": 1,
+          "restored_rows": 1,
+          "all_columns": [
+            "event_id",
+            "owner_id",
+            "occurred_at",
+            "fixture"
+          ],
+          "field_equal": {
+            "event_id": true,
+            "owner_id": true,
+            "occurred_at": true,
+            "fixture": true
+          },
+          "row_association_equal": true,
+          "source_digest": "0f62e0e0bd1a33fbae9a01cb15d7fd3eec98090ce129cdf06ad835bd179e8fd7",
+          "restored_digest": "0f62e0e0bd1a33fbae9a01cb15d7fd3eec98090ce129cdf06ad835bd179e8fd7"
+        },
+        {
+          "table": "public.analytics_worker_state",
+          "source_rows": 1,
+          "restored_rows": 1,
+          "all_columns": [
+            "id",
+            "last_success_at",
+            "last_error"
+          ],
+          "field_equal": {
+            "id": true,
+            "last_success_at": true,
+            "last_error": true
+          },
+          "row_association_equal": true,
+          "source_digest": "82fe6c97a2c6176fde7e2e98bcf64a7ff463226c2a8ed5d48f6b375edd1ebf21",
+          "restored_digest": "82fe6c97a2c6176fde7e2e98bcf64a7ff463226c2a8ed5d48f6b375edd1ebf21"
+        },
+        {
+          "table": "public.audit_operation_scopes",
+          "source_rows": 1,
+          "restored_rows": 1,
+          "all_columns": [
+            "grantee_id",
+            "user_ids",
+            "department_ids",
+            "revision",
+            "created_by",
+            "updated_by",
+            "created_at",
+            "updated_at"
+          ],
+          "field_equal": {
+            "grantee_id": true,
+            "user_ids": true,
+            "department_ids": true,
+            "revision": true,
+            "created_by": true,
+            "updated_by": true,
+            "created_at": true,
+            "updated_at": true
+          },
+          "row_association_equal": true,
+          "source_digest": "c8e69d1d674ec16427d5b799902be82a12d13719097624e045c025aea7c81b3b",
+          "restored_digest": "c8e69d1d674ec16427d5b799902be82a12d13719097624e045c025aea7c81b3b"
+        },
+        {
+          "table": "public.audit_scope_audits",
+          "source_rows": 1,
+          "restored_rows": 1,
+          "all_columns": [
+            "id",
+            "actor_id",
+            "actor_name",
+            "grantee_id",
+            "action",
+            "before_data",
+            "after_data",
+            "created_at"
+          ],
+          "field_equal": {
+            "id": true,
+            "actor_id": true,
+            "actor_name": true,
+            "grantee_id": true,
+            "action": true,
+            "before_data": true,
+            "after_data": true,
+            "created_at": true
+          },
+          "row_association_equal": true,
+          "source_digest": "adcb83b2eca9cd2b3257d42099ebb9409b697b9d493a86a7c8173d6de64e7054",
+          "restored_digest": "adcb83b2eca9cd2b3257d42099ebb9409b697b9d493a86a7c8173d6de64e7054"
+        },
+        {
+          "table": "public.auth_sessions",
+          "source_rows": 2,
+          "restored_rows": 2,
+          "all_columns": [
+            "id",
+            "user_id",
+            "expires_at",
+            "revoked_at",
+            "created_at"
+          ],
+          "field_equal": {
+            "id": true,
+            "user_id": true,
+            "expires_at": true,
+            "revoked_at": true,
+            "created_at": true
+          },
+          "row_association_equal": true,
+          "source_digest": "a00af8f006bf2fe49a9ff96d6cb94f4b27971c1b83a86b4cb5530534b5e26b42",
+          "restored_digest": "a00af8f006bf2fe49a9ff96d6cb94f4b27971c1b83a86b4cb5530534b5e26b42"
+        },
+        {
+          "table": "public.chat_citations",
+          "source_rows": 1,
+          "restored_rows": 1,
+          "all_columns": [
+            "id",
+            "request_id",
+            "conversation_id",
+            "message_id",
+            "owner_id",
+            "kind",
+            "knowledge_base_id",
+            "document_id",
+            "document_version",
+            "chunk_id",
+            "chunk_version",
+            "snapshot_id",
+            "label",
+            "source",
+            "span",
+            "created_at",
+            "faq_id",
+            "faq_version"
+          ],
+          "field_equal": {
+            "id": true,
+            "request_id": true,
+            "conversation_id": true,
+            "message_id": true,
+            "owner_id": true,
+            "kind": true,
+            "knowledge_base_id": true,
+            "document_id": true,
+            "document_version": true,
+            "chunk_id": true,
+            "chunk_version": true,
+            "snapshot_id": true,
+            "label": true,
+            "source": true,
+            "span": true,
+            "created_at": true,
+            "faq_id": true,
+            "faq_version": true
+          },
+          "row_association_equal": true,
+          "source_digest": "d2c2c688302962878fdb6974694db119475e6c84bb071a0421d88891244a18ca",
+          "restored_digest": "d2c2c688302962878fdb6974694db119475e6c84bb071a0421d88891244a18ca"
+        },
+        {
+          "table": "public.chat_conversations",
+          "source_rows": 1,
+          "restored_rows": 1,
+          "all_columns": [
+            "id",
+            "owner_id",
+            "created_at",
+            "updated_at",
+            "deleted_at"
+          ],
+          "field_equal": {
+            "id": true,
+            "owner_id": true,
+            "created_at": true,
+            "updated_at": true,
+            "deleted_at": true
+          },
+          "row_association_equal": true,
+          "source_digest": "1bb23e54b92ed43a4c46541bf842d65eda38db1d44e9a34278a8dcd3201d7299",
+          "restored_digest": "1bb23e54b92ed43a4c46541bf842d65eda38db1d44e9a34278a8dcd3201d7299"
+        },
+        {
+          "table": "public.chat_model_calls",
+          "source_rows": 0,
+          "restored_rows": 0,
+          "all_columns": [
+            "id",
+            "request_id",
+            "kind",
+            "source_request_id",
+            "status",
+            "outcome",
+            "requested_model",
+            "reported_model",
+            "effective_version",
+            "input_tokens",
+            "output_tokens",
+            "total_tokens",
+            "usage_source",
+            "elapsed_ms",
+            "provider_request_id",
+            "finish_reason",
+            "cost",
+            "error_code",
+            "receipt",
+            "started_at",
+            "completed_at",
+            "created_at"
+          ],
+          "field_equal": {
+            "id": true,
+            "request_id": true,
+            "kind": true,
+            "source_request_id": true,
+            "status": true,
+            "outcome": true,
+            "requested_model": true,
+            "reported_model": true,
+            "effective_version": true,
+            "input_tokens": true,
+            "output_tokens": true,
+            "total_tokens": true,
+            "usage_source": true,
+            "elapsed_ms": true,
+            "provider_request_id": true,
+            "finish_reason": true,
+            "cost": true,
+            "error_code": true,
+            "receipt": true,
+            "started_at": true,
+            "completed_at": true,
+            "created_at": true
+          },
+          "row_association_equal": true,
+          "source_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "restored_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "public.chat_terminal_events",
+          "source_rows": 1,
+          "restored_rows": 1,
+          "all_columns": [
+            "request_id",
+            "outcome",
+            "payload",
+            "final_answer",
+            "finished_at",
+            "projection_applied_at"
+          ],
+          "field_equal": {
+            "request_id": true,
+            "outcome": true,
+            "payload": true,
+            "final_answer": true,
+            "finished_at": true,
+            "projection_applied_at": true
+          },
+          "row_association_equal": true,
+          "source_digest": "7787f9410157246117f3466144de006c61780442d816d5938b6d2ed3d400428a",
+          "restored_digest": "7787f9410157246117f3466144de006c61780442d816d5938b6d2ed3d400428a"
+        },
+        {
+          "table": "public.chat_turns",
+          "source_rows": 1,
+          "restored_rows": 1,
+          "all_columns": [
+            "request_id",
+            "owner_id",
+            "session_id",
+            "conversation_id",
+            "client_request_id",
+            "idempotency_key",
+            "request_fingerprint",
+            "message_id",
+            "question",
+            "state",
+            "result_status",
+            "evidence_status",
+            "failure_code",
+            "identity_snapshot",
+            "authz_snapshot",
+            "retrieval",
+            "evaluation",
+            "usage",
+            "latency",
+            "accepted_at",
+            "updated_at",
+            "evidence_complete",
+            "evidence_count",
+            "timing_version",
+            "first_content_at",
+            "measured_retrieval_ms"
+          ],
+          "field_equal": {
+            "request_id": true,
+            "owner_id": true,
+            "session_id": true,
+            "conversation_id": true,
+            "client_request_id": true,
+            "idempotency_key": true,
+            "request_fingerprint": true,
+            "message_id": true,
+            "question": true,
+            "state": true,
+            "result_status": true,
+            "evidence_status": true,
+            "failure_code": true,
+            "identity_snapshot": true,
+            "authz_snapshot": true,
+            "retrieval": true,
+            "evaluation": true,
+            "usage": true,
+            "latency": true,
+            "accepted_at": true,
+            "updated_at": true,
+            "evidence_complete": true,
+            "evidence_count": true,
+            "timing_version": true,
+            "first_content_at": true,
+            "measured_retrieval_ms": true
+          },
+          "row_association_equal": true,
+          "source_digest": "c18cd53cc62c1558a31c525b17092871dbe1907b13cc9da12a9ea4577e61ab94",
+          "restored_digest": "c18cd53cc62c1558a31c525b17092871dbe1907b13cc9da12a9ea4577e61ab94"
+        },
+        {
+          "table": "public.chat_used_evidence",
+          "source_rows": 1,
+          "restored_rows": 1,
+          "all_columns": [
+            "message_id",
+            "request_id",
+            "conversation_id",
+            "kind",
+            "knowledge_base_id",
+            "document_id",
+            "document_version",
+            "chunk_id",
+            "chunk_version",
+            "snapshot_id",
+            "scheme_identity",
+            "source",
+            "prompt_span",
+            "acl_revision",
+            "displayed",
+            "created_at",
+            "faq_id",
+            "faq_version",
+            "identity_key"
+          ],
+          "field_equal": {
+            "message_id": true,
+            "request_id": true,
+            "conversation_id": true,
+            "kind": true,
+            "knowledge_base_id": true,
+            "document_id": true,
+            "document_version": true,
+            "chunk_id": true,
+            "chunk_version": true,
+            "snapshot_id": true,
+            "scheme_identity": true,
+            "source": true,
+            "prompt_span": true,
+            "acl_revision": true,
+            "displayed": true,
+            "created_at": true,
+            "faq_id": true,
+            "faq_version": true,
+            "identity_key": true
+          },
+          "row_association_equal": true,
+          "source_digest": "d6f5816b670a26005a301f93e91ef40ec6c0b30e024749ce1e0f069f56ba8dce",
+          "restored_digest": "d6f5816b670a26005a301f93e91ef40ec6c0b30e024749ce1e0f069f56ba8dce"
+        },
+        {
+          "table": "public.departments",
+          "source_rows": 0,
+          "restored_rows": 0,
+          "all_columns": [
+            "id",
+            "name",
+            "parent_id",
+            "revision"
+          ],
+          "field_equal": {
+            "id": true,
+            "name": true,
+            "parent_id": true,
+            "revision": true
+          },
+          "row_association_equal": true,
+          "source_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "restored_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "public.embedding_request_attempts",
+          "source_rows": 4,
+          "restored_rows": 4,
+          "all_columns": [
+            "attempt_id",
+            "document_id",
+            "document_version",
+            "chunk_id",
+            "chunk_version",
+            "scheme_identity",
+            "content_fingerprint",
+            "fingerprint_algorithm",
+            "idempotency_key",
+            "request_id",
+            "status",
+            "request_payload",
+            "error",
+            "created_at",
+            "updated_at",
+            "result_payload"
+          ],
+          "field_equal": {
+            "attempt_id": true,
+            "document_id": true,
+            "document_version": true,
+            "chunk_id": true,
+            "chunk_version": true,
+            "scheme_identity": true,
+            "content_fingerprint": true,
+            "fingerprint_algorithm": true,
+            "idempotency_key": true,
+            "request_id": true,
+            "status": true,
+            "request_payload": true,
+            "error": true,
+            "created_at": true,
+            "updated_at": true,
+            "result_payload": true
+          },
+          "row_association_equal": true,
+          "source_digest": "fa473a6fe490d59721608d60eb0731487bbdf36172e44fda6f941235bac5f81f",
+          "restored_digest": "fa473a6fe490d59721608d60eb0731487bbdf36172e44fda6f941235bac5f81f"
+        },
+        {
+          "table": "public.embedding_schemes",
+          "source_rows": 1,
+          "restored_rows": 1,
+          "all_columns": [
+            "identity",
+            "metadata",
+            "dimensions"
+          ],
+          "field_equal": {
+            "identity": true,
+            "metadata": true,
+            "dimensions": true
+          },
+          "row_association_equal": true,
+          "source_digest": "c70d2e6f008d5040b124f9a121af1b7cf6112f94c57e0939dbb26c0657c7b5d0",
+          "restored_digest": "c70d2e6f008d5040b124f9a121af1b7cf6112f94c57e0939dbb26c0657c7b5d0"
+        },
+        {
+          "table": "public.faq_acl_departments",
+          "source_rows": 0,
+          "restored_rows": 0,
+          "all_columns": [
+            "faq_id",
+            "subject_id"
+          ],
+          "field_equal": {
+            "faq_id": true,
+            "subject_id": true
+          },
+          "row_association_equal": true,
+          "source_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "restored_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "public.faq_acl_roles",
+          "source_rows": 0,
+          "restored_rows": 0,
+          "all_columns": [
+            "faq_id",
+            "subject_id"
+          ],
+          "field_equal": {
+            "faq_id": true,
+            "subject_id": true
+          },
+          "row_association_equal": true,
+          "source_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "restored_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "public.faq_acl_users",
+          "source_rows": 0,
+          "restored_rows": 0,
+          "all_columns": [
+            "faq_id",
+            "subject_id"
+          ],
+          "field_equal": {
+            "faq_id": true,
+            "subject_id": true
+          },
+          "row_association_equal": true,
+          "source_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "restored_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "public.faq_answer_cache",
+          "source_rows": 1,
+          "restored_rows": 1,
+          "all_columns": [
+            "question_key",
+            "faq_id",
+            "faq_version",
+            "rule_version"
+          ],
+          "field_equal": {
+            "question_key": true,
+            "faq_id": true,
+            "faq_version": true,
+            "rule_version": true
+          },
+          "row_association_equal": true,
+          "source_digest": "26c9cfb38d6a5f514948edcec3dff3363ba3f5ea7b457f35a409ad53e30aebca",
+          "restored_digest": "26c9cfb38d6a5f514948edcec3dff3363ba3f5ea7b457f35a409ad53e30aebca"
+        },
+        {
+          "table": "public.faq_candidate_members",
+          "source_rows": 0,
+          "restored_rows": 0,
+          "all_columns": [
+            "candidate_id",
+            "request_id"
+          ],
+          "field_equal": {
+            "candidate_id": true,
+            "request_id": true
+          },
+          "row_association_equal": true,
+          "source_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "restored_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "public.faq_candidate_reviews",
+          "source_rows": 0,
+          "restored_rows": 0,
+          "all_columns": [
+            "id",
+            "candidate_id",
+            "actor_id",
+            "action",
+            "revision_before",
+            "revision_after",
+            "question",
+            "answer",
+            "reason",
+            "created_at"
+          ],
+          "field_equal": {
+            "id": true,
+            "candidate_id": true,
+            "actor_id": true,
+            "action": true,
+            "revision_before": true,
+            "revision_after": true,
+            "question": true,
+            "answer": true,
+            "reason": true,
+            "created_at": true
+          },
+          "row_association_equal": true,
+          "source_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "restored_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "public.faq_candidates",
+          "source_rows": 0,
+          "restored_rows": 0,
+          "all_columns": [
+            "id",
+            "config_id",
+            "owner_id",
+            "cluster_key",
+            "question",
+            "answer",
+            "status",
+            "revision",
+            "evaluation",
+            "window_start",
+            "window_end",
+            "reviewed_by",
+            "reviewed_at",
+            "review_scope",
+            "review_evidence",
+            "last_job_id",
+            "created_at",
+            "updated_at"
+          ],
+          "field_equal": {
+            "id": true,
+            "config_id": true,
+            "owner_id": true,
+            "cluster_key": true,
+            "question": true,
+            "answer": true,
+            "status": true,
+            "revision": true,
+            "evaluation": true,
+            "window_start": true,
+            "window_end": true,
+            "reviewed_by": true,
+            "reviewed_at": true,
+            "review_scope": true,
+            "review_evidence": true,
+            "last_job_id": true,
+            "created_at": true,
+            "updated_at": true
+          },
+          "row_association_equal": true,
+          "source_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "restored_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "public.faq_managers",
+          "source_rows": 1,
+          "restored_rows": 1,
+          "all_columns": [
+            "faq_id",
+            "user_id"
+          ],
+          "field_equal": {
+            "faq_id": true,
+            "user_id": true
+          },
+          "row_association_equal": true,
+          "source_digest": "ce04bc833967bc8d04d56387cecd4532d8a186bff1590388c6e10ad0e21fa7df",
+          "restored_digest": "ce04bc833967bc8d04d56387cecd4532d8a186bff1590388c6e10ad0e21fa7df"
+        },
+        {
+          "table": "public.faq_mining_configs",
+          "source_rows": 0,
+          "restored_rows": 0,
+          "all_columns": [
+            "id",
+            "owner_id",
+            "name",
+            "user_ids",
+            "department_ids",
+            "enabled",
+            "interval_minutes",
+            "window_days",
+            "min_frequency",
+            "semantic_threshold",
+            "revision",
+            "next_run_at",
+            "created_at",
+            "updated_at"
+          ],
+          "field_equal": {
+            "id": true,
+            "owner_id": true,
+            "name": true,
+            "user_ids": true,
+            "department_ids": true,
+            "enabled": true,
+            "interval_minutes": true,
+            "window_days": true,
+            "min_frequency": true,
+            "semantic_threshold": true,
+            "revision": true,
+            "next_run_at": true,
+            "created_at": true,
+            "updated_at": true
+          },
+          "row_association_equal": true,
+          "source_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "restored_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "public.faq_mining_jobs",
+          "source_rows": 0,
+          "restored_rows": 0,
+          "all_columns": [
+            "id",
+            "config_id",
+            "owner_id",
+            "idempotency_key",
+            "trigger",
+            "status",
+            "attempt",
+            "lease_token",
+            "lease_expires_at",
+            "error_code",
+            "config_snapshot",
+            "scope_snapshot",
+            "evaluation",
+            "window_start",
+            "window_end",
+            "created_at",
+            "finished_at"
+          ],
+          "field_equal": {
+            "id": true,
+            "config_id": true,
+            "owner_id": true,
+            "idempotency_key": true,
+            "trigger": true,
+            "status": true,
+            "attempt": true,
+            "lease_token": true,
+            "lease_expires_at": true,
+            "error_code": true,
+            "config_snapshot": true,
+            "scope_snapshot": true,
+            "evaluation": true,
+            "window_start": true,
+            "window_end": true,
+            "created_at": true,
+            "finished_at": true
+          },
+          "row_association_equal": true,
+          "source_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "restored_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "public.faq_versions",
+          "source_rows": 1,
+          "restored_rows": 1,
+          "all_columns": [
+            "faq_id",
+            "version",
+            "question",
+            "answer",
+            "variants",
+            "source_refs",
+            "reviewed_by",
+            "snapshot_id",
+            "created_at"
+          ],
+          "field_equal": {
+            "faq_id": true,
+            "version": true,
+            "question": true,
+            "answer": true,
+            "variants": true,
+            "source_refs": true,
+            "reviewed_by": true,
+            "snapshot_id": true,
+            "created_at": true
+          },
+          "row_association_equal": true,
+          "source_digest": "ad9168fd333a9cc3bc46badf844e94ac7cce384c739ed431242d99d35b15b169",
+          "restored_digest": "ad9168fd333a9cc3bc46badf844e94ac7cce384c739ed431242d99d35b15b169"
+        },
+        {
+          "table": "public.faqs",
+          "source_rows": 1,
+          "restored_rows": 1,
+          "all_columns": [
+            "id",
+            "kb_id",
+            "candidate_id",
+            "created_by",
+            "published_version",
+            "revision",
+            "acl_revision",
+            "acl_global",
+            "status",
+            "enabled",
+            "reviewed_by",
+            "created_at",
+            "updated_at",
+            "cache_enabled"
+          ],
+          "field_equal": {
+            "id": true,
+            "kb_id": true,
+            "candidate_id": true,
+            "created_by": true,
+            "published_version": true,
+            "revision": true,
+            "acl_revision": true,
+            "acl_global": true,
+            "status": true,
+            "enabled": true,
+            "reviewed_by": true,
+            "created_at": true,
+            "updated_at": true,
+            "cache_enabled": true
+          },
+          "row_association_equal": true,
+          "source_digest": "e1fc4fc35cffa5930e40d813b06bc83fd06341e69a9a4bd3c825222c0c1a916b",
+          "restored_digest": "e1fc4fc35cffa5930e40d813b06bc83fd06341e69a9a4bd3c825222c0c1a916b"
+        },
+        {
+          "table": "public.index_activation_audit",
+          "source_rows": 0,
+          "restored_rows": 0,
+          "all_columns": [
+            "audit_id",
+            "scheme_identity",
+            "config_identity",
+            "previous_scheme",
+            "previous_config",
+            "actor",
+            "reason",
+            "action",
+            "validation_report",
+            "created_at"
+          ],
+          "field_equal": {
+            "audit_id": true,
+            "scheme_identity": true,
+            "config_identity": true,
+            "previous_scheme": true,
+            "previous_config": true,
+            "actor": true,
+            "reason": true,
+            "action": true,
+            "validation_report": true,
+            "created_at": true
+          },
+          "row_association_equal": true,
+          "source_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "restored_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "public.index_registry",
+          "source_rows": 1,
+          "restored_rows": 1,
+          "all_columns": [
+            "identity",
+            "is_active",
+            "validated_at",
+            "expected_item_count"
+          ],
+          "field_equal": {
+            "identity": true,
+            "is_active": true,
+            "validated_at": true,
+            "expected_item_count": true
+          },
+          "row_association_equal": true,
+          "source_digest": "0012bae8a6fb60b6f01aace71fd7993bcf32abd641dcecb554a74375a93188e8",
+          "restored_digest": "0012bae8a6fb60b6f01aace71fd7993bcf32abd641dcecb554a74375a93188e8"
+        },
+        {
+          "table": "public.indexed_chunks",
+          "source_rows": 2,
+          "restored_rows": 2,
+          "all_columns": [
+            "document_id",
+            "document_version",
+            "chunk_id",
+            "scheme_identity",
+            "body",
+            "metadata",
+            "vector",
+            "status",
+            "error_code",
+            "error_reason",
+            "retry_count",
+            "updated_at",
+            "row_id",
+            "chunk_version",
+            "content_fingerprint",
+            "fingerprint_algorithm",
+            "generated_at",
+            "provenance_state"
+          ],
+          "field_equal": {
+            "document_id": true,
+            "document_version": true,
+            "chunk_id": true,
+            "scheme_identity": true,
+            "body": true,
+            "metadata": true,
+            "vector": true,
+            "status": true,
+            "error_code": true,
+            "error_reason": true,
+            "retry_count": true,
+            "updated_at": true,
+            "row_id": true,
+            "chunk_version": true,
+            "content_fingerprint": true,
+            "fingerprint_algorithm": true,
+            "generated_at": true,
+            "provenance_state": true
+          },
+          "row_association_equal": true,
+          "source_digest": "00ba2ff9894ab019b6257a143b4fc79829605f880a120b21805ed2921e7eb624",
+          "restored_digest": "00ba2ff9894ab019b6257a143b4fc79829605f880a120b21805ed2921e7eb624"
+        },
+        {
+          "table": "public.knowledge_acl_departments",
+          "source_rows": 0,
+          "restored_rows": 0,
+          "all_columns": [
+            "document_id",
+            "subject_id"
+          ],
+          "field_equal": {
+            "document_id": true,
+            "subject_id": true
+          },
+          "row_association_equal": true,
+          "source_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "restored_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "public.knowledge_acl_roles",
+          "source_rows": 0,
+          "restored_rows": 0,
+          "all_columns": [
+            "document_id",
+            "subject_id"
+          ],
+          "field_equal": {
+            "document_id": true,
+            "subject_id": true
+          },
+          "row_association_equal": true,
+          "source_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "restored_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "public.knowledge_acl_users",
+          "source_rows": 0,
+          "restored_rows": 0,
+          "all_columns": [
+            "document_id",
+            "subject_id"
+          ],
+          "field_equal": {
+            "document_id": true,
+            "subject_id": true
+          },
+          "row_association_equal": true,
+          "source_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "restored_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "public.knowledge_audits",
+          "source_rows": 0,
+          "restored_rows": 0,
+          "all_columns": [
+            "id",
+            "document_id",
+            "actor_id",
+            "actor_name",
+            "action",
+            "revision_before",
+            "revision_after",
+            "before_data",
+            "after_data",
+            "request_id",
+            "created_at"
+          ],
+          "field_equal": {
+            "id": true,
+            "document_id": true,
+            "actor_id": true,
+            "actor_name": true,
+            "action": true,
+            "revision_before": true,
+            "revision_after": true,
+            "before_data": true,
+            "after_data": true,
+            "request_id": true,
+            "created_at": true
+          },
+          "row_association_equal": true,
+          "source_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "restored_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "public.knowledge_bases",
+          "source_rows": 1,
+          "restored_rows": 1,
+          "all_columns": [
+            "id",
+            "active_snapshot_id",
+            "revision",
+            "active_embedding_profile"
+          ],
+          "field_equal": {
+            "id": true,
+            "active_snapshot_id": true,
+            "revision": true,
+            "active_embedding_profile": true
+          },
+          "row_association_equal": true,
+          "source_digest": "5bc1064542cbd4afcf48cb8192e9386d8dc104232068c64a390498bdbf8703ea",
+          "restored_digest": "5bc1064542cbd4afcf48cb8192e9386d8dc104232068c64a390498bdbf8703ea"
+        },
+        {
+          "table": "public.knowledge_document_managers",
+          "source_rows": 1,
+          "restored_rows": 1,
+          "all_columns": [
+            "document_id",
+            "user_id"
+          ],
+          "field_equal": {
+            "document_id": true,
+            "user_id": true
+          },
+          "row_association_equal": true,
+          "source_digest": "df52846b5e59cd7d2a22fd3ff1b20886f21589488e44ee1f689b9634b7fdc054",
+          "restored_digest": "df52846b5e59cd7d2a22fd3ff1b20886f21589488e44ee1f689b9634b7fdc054"
+        },
+        {
+          "table": "public.knowledge_document_versions",
+          "source_rows": 1,
+          "restored_rows": 1,
+          "all_columns": [
+            "document_id",
+            "version",
+            "upload_id",
+            "title",
+            "category",
+            "body",
+            "parse_report",
+            "source_catalog",
+            "id_map",
+            "chunk_manifest",
+            "chunk_revision",
+            "embedding_profile",
+            "profile_fingerprint",
+            "scheme_metadata",
+            "created_at"
+          ],
+          "field_equal": {
+            "document_id": true,
+            "version": true,
+            "upload_id": true,
+            "title": true,
+            "category": true,
+            "body": true,
+            "parse_report": true,
+            "source_catalog": true,
+            "id_map": true,
+            "chunk_manifest": true,
+            "chunk_revision": true,
+            "embedding_profile": true,
+            "profile_fingerprint": true,
+            "scheme_metadata": true,
+            "created_at": true
+          },
+          "row_association_equal": true,
+          "source_digest": "e6231e14f401cce3c40bd6bce328d84d74db79ac4d36451d3d5ec423878b3df3",
+          "restored_digest": "e6231e14f401cce3c40bd6bce328d84d74db79ac4d36451d3d5ec423878b3df3"
+        },
+        {
+          "table": "public.knowledge_documents",
+          "source_rows": 1,
+          "restored_rows": 1,
+          "all_columns": [
+            "id",
+            "kb_id",
+            "created_by",
+            "format",
+            "enabled",
+            "deleted_at",
+            "published_version",
+            "pending_version",
+            "acl_global",
+            "revision",
+            "acl_revision",
+            "created_at",
+            "updated_at"
+          ],
+          "field_equal": {
+            "id": true,
+            "kb_id": true,
+            "created_by": true,
+            "format": true,
+            "enabled": true,
+            "deleted_at": true,
+            "published_version": true,
+            "pending_version": true,
+            "acl_global": true,
+            "revision": true,
+            "acl_revision": true,
+            "created_at": true,
+            "updated_at": true
+          },
+          "row_association_equal": true,
+          "source_digest": "4a2a9eca8c922cdb3e5778c70e881af1326bd58a19d47d90c04f23de0593795b",
+          "restored_digest": "4a2a9eca8c922cdb3e5778c70e881af1326bd58a19d47d90c04f23de0593795b"
+        },
+        {
+          "table": "public.knowledge_gap_occurrences",
+          "source_rows": 0,
+          "restored_rows": 0,
+          "all_columns": [
+            "request_id",
+            "gap_id",
+            "evaluation",
+            "created_at"
+          ],
+          "field_equal": {
+            "request_id": true,
+            "gap_id": true,
+            "evaluation": true,
+            "created_at": true
+          },
+          "row_association_equal": true,
+          "source_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "restored_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "public.knowledge_gap_task_changes",
+          "source_rows": 0,
+          "restored_rows": 0,
+          "all_columns": [
+            "id",
+            "task_id",
+            "actor_id",
+            "action",
+            "data",
+            "created_at"
+          ],
+          "field_equal": {
+            "id": true,
+            "task_id": true,
+            "actor_id": true,
+            "action": true,
+            "data": true,
+            "created_at": true
+          },
+          "row_association_equal": true,
+          "source_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "restored_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "public.knowledge_gap_tasks",
+          "source_rows": 0,
+          "restored_rows": 0,
+          "all_columns": [
+            "id",
+            "gap_id",
+            "assignee_id",
+            "created_by",
+            "status",
+            "document_id",
+            "document_version",
+            "note",
+            "revision",
+            "created_at",
+            "updated_at"
+          ],
+          "field_equal": {
+            "id": true,
+            "gap_id": true,
+            "assignee_id": true,
+            "created_by": true,
+            "status": true,
+            "document_id": true,
+            "document_version": true,
+            "note": true,
+            "revision": true,
+            "created_at": true,
+            "updated_at": true
+          },
+          "row_association_equal": true,
+          "source_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "restored_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "public.knowledge_gap_verifications",
+          "source_rows": 0,
+          "restored_rows": 0,
+          "all_columns": [
+            "id",
+            "task_id",
+            "idempotency_key",
+            "actor_id",
+            "status",
+            "task_revision",
+            "gap_revision",
+            "owner_revision",
+            "document_id",
+            "document_version",
+            "policy",
+            "evaluation",
+            "retrieval",
+            "failure_code",
+            "created_at",
+            "finished_at"
+          ],
+          "field_equal": {
+            "id": true,
+            "task_id": true,
+            "idempotency_key": true,
+            "actor_id": true,
+            "status": true,
+            "task_revision": true,
+            "gap_revision": true,
+            "owner_revision": true,
+            "document_id": true,
+            "document_version": true,
+            "policy": true,
+            "evaluation": true,
+            "retrieval": true,
+            "failure_code": true,
+            "created_at": true,
+            "finished_at": true
+          },
+          "row_association_equal": true,
+          "source_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "restored_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "public.knowledge_gaps",
+          "source_rows": 0,
+          "restored_rows": 0,
+          "all_columns": [
+            "id",
+            "owner_id",
+            "question",
+            "normalized_question",
+            "status",
+            "revision",
+            "evaluation",
+            "created_at",
+            "updated_at"
+          ],
+          "field_equal": {
+            "id": true,
+            "owner_id": true,
+            "question": true,
+            "normalized_question": true,
+            "status": true,
+            "revision": true,
+            "evaluation": true,
+            "created_at": true,
+            "updated_at": true
+          },
+          "row_association_equal": true,
+          "source_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "restored_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "public.knowledge_import_tasks",
+          "source_rows": 1,
+          "restored_rows": 1,
+          "all_columns": [
+            "id",
+            "kb_id",
+            "document_id",
+            "document_version",
+            "upload_id",
+            "submitted_by",
+            "action",
+            "idempotency_key",
+            "request_fingerprint",
+            "status",
+            "stage",
+            "progress",
+            "attempt",
+            "lease_owner",
+            "lease_token",
+            "lease_expires_at",
+            "heartbeat_at",
+            "deadline_at",
+            "checkpoint",
+            "embedding_profile",
+            "profile_fingerprint",
+            "scheme_identity",
+            "error_code",
+            "cancel_requested",
+            "created_at",
+            "updated_at",
+            "next_run_at",
+            "cancelled_at",
+            "recovery_state"
+          ],
+          "field_equal": {
+            "id": true,
+            "kb_id": true,
+            "document_id": true,
+            "document_version": true,
+            "upload_id": true,
+            "submitted_by": true,
+            "action": true,
+            "idempotency_key": true,
+            "request_fingerprint": true,
+            "status": true,
+            "stage": true,
+            "progress": true,
+            "attempt": true,
+            "lease_owner": true,
+            "lease_token": true,
+            "lease_expires_at": true,
+            "heartbeat_at": true,
+            "deadline_at": true,
+            "checkpoint": true,
+            "embedding_profile": true,
+            "profile_fingerprint": true,
+            "scheme_identity": true,
+            "error_code": true,
+            "cancel_requested": true,
+            "created_at": true,
+            "updated_at": true,
+            "next_run_at": true,
+            "cancelled_at": true,
+            "recovery_state": true
+          },
+          "row_association_equal": true,
+          "source_digest": "5b6c99054e5e1852eecd08b86f6595ed20683455899a1930eed4f2bba62d35ba",
+          "restored_digest": "5b6c99054e5e1852eecd08b86f6595ed20683455899a1930eed4f2bba62d35ba"
+        },
+        {
+          "table": "public.knowledge_model_receipts",
+          "source_rows": 4,
+          "restored_rows": 4,
+          "all_columns": [
+            "source_request_id",
+            "task_id",
+            "receipt",
+            "created_at"
+          ],
+          "field_equal": {
+            "source_request_id": true,
+            "task_id": true,
+            "receipt": true,
+            "created_at": true
+          },
+          "row_association_equal": true,
+          "source_digest": "a16f00afe6e8bffdab3369ba1cd5b5260cbc672824cce03063f9d206e06fc8aa",
+          "restored_digest": "a16f00afe6e8bffdab3369ba1cd5b5260cbc672824cce03063f9d206e06fc8aa"
+        },
+        {
+          "table": "public.knowledge_publish_operations",
+          "source_rows": 1,
+          "restored_rows": 1,
+          "all_columns": [
+            "id",
+            "task_id",
+            "kb_id",
+            "document_id",
+            "document_version",
+            "base_snapshot_id",
+            "target_snapshot_id",
+            "state",
+            "manifest",
+            "created_at",
+            "finalized_at"
+          ],
+          "field_equal": {
+            "id": true,
+            "task_id": true,
+            "kb_id": true,
+            "document_id": true,
+            "document_version": true,
+            "base_snapshot_id": true,
+            "target_snapshot_id": true,
+            "state": true,
+            "manifest": true,
+            "created_at": true,
+            "finalized_at": true
+          },
+          "row_association_equal": true,
+          "source_digest": "bf1239e8fefcd7c47f95c96e4921b36ed841ea5de848a6e16d75184cfbb8147d",
+          "restored_digest": "bf1239e8fefcd7c47f95c96e4921b36ed841ea5de848a6e16d75184cfbb8147d"
+        },
+        {
+          "table": "public.knowledge_uploads",
+          "source_rows": 1,
+          "restored_rows": 1,
+          "all_columns": [
+            "id",
+            "document_id",
+            "uploaded_by",
+            "original_filename",
+            "size_bytes",
+            "sha256",
+            "content",
+            "created_at"
+          ],
+          "field_equal": {
+            "id": true,
+            "document_id": true,
+            "uploaded_by": true,
+            "original_filename": true,
+            "size_bytes": true,
+            "sha256": true,
+            "content": true,
+            "created_at": true
+          },
+          "row_association_equal": true,
+          "source_digest": "987ac19989b21ab20edfeec10f38664adeb7d9796d6d79da97d1b6b67e32dc4e",
+          "restored_digest": "987ac19989b21ab20edfeec10f38664adeb7d9796d6d79da97d1b6b67e32dc4e"
+        },
+        {
+          "table": "public.model_effective_versions",
+          "source_rows": 1,
+          "restored_rows": 1,
+          "all_columns": [
+            "version",
+            "configuration",
+            "database_revision",
+            "created_at"
+          ],
+          "field_equal": {
+            "version": true,
+            "configuration": true,
+            "database_revision": true,
+            "created_at": true
+          },
+          "row_association_equal": true,
+          "source_digest": "051ec1f30425ea1a7dec7f82dc645c2614232bf613425387c53f6f1a32e25591",
+          "restored_digest": "051ec1f30425ea1a7dec7f82dc645c2614232bf613425387c53f6f1a32e25591"
+        },
+        {
+          "table": "public.model_settings",
+          "source_rows": 1,
+          "restored_rows": 1,
+          "all_columns": [
+            "singleton",
+            "revision",
+            "embedding",
+            "chat",
+            "embedding_key",
+            "chat_key"
+          ],
+          "field_equal": {
+            "singleton": true,
+            "revision": true,
+            "embedding": true,
+            "chat": true,
+            "embedding_key": true,
+            "chat_key": true
+          },
+          "row_association_equal": true,
+          "source_digest": "998d24a34074645e3d12902d8476265f7547f7905d9e6a31926f2d731bc2dbbe",
+          "restored_digest": "998d24a34074645e3d12902d8476265f7547f7905d9e6a31926f2d731bc2dbbe"
+        },
+        {
+          "table": "public.model_settings_history",
+          "source_rows": 0,
+          "restored_rows": 0,
+          "all_columns": [
+            "revision",
+            "actor_id",
+            "configuration",
+            "created_at"
+          ],
+          "field_equal": {
+            "revision": true,
+            "actor_id": true,
+            "configuration": true,
+            "created_at": true
+          },
+          "row_association_equal": true,
+          "source_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "restored_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "public.organization_audits",
+          "source_rows": 1,
+          "restored_rows": 1,
+          "all_columns": [
+            "id",
+            "actor_id",
+            "actor_name",
+            "entity_type",
+            "entity_id",
+            "action",
+            "before_data",
+            "after_data",
+            "created_at"
+          ],
+          "field_equal": {
+            "id": true,
+            "actor_id": true,
+            "actor_name": true,
+            "entity_type": true,
+            "entity_id": true,
+            "action": true,
+            "before_data": true,
+            "after_data": true,
+            "created_at": true
+          },
+          "row_association_equal": true,
+          "source_digest": "cf50dc0f6eb8073ddf3088409c36db7d15a9ed890b5ebb0058ad97f60c5752ef",
+          "restored_digest": "cf50dc0f6eb8073ddf3088409c36db7d15a9ed890b5ebb0058ad97f60c5752ef"
+        },
+        {
+          "table": "public.physical_index_configs",
+          "source_rows": 0,
+          "restored_rows": 0,
+          "all_columns": [
+            "scheme_identity",
+            "identity",
+            "algorithm",
+            "build_parameters",
+            "query_parameters",
+            "resource_table",
+            "index_name",
+            "is_active",
+            "validated_at"
+          ],
+          "field_equal": {
+            "scheme_identity": true,
+            "identity": true,
+            "algorithm": true,
+            "build_parameters": true,
+            "query_parameters": true,
+            "resource_table": true,
+            "index_name": true,
+            "is_active": true,
+            "validated_at": true
+          },
+          "row_association_equal": true,
+          "source_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "restored_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "table": "public.roles",
+          "source_rows": 1,
+          "restored_rows": 1,
+          "all_columns": [
+            "id",
+            "name",
+            "permissions",
+            "revision"
+          ],
+          "field_equal": {
+            "id": true,
+            "name": true,
+            "permissions": true,
+            "revision": true
+          },
+          "row_association_equal": true,
+          "source_digest": "02c4c6dfc8d0417f895e6be8ce905c59d5bfbbc0f3840e3cd29975ca975a1705",
+          "restored_digest": "02c4c6dfc8d0417f895e6be8ce905c59d5bfbbc0f3840e3cd29975ca975a1705"
+        },
+        {
+          "table": "public.schema_migrations",
+          "source_rows": 17,
+          "restored_rows": 17,
+          "all_columns": [
+            "name",
+            "applied_at"
+          ],
+          "field_equal": {
+            "name": true,
+            "applied_at": true
+          },
+          "row_association_equal": true,
+          "source_digest": "fb192b37fadebee9233e761fb08da82160d89cba4cea6eea9ff922eef1be26f8",
+          "restored_digest": "fb192b37fadebee9233e761fb08da82160d89cba4cea6eea9ff922eef1be26f8"
+        },
+        {
+          "table": "public.user_roles",
+          "source_rows": 2,
+          "restored_rows": 2,
+          "all_columns": [
+            "user_id",
+            "role_id"
+          ],
+          "field_equal": {
+            "user_id": true,
+            "role_id": true
+          },
+          "row_association_equal": true,
+          "source_digest": "f8fbf2758c2c55ff296791e8566ec8a1ef685f172e1c8f711d6bc2617e314964",
+          "restored_digest": "f8fbf2758c2c55ff296791e8566ec8a1ef685f172e1c8f711d6bc2617e314964"
+        },
+        {
+          "table": "public.users",
+          "source_rows": 2,
+          "restored_rows": 2,
+          "all_columns": [
+            "id",
+            "username",
+            "display_name",
+            "password_hash",
+            "department_id",
+            "enabled",
+            "authz_revision",
+            "revision",
+            "created_at"
+          ],
+          "field_equal": {
+            "id": true,
+            "username": true,
+            "display_name": true,
+            "password_hash": true,
+            "department_id": true,
+            "enabled": true,
+            "authz_revision": true,
+            "revision": true,
+            "created_at": true
+          },
+          "row_association_equal": true,
+          "source_digest": "afdb3fc771fb8c99f65000fe4a6c0460eddf6a490bb9e2b9eb7d1a72a62ce9a2",
+          "restored_digest": "afdb3fc771fb8c99f65000fe4a6c0460eddf6a490bb9e2b9eb7d1a72a62ce9a2"
+        },
+        {
+          "table": "retrieval.bm25_doc_79f1fd8bc1214ed24748d0f2727f292679d9ba0e",
+          "source_rows": 1,
+          "restored_rows": 1,
+          "all_columns": [
+            "id",
+            "evidence_key",
+            "knowledge_base_id",
+            "document_id",
+            "document_version",
+            "chunk_id",
+            "chunk_version",
+            "body",
+            "body_models",
+            "source",
+            "metadata",
+            "parent_key"
+          ],
+          "field_equal": {
+            "id": true,
+            "evidence_key": true,
+            "knowledge_base_id": true,
+            "document_id": true,
+            "document_version": true,
+            "chunk_id": true,
+            "chunk_version": true,
+            "body": true,
+            "body_models": true,
+            "source": true,
+            "metadata": true,
+            "parent_key": true
+          },
+          "row_association_equal": true,
+          "source_digest": "4eb743480f986bdcf408a898eb3944eeba65a1d30ceb1c4f8a37f67cebe6edaf",
+          "restored_digest": "4eb743480f986bdcf408a898eb3944eeba65a1d30ceb1c4f8a37f67cebe6edaf"
+        },
+        {
+          "table": "retrieval.bm25_doc_f81aaaca41e9b5895b9a4fd04272cf4e0a753aa2",
+          "source_rows": 1,
+          "restored_rows": 1,
+          "all_columns": [
+            "id",
+            "evidence_key",
+            "knowledge_base_id",
+            "document_id",
+            "document_version",
+            "chunk_id",
+            "chunk_version",
+            "body",
+            "body_models",
+            "source",
+            "metadata",
+            "parent_key"
+          ],
+          "field_equal": {
+            "id": true,
+            "evidence_key": true,
+            "knowledge_base_id": true,
+            "document_id": true,
+            "document_version": true,
+            "chunk_id": true,
+            "chunk_version": true,
+            "body": true,
+            "body_models": true,
+            "source": true,
+            "metadata": true,
+            "parent_key": true
+          },
+          "row_association_equal": true,
+          "source_digest": "4eb743480f986bdcf408a898eb3944eeba65a1d30ceb1c4f8a37f67cebe6edaf",
+          "restored_digest": "4eb743480f986bdcf408a898eb3944eeba65a1d30ceb1c4f8a37f67cebe6edaf"
+        },
+        {
+          "table": "retrieval.bm25_faq_f81aaaca41e9b5895b9a4fd04272cf4e0a753aa2",
+          "source_rows": 1,
+          "restored_rows": 1,
+          "all_columns": [
+            "id",
+            "question_key",
+            "evidence_key",
+            "knowledge_base_id",
+            "question_ordinal",
+            "body",
+            "body_models"
+          ],
+          "field_equal": {
+            "id": true,
+            "question_key": true,
+            "evidence_key": true,
+            "knowledge_base_id": true,
+            "question_ordinal": true,
+            "body": true,
+            "body_models": true
+          },
+          "row_association_equal": true,
+          "source_digest": "8b9eb97bf8d231a21bdf106c1f841f39204ac2e6c85e15c17f11ff42665dbc09",
+          "restored_digest": "8b9eb97bf8d231a21bdf106c1f841f39204ac2e6c85e15c17f11ff42665dbc09"
+        },
+        {
+          "table": "retrieval.bm25_resources",
+          "source_rows": 2,
+          "restored_rows": 2,
+          "all_columns": [
+            "knowledge_base_id",
+            "snapshot_id",
+            "table_name",
+            "index_name",
+            "analyzer_fingerprint",
+            "analyzer_definition",
+            "index_definition",
+            "evidence_keys"
+          ],
+          "field_equal": {
+            "knowledge_base_id": true,
+            "snapshot_id": true,
+            "table_name": true,
+            "index_name": true,
+            "analyzer_fingerprint": true,
+            "analyzer_definition": true,
+            "index_definition": true,
+            "evidence_keys": true
+          },
+          "row_association_equal": true,
+          "source_digest": "e6781e1e5a97f7f91b17b91c5eaaeb63b96ec76deead18edf733999b9de47414",
+          "restored_digest": "e6781e1e5a97f7f91b17b91c5eaaeb63b96ec76deead18edf733999b9de47414"
+        },
+        {
+          "table": "retrieval.content",
+          "source_rows": 1,
+          "restored_rows": 1,
+          "all_columns": [
+            "evidence_key",
+            "knowledge_base_id",
+            "document_id",
+            "document_version",
+            "chunk_id",
+            "chunk_version",
+            "body",
+            "source",
+            "metadata",
+            "parent_key"
+          ],
+          "field_equal": {
+            "evidence_key": true,
+            "knowledge_base_id": true,
+            "document_id": true,
+            "document_version": true,
+            "chunk_id": true,
+            "chunk_version": true,
+            "body": true,
+            "source": true,
+            "metadata": true,
+            "parent_key": true
+          },
+          "row_association_equal": true,
+          "source_digest": "45e36814ff8b7a889de2d1c3d5ccc6dde249b46ce78debb511a039919b9fada1",
+          "restored_digest": "45e36814ff8b7a889de2d1c3d5ccc6dde249b46ce78debb511a039919b9fada1"
+        },
+        {
+          "table": "retrieval.faq_bm25_resources",
+          "source_rows": 1,
+          "restored_rows": 1,
+          "all_columns": [
+            "knowledge_base_id",
+            "snapshot_id",
+            "table_name",
+            "index_name",
+            "analyzer_fingerprint",
+            "analyzer_definition",
+            "index_definition",
+            "item_keys"
+          ],
+          "field_equal": {
+            "knowledge_base_id": true,
+            "snapshot_id": true,
+            "table_name": true,
+            "index_name": true,
+            "analyzer_fingerprint": true,
+            "analyzer_definition": true,
+            "index_definition": true,
+            "item_keys": true
+          },
+          "row_association_equal": true,
+          "source_digest": "18c2ab85c2ab94843cb2c7c4c7345626aa899acb1b84e9f33ee7e05e604a69f9",
+          "restored_digest": "18c2ab85c2ab94843cb2c7c4c7345626aa899acb1b84e9f33ee7e05e604a69f9"
+        },
+        {
+          "table": "retrieval.faq_items",
+          "source_rows": 1,
+          "restored_rows": 1,
+          "all_columns": [
+            "evidence_key",
+            "knowledge_base_id",
+            "item_id",
+            "version",
+            "standard_question",
+            "similar_questions",
+            "answer",
+            "conditions",
+            "source"
+          ],
+          "field_equal": {
+            "evidence_key": true,
+            "knowledge_base_id": true,
+            "item_id": true,
+            "version": true,
+            "standard_question": true,
+            "similar_questions": true,
+            "answer": true,
+            "conditions": true,
+            "source": true
+          },
+          "row_association_equal": true,
+          "source_digest": "0e9711bb6b4b104fbb217e3522572240a671239e5ec714f9c83c5a372fbc81ed",
+          "restored_digest": "0e9711bb6b4b104fbb217e3522572240a671239e5ec714f9c83c5a372fbc81ed"
+        },
+        {
+          "table": "retrieval.faq_questions",
+          "source_rows": 1,
+          "restored_rows": 1,
+          "all_columns": [
+            "question_key",
+            "knowledge_base_id",
+            "evidence_key",
+            "question_ordinal",
+            "question"
+          ],
+          "field_equal": {
+            "question_key": true,
+            "knowledge_base_id": true,
+            "evidence_key": true,
+            "question_ordinal": true,
+            "question": true
+          },
+          "row_association_equal": true,
+          "source_digest": "bd021b9c25e295c19b8f5ab37df588ff4a6d030bd12a7adcb21876f4141b6544",
+          "restored_digest": "bd021b9c25e295c19b8f5ab37df588ff4a6d030bd12a7adcb21876f4141b6544"
+        },
+        {
+          "table": "retrieval.faq_snapshot_members",
+          "source_rows": 1,
+          "restored_rows": 1,
+          "all_columns": [
+            "knowledge_base_id",
+            "snapshot_id",
+            "evidence_key"
+          ],
+          "field_equal": {
+            "knowledge_base_id": true,
+            "snapshot_id": true,
+            "evidence_key": true
+          },
+          "row_association_equal": true,
+          "source_digest": "a185910752d896ff649795e616be95cc478310ee9f8b8a8d49ea3bd5cdad4b9d",
+          "restored_digest": "a185910752d896ff649795e616be95cc478310ee9f8b8a8d49ea3bd5cdad4b9d"
+        },
+        {
+          "table": "retrieval.faq_vector_snapshots",
+          "source_rows": 1,
+          "restored_rows": 1,
+          "all_columns": [
+            "knowledge_base_id",
+            "snapshot_id",
+            "binding",
+            "resource_table"
+          ],
+          "field_equal": {
+            "knowledge_base_id": true,
+            "snapshot_id": true,
+            "binding": true,
+            "resource_table": true
+          },
+          "row_association_equal": true,
+          "source_digest": "0cd84d8ef26f724e0b9f8f932b80c6de82ea2d7967760006f068d96d9c70444a",
+          "restored_digest": "0cd84d8ef26f724e0b9f8f932b80c6de82ea2d7967760006f068d96d9c70444a"
+        },
+        {
+          "table": "retrieval.publications",
+          "source_rows": 1,
+          "restored_rows": 1,
+          "all_columns": [
+            "knowledge_base_id",
+            "snapshot_id"
+          ],
+          "field_equal": {
+            "knowledge_base_id": true,
+            "snapshot_id": true
+          },
+          "row_association_equal": true,
+          "source_digest": "c2cfbc386b4c21b63e9653f6bae50f3c055d0fe43c6826f6c8918ad4dc158999",
+          "restored_digest": "c2cfbc386b4c21b63e9653f6bae50f3c055d0fe43c6826f6c8918ad4dc158999"
+        },
+        {
+          "table": "retrieval.rfv_6bcce27ab34e670f03c55a600d36de70f8dfcec8",
+          "source_rows": 1,
+          "restored_rows": 1,
+          "all_columns": [
+            "question_key",
+            "vector"
+          ],
+          "field_equal": {
+            "question_key": true,
+            "vector": true
+          },
+          "row_association_equal": true,
+          "source_digest": "76501a613c745730c1f8dcf198bfb30d4fc7d4f512aff01997c3aefae94a2efb",
+          "restored_digest": "76501a613c745730c1f8dcf198bfb30d4fc7d4f512aff01997c3aefae94a2efb"
+        },
+        {
+          "table": "retrieval.rv_4aa8174f4f1b56aa72124c330817523383883276",
+          "source_rows": 1,
+          "restored_rows": 1,
+          "all_columns": [
+            "evidence_key",
+            "vector"
+          ],
+          "field_equal": {
+            "evidence_key": true,
+            "vector": true
+          },
+          "row_association_equal": true,
+          "source_digest": "d09ad4766f64f0dbd161772da9752a479dcdfda90a094a71b14f79a2bcd7ccbf",
+          "restored_digest": "d09ad4766f64f0dbd161772da9752a479dcdfda90a094a71b14f79a2bcd7ccbf"
+        },
+        {
+          "table": "retrieval.rv_6bcce27ab34e670f03c55a600d36de70f8dfcec8",
+          "source_rows": 1,
+          "restored_rows": 1,
+          "all_columns": [
+            "evidence_key",
+            "vector"
+          ],
+          "field_equal": {
+            "evidence_key": true,
+            "vector": true
+          },
+          "row_association_equal": true,
+          "source_digest": "d09ad4766f64f0dbd161772da9752a479dcdfda90a094a71b14f79a2bcd7ccbf",
+          "restored_digest": "d09ad4766f64f0dbd161772da9752a479dcdfda90a094a71b14f79a2bcd7ccbf"
+        },
+        {
+          "table": "retrieval.snapshot_members",
+          "source_rows": 2,
+          "restored_rows": 2,
+          "all_columns": [
+            "knowledge_base_id",
+            "snapshot_id",
+            "evidence_key"
+          ],
+          "field_equal": {
+            "knowledge_base_id": true,
+            "snapshot_id": true,
+            "evidence_key": true
+          },
+          "row_association_equal": true,
+          "source_digest": "6da9a8984662b02227ae22b1276a546bc09bc4d4ff6fc7fdd92fc1e084e3f49e",
+          "restored_digest": "6da9a8984662b02227ae22b1276a546bc09bc4d4ff6fc7fdd92fc1e084e3f49e"
+        },
+        {
+          "table": "retrieval.snapshots",
+          "source_rows": 2,
+          "restored_rows": 2,
+          "all_columns": [
+            "knowledge_base_id",
+            "snapshot_id",
+            "manifest",
+            "published_at"
+          ],
+          "field_equal": {
+            "knowledge_base_id": true,
+            "snapshot_id": true,
+            "manifest": true,
+            "published_at": true
+          },
+          "row_association_equal": true,
+          "source_digest": "850dc2f23031cce154d63e96f020243918d58cbaf658dc5f5b8d28b831d109b9",
+          "restored_digest": "850dc2f23031cce154d63e96f020243918d58cbaf658dc5f5b8d28b831d109b9"
+        },
+        {
+          "table": "retrieval.vector_snapshots",
+          "source_rows": 2,
+          "restored_rows": 2,
+          "all_columns": [
+            "knowledge_base_id",
+            "snapshot_id",
+            "binding",
+            "resource_table"
+          ],
+          "field_equal": {
+            "knowledge_base_id": true,
+            "snapshot_id": true,
+            "binding": true,
+            "resource_table": true
+          },
+          "row_association_equal": true,
+          "source_digest": "eea3fe00e4861d0b0e04ac8a5f0d7279c2dea2dc808e9ef657299548c5e6c81c",
+          "restored_digest": "eea3fe00e4861d0b0e04ac8a5f0d7279c2dea2dc808e9ef657299548c5e6c81c"
+        }
+      ],
+      "all_equal": true
+    },
+    "original_bytes": [
+      {
+        "upload_id": "c525e160-3322-49a3-8cae-a80054ffe239",
+        "length": 158,
+        "sha256": "1252837023b1c4753fa44de348d451fb628cbdd5a02e78b314339aee7d9790b6"
+      }
+    ],
+    "baseline": {
+      "documents": 1,
+      "deleted_documents": 0,
+      "citations": 1,
+      "faqs": 1,
+      "users": 2
+    },
+    "api": {
+      "transport": "real HTTP on loopback ephemeral port",
+      "started": true,
+      "stopped": true
+    },
+    "old_snapshot": {
+      "snapshot_id": "a083764f-0112-4cd3-bd3c-455441df7f7c",
+      "raw_store_read_before_delete": true,
+      "current_authorization_excludes_deleted": true,
+      "raw_store_read_with_predelete_pin_after_delete": true,
+      "note": "Internal immutable store pin is probed separately from public live authorization. Raw storage retention is not a public permission decision."
+    },
+    "history_after_delete": {
+      "status": 200,
+      "body_sha256": "ba37b963a39718f49b2625f8062941c7728f6230fcafd6c72f8d4f29184e6519",
+      "top_level_fields": [
+        "id",
+        "created_at",
+        "updated_at",
+        "messages"
+      ]
+    },
+    "completed": true
+  },
+  "dump": {
+    "sha256": "5b785894d80d2ba29f70de173bc1bbd586b6cc10a72fe29ce493992474d70b17",
+    "size_bytes": 241059,
+    "existing_backup_reused": true,
+    "backup_not_rerun": true
+  },
+  "source_database": "<owned-delivery-redacted>",
+  "restore_database": "knowledge_restore_final_05ec24e911aa48cc",
+  "phase": "completed",
+  "restore_executor": "parent authorized Docker channel",
+  "comparison": {
+    "timing": "before any restore DB fixture or login mutation",
+    "tables": [
+      {
+        "table": "public.analytics_pending",
+        "source_rows": 0,
+        "restored_rows": 0,
+        "all_columns": [
+          "request_id",
+          "changed_at"
+        ],
+        "field_equal": {
+          "request_id": true,
+          "changed_at": true
+        },
+        "row_association_equal": true,
+        "source_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "restored_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "table": "public.analytics_turns",
+        "source_rows": 1,
+        "restored_rows": 1,
+        "all_columns": [
+          "request_id",
+          "owner_id",
+          "accepted_at",
+          "fact",
+          "projected_at",
+          "projection_version"
+        ],
+        "field_equal": {
+          "request_id": true,
+          "owner_id": true,
+          "accepted_at": true,
+          "fact": true,
+          "projected_at": true,
+          "projection_version": true
+        },
+        "row_association_equal": true,
+        "source_digest": "5e994638fa5e5f850a20378a545ac5d428642366e350018ad7e82fb5e5c8b3d3",
+        "restored_digest": "5e994638fa5e5f850a20378a545ac5d428642366e350018ad7e82fb5e5c8b3d3"
+      },
+      {
+        "table": "public.analytics_visits",
+        "source_rows": 1,
+        "restored_rows": 1,
+        "all_columns": [
+          "event_id",
+          "owner_id",
+          "occurred_at",
+          "fixture"
+        ],
+        "field_equal": {
+          "event_id": true,
+          "owner_id": true,
+          "occurred_at": true,
+          "fixture": true
+        },
+        "row_association_equal": true,
+        "source_digest": "0f62e0e0bd1a33fbae9a01cb15d7fd3eec98090ce129cdf06ad835bd179e8fd7",
+        "restored_digest": "0f62e0e0bd1a33fbae9a01cb15d7fd3eec98090ce129cdf06ad835bd179e8fd7"
+      },
+      {
+        "table": "public.analytics_worker_state",
+        "source_rows": 1,
+        "restored_rows": 1,
+        "all_columns": [
+          "id",
+          "last_success_at",
+          "last_error"
+        ],
+        "field_equal": {
+          "id": true,
+          "last_success_at": true,
+          "last_error": true
+        },
+        "row_association_equal": true,
+        "source_digest": "82fe6c97a2c6176fde7e2e98bcf64a7ff463226c2a8ed5d48f6b375edd1ebf21",
+        "restored_digest": "82fe6c97a2c6176fde7e2e98bcf64a7ff463226c2a8ed5d48f6b375edd1ebf21"
+      },
+      {
+        "table": "public.audit_operation_scopes",
+        "source_rows": 1,
+        "restored_rows": 1,
+        "all_columns": [
+          "grantee_id",
+          "user_ids",
+          "department_ids",
+          "revision",
+          "created_by",
+          "updated_by",
+          "created_at",
+          "updated_at"
+        ],
+        "field_equal": {
+          "grantee_id": true,
+          "user_ids": true,
+          "department_ids": true,
+          "revision": true,
+          "created_by": true,
+          "updated_by": true,
+          "created_at": true,
+          "updated_at": true
+        },
+        "row_association_equal": true,
+        "source_digest": "c8e69d1d674ec16427d5b799902be82a12d13719097624e045c025aea7c81b3b",
+        "restored_digest": "c8e69d1d674ec16427d5b799902be82a12d13719097624e045c025aea7c81b3b"
+      },
+      {
+        "table": "public.audit_scope_audits",
+        "source_rows": 1,
+        "restored_rows": 1,
+        "all_columns": [
+          "id",
+          "actor_id",
+          "actor_name",
+          "grantee_id",
+          "action",
+          "before_data",
+          "after_data",
+          "created_at"
+        ],
+        "field_equal": {
+          "id": true,
+          "actor_id": true,
+          "actor_name": true,
+          "grantee_id": true,
+          "action": true,
+          "before_data": true,
+          "after_data": true,
+          "created_at": true
+        },
+        "row_association_equal": true,
+        "source_digest": "adcb83b2eca9cd2b3257d42099ebb9409b697b9d493a86a7c8173d6de64e7054",
+        "restored_digest": "adcb83b2eca9cd2b3257d42099ebb9409b697b9d493a86a7c8173d6de64e7054"
+      },
+      {
+        "table": "public.auth_sessions",
+        "source_rows": 2,
+        "restored_rows": 2,
+        "all_columns": [
+          "id",
+          "user_id",
+          "expires_at",
+          "revoked_at",
+          "created_at"
+        ],
+        "field_equal": {
+          "id": true,
+          "user_id": true,
+          "expires_at": true,
+          "revoked_at": true,
+          "created_at": true
+        },
+        "row_association_equal": true,
+        "source_digest": "a00af8f006bf2fe49a9ff96d6cb94f4b27971c1b83a86b4cb5530534b5e26b42",
+        "restored_digest": "a00af8f006bf2fe49a9ff96d6cb94f4b27971c1b83a86b4cb5530534b5e26b42"
+      },
+      {
+        "table": "public.chat_citations",
+        "source_rows": 1,
+        "restored_rows": 1,
+        "all_columns": [
+          "id",
+          "request_id",
+          "conversation_id",
+          "message_id",
+          "owner_id",
+          "kind",
+          "knowledge_base_id",
+          "document_id",
+          "document_version",
+          "chunk_id",
+          "chunk_version",
+          "snapshot_id",
+          "label",
+          "source",
+          "span",
+          "created_at",
+          "faq_id",
+          "faq_version"
+        ],
+        "field_equal": {
+          "id": true,
+          "request_id": true,
+          "conversation_id": true,
+          "message_id": true,
+          "owner_id": true,
+          "kind": true,
+          "knowledge_base_id": true,
+          "document_id": true,
+          "document_version": true,
+          "chunk_id": true,
+          "chunk_version": true,
+          "snapshot_id": true,
+          "label": true,
+          "source": true,
+          "span": true,
+          "created_at": true,
+          "faq_id": true,
+          "faq_version": true
+        },
+        "row_association_equal": true,
+        "source_digest": "d2c2c688302962878fdb6974694db119475e6c84bb071a0421d88891244a18ca",
+        "restored_digest": "d2c2c688302962878fdb6974694db119475e6c84bb071a0421d88891244a18ca"
+      },
+      {
+        "table": "public.chat_conversations",
+        "source_rows": 1,
+        "restored_rows": 1,
+        "all_columns": [
+          "id",
+          "owner_id",
+          "created_at",
+          "updated_at",
+          "deleted_at"
+        ],
+        "field_equal": {
+          "id": true,
+          "owner_id": true,
+          "created_at": true,
+          "updated_at": true,
+          "deleted_at": true
+        },
+        "row_association_equal": true,
+        "source_digest": "1bb23e54b92ed43a4c46541bf842d65eda38db1d44e9a34278a8dcd3201d7299",
+        "restored_digest": "1bb23e54b92ed43a4c46541bf842d65eda38db1d44e9a34278a8dcd3201d7299"
+      },
+      {
+        "table": "public.chat_model_calls",
+        "source_rows": 0,
+        "restored_rows": 0,
+        "all_columns": [
+          "id",
+          "request_id",
+          "kind",
+          "source_request_id",
+          "status",
+          "outcome",
+          "requested_model",
+          "reported_model",
+          "effective_version",
+          "input_tokens",
+          "output_tokens",
+          "total_tokens",
+          "usage_source",
+          "elapsed_ms",
+          "provider_request_id",
+          "finish_reason",
+          "cost",
+          "error_code",
+          "receipt",
+          "started_at",
+          "completed_at",
+          "created_at"
+        ],
+        "field_equal": {
+          "id": true,
+          "request_id": true,
+          "kind": true,
+          "source_request_id": true,
+          "status": true,
+          "outcome": true,
+          "requested_model": true,
+          "reported_model": true,
+          "effective_version": true,
+          "input_tokens": true,
+          "output_tokens": true,
+          "total_tokens": true,
+          "usage_source": true,
+          "elapsed_ms": true,
+          "provider_request_id": true,
+          "finish_reason": true,
+          "cost": true,
+          "error_code": true,
+          "receipt": true,
+          "started_at": true,
+          "completed_at": true,
+          "created_at": true
+        },
+        "row_association_equal": true,
+        "source_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "restored_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "table": "public.chat_terminal_events",
+        "source_rows": 1,
+        "restored_rows": 1,
+        "all_columns": [
+          "request_id",
+          "outcome",
+          "payload",
+          "final_answer",
+          "finished_at",
+          "projection_applied_at"
+        ],
+        "field_equal": {
+          "request_id": true,
+          "outcome": true,
+          "payload": true,
+          "final_answer": true,
+          "finished_at": true,
+          "projection_applied_at": true
+        },
+        "row_association_equal": true,
+        "source_digest": "7787f9410157246117f3466144de006c61780442d816d5938b6d2ed3d400428a",
+        "restored_digest": "7787f9410157246117f3466144de006c61780442d816d5938b6d2ed3d400428a"
+      },
+      {
+        "table": "public.chat_turns",
+        "source_rows": 1,
+        "restored_rows": 1,
+        "all_columns": [
+          "request_id",
+          "owner_id",
+          "session_id",
+          "conversation_id",
+          "client_request_id",
+          "idempotency_key",
+          "request_fingerprint",
+          "message_id",
+          "question",
+          "state",
+          "result_status",
+          "evidence_status",
+          "failure_code",
+          "identity_snapshot",
+          "authz_snapshot",
+          "retrieval",
+          "evaluation",
+          "usage",
+          "latency",
+          "accepted_at",
+          "updated_at",
+          "evidence_complete",
+          "evidence_count",
+          "timing_version",
+          "first_content_at",
+          "measured_retrieval_ms"
+        ],
+        "field_equal": {
+          "request_id": true,
+          "owner_id": true,
+          "session_id": true,
+          "conversation_id": true,
+          "client_request_id": true,
+          "idempotency_key": true,
+          "request_fingerprint": true,
+          "message_id": true,
+          "question": true,
+          "state": true,
+          "result_status": true,
+          "evidence_status": true,
+          "failure_code": true,
+          "identity_snapshot": true,
+          "authz_snapshot": true,
+          "retrieval": true,
+          "evaluation": true,
+          "usage": true,
+          "latency": true,
+          "accepted_at": true,
+          "updated_at": true,
+          "evidence_complete": true,
+          "evidence_count": true,
+          "timing_version": true,
+          "first_content_at": true,
+          "measured_retrieval_ms": true
+        },
+        "row_association_equal": true,
+        "source_digest": "c18cd53cc62c1558a31c525b17092871dbe1907b13cc9da12a9ea4577e61ab94",
+        "restored_digest": "c18cd53cc62c1558a31c525b17092871dbe1907b13cc9da12a9ea4577e61ab94"
+      },
+      {
+        "table": "public.chat_used_evidence",
+        "source_rows": 1,
+        "restored_rows": 1,
+        "all_columns": [
+          "message_id",
+          "request_id",
+          "conversation_id",
+          "kind",
+          "knowledge_base_id",
+          "document_id",
+          "document_version",
+          "chunk_id",
+          "chunk_version",
+          "snapshot_id",
+          "scheme_identity",
+          "source",
+          "prompt_span",
+          "acl_revision",
+          "displayed",
+          "created_at",
+          "faq_id",
+          "faq_version",
+          "identity_key"
+        ],
+        "field_equal": {
+          "message_id": true,
+          "request_id": true,
+          "conversation_id": true,
+          "kind": true,
+          "knowledge_base_id": true,
+          "document_id": true,
+          "document_version": true,
+          "chunk_id": true,
+          "chunk_version": true,
+          "snapshot_id": true,
+          "scheme_identity": true,
+          "source": true,
+          "prompt_span": true,
+          "acl_revision": true,
+          "displayed": true,
+          "created_at": true,
+          "faq_id": true,
+          "faq_version": true,
+          "identity_key": true
+        },
+        "row_association_equal": true,
+        "source_digest": "d6f5816b670a26005a301f93e91ef40ec6c0b30e024749ce1e0f069f56ba8dce",
+        "restored_digest": "d6f5816b670a26005a301f93e91ef40ec6c0b30e024749ce1e0f069f56ba8dce"
+      },
+      {
+        "table": "public.departments",
+        "source_rows": 0,
+        "restored_rows": 0,
+        "all_columns": [
+          "id",
+          "name",
+          "parent_id",
+          "revision"
+        ],
+        "field_equal": {
+          "id": true,
+          "name": true,
+          "parent_id": true,
+          "revision": true
+        },
+        "row_association_equal": true,
+        "source_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "restored_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "table": "public.embedding_request_attempts",
+        "source_rows": 4,
+        "restored_rows": 4,
+        "all_columns": [
+          "attempt_id",
+          "document_id",
+          "document_version",
+          "chunk_id",
+          "chunk_version",
+          "scheme_identity",
+          "content_fingerprint",
+          "fingerprint_algorithm",
+          "idempotency_key",
+          "request_id",
+          "status",
+          "request_payload",
+          "error",
+          "created_at",
+          "updated_at",
+          "result_payload"
+        ],
+        "field_equal": {
+          "attempt_id": true,
+          "document_id": true,
+          "document_version": true,
+          "chunk_id": true,
+          "chunk_version": true,
+          "scheme_identity": true,
+          "content_fingerprint": true,
+          "fingerprint_algorithm": true,
+          "idempotency_key": true,
+          "request_id": true,
+          "status": true,
+          "request_payload": true,
+          "error": true,
+          "created_at": true,
+          "updated_at": true,
+          "result_payload": true
+        },
+        "row_association_equal": true,
+        "source_digest": "fa473a6fe490d59721608d60eb0731487bbdf36172e44fda6f941235bac5f81f",
+        "restored_digest": "fa473a6fe490d59721608d60eb0731487bbdf36172e44fda6f941235bac5f81f"
+      },
+      {
+        "table": "public.embedding_schemes",
+        "source_rows": 1,
+        "restored_rows": 1,
+        "all_columns": [
+          "identity",
+          "metadata",
+          "dimensions"
+        ],
+        "field_equal": {
+          "identity": true,
+          "metadata": true,
+          "dimensions": true
+        },
+        "row_association_equal": true,
+        "source_digest": "c70d2e6f008d5040b124f9a121af1b7cf6112f94c57e0939dbb26c0657c7b5d0",
+        "restored_digest": "c70d2e6f008d5040b124f9a121af1b7cf6112f94c57e0939dbb26c0657c7b5d0"
+      },
+      {
+        "table": "public.faq_acl_departments",
+        "source_rows": 0,
+        "restored_rows": 0,
+        "all_columns": [
+          "faq_id",
+          "subject_id"
+        ],
+        "field_equal": {
+          "faq_id": true,
+          "subject_id": true
+        },
+        "row_association_equal": true,
+        "source_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "restored_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "table": "public.faq_acl_roles",
+        "source_rows": 0,
+        "restored_rows": 0,
+        "all_columns": [
+          "faq_id",
+          "subject_id"
+        ],
+        "field_equal": {
+          "faq_id": true,
+          "subject_id": true
+        },
+        "row_association_equal": true,
+        "source_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "restored_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "table": "public.faq_acl_users",
+        "source_rows": 0,
+        "restored_rows": 0,
+        "all_columns": [
+          "faq_id",
+          "subject_id"
+        ],
+        "field_equal": {
+          "faq_id": true,
+          "subject_id": true
+        },
+        "row_association_equal": true,
+        "source_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "restored_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "table": "public.faq_answer_cache",
+        "source_rows": 1,
+        "restored_rows": 1,
+        "all_columns": [
+          "question_key",
+          "faq_id",
+          "faq_version",
+          "rule_version"
+        ],
+        "field_equal": {
+          "question_key": true,
+          "faq_id": true,
+          "faq_version": true,
+          "rule_version": true
+        },
+        "row_association_equal": true,
+        "source_digest": "26c9cfb38d6a5f514948edcec3dff3363ba3f5ea7b457f35a409ad53e30aebca",
+        "restored_digest": "26c9cfb38d6a5f514948edcec3dff3363ba3f5ea7b457f35a409ad53e30aebca"
+      },
+      {
+        "table": "public.faq_candidate_members",
+        "source_rows": 0,
+        "restored_rows": 0,
+        "all_columns": [
+          "candidate_id",
+          "request_id"
+        ],
+        "field_equal": {
+          "candidate_id": true,
+          "request_id": true
+        },
+        "row_association_equal": true,
+        "source_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "restored_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "table": "public.faq_candidate_reviews",
+        "source_rows": 0,
+        "restored_rows": 0,
+        "all_columns": [
+          "id",
+          "candidate_id",
+          "actor_id",
+          "action",
+          "revision_before",
+          "revision_after",
+          "question",
+          "answer",
+          "reason",
+          "created_at"
+        ],
+        "field_equal": {
+          "id": true,
+          "candidate_id": true,
+          "actor_id": true,
+          "action": true,
+          "revision_before": true,
+          "revision_after": true,
+          "question": true,
+          "answer": true,
+          "reason": true,
+          "created_at": true
+        },
+        "row_association_equal": true,
+        "source_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "restored_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "table": "public.faq_candidates",
+        "source_rows": 0,
+        "restored_rows": 0,
+        "all_columns": [
+          "id",
+          "config_id",
+          "owner_id",
+          "cluster_key",
+          "question",
+          "answer",
+          "status",
+          "revision",
+          "evaluation",
+          "window_start",
+          "window_end",
+          "reviewed_by",
+          "reviewed_at",
+          "review_scope",
+          "review_evidence",
+          "last_job_id",
+          "created_at",
+          "updated_at"
+        ],
+        "field_equal": {
+          "id": true,
+          "config_id": true,
+          "owner_id": true,
+          "cluster_key": true,
+          "question": true,
+          "answer": true,
+          "status": true,
+          "revision": true,
+          "evaluation": true,
+          "window_start": true,
+          "window_end": true,
+          "reviewed_by": true,
+          "reviewed_at": true,
+          "review_scope": true,
+          "review_evidence": true,
+          "last_job_id": true,
+          "created_at": true,
+          "updated_at": true
+        },
+        "row_association_equal": true,
+        "source_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "restored_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "table": "public.faq_managers",
+        "source_rows": 1,
+        "restored_rows": 1,
+        "all_columns": [
+          "faq_id",
+          "user_id"
+        ],
+        "field_equal": {
+          "faq_id": true,
+          "user_id": true
+        },
+        "row_association_equal": true,
+        "source_digest": "ce04bc833967bc8d04d56387cecd4532d8a186bff1590388c6e10ad0e21fa7df",
+        "restored_digest": "ce04bc833967bc8d04d56387cecd4532d8a186bff1590388c6e10ad0e21fa7df"
+      },
+      {
+        "table": "public.faq_mining_configs",
+        "source_rows": 0,
+        "restored_rows": 0,
+        "all_columns": [
+          "id",
+          "owner_id",
+          "name",
+          "user_ids",
+          "department_ids",
+          "enabled",
+          "interval_minutes",
+          "window_days",
+          "min_frequency",
+          "semantic_threshold",
+          "revision",
+          "next_run_at",
+          "created_at",
+          "updated_at"
+        ],
+        "field_equal": {
+          "id": true,
+          "owner_id": true,
+          "name": true,
+          "user_ids": true,
+          "department_ids": true,
+          "enabled": true,
+          "interval_minutes": true,
+          "window_days": true,
+          "min_frequency": true,
+          "semantic_threshold": true,
+          "revision": true,
+          "next_run_at": true,
+          "created_at": true,
+          "updated_at": true
+        },
+        "row_association_equal": true,
+        "source_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "restored_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "table": "public.faq_mining_jobs",
+        "source_rows": 0,
+        "restored_rows": 0,
+        "all_columns": [
+          "id",
+          "config_id",
+          "owner_id",
+          "idempotency_key",
+          "trigger",
+          "status",
+          "attempt",
+          "lease_token",
+          "lease_expires_at",
+          "error_code",
+          "config_snapshot",
+          "scope_snapshot",
+          "evaluation",
+          "window_start",
+          "window_end",
+          "created_at",
+          "finished_at"
+        ],
+        "field_equal": {
+          "id": true,
+          "config_id": true,
+          "owner_id": true,
+          "idempotency_key": true,
+          "trigger": true,
+          "status": true,
+          "attempt": true,
+          "lease_token": true,
+          "lease_expires_at": true,
+          "error_code": true,
+          "config_snapshot": true,
+          "scope_snapshot": true,
+          "evaluation": true,
+          "window_start": true,
+          "window_end": true,
+          "created_at": true,
+          "finished_at": true
+        },
+        "row_association_equal": true,
+        "source_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "restored_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "table": "public.faq_versions",
+        "source_rows": 1,
+        "restored_rows": 1,
+        "all_columns": [
+          "faq_id",
+          "version",
+          "question",
+          "answer",
+          "variants",
+          "source_refs",
+          "reviewed_by",
+          "snapshot_id",
+          "created_at"
+        ],
+        "field_equal": {
+          "faq_id": true,
+          "version": true,
+          "question": true,
+          "answer": true,
+          "variants": true,
+          "source_refs": true,
+          "reviewed_by": true,
+          "snapshot_id": true,
+          "created_at": true
+        },
+        "row_association_equal": true,
+        "source_digest": "ad9168fd333a9cc3bc46badf844e94ac7cce384c739ed431242d99d35b15b169",
+        "restored_digest": "ad9168fd333a9cc3bc46badf844e94ac7cce384c739ed431242d99d35b15b169"
+      },
+      {
+        "table": "public.faqs",
+        "source_rows": 1,
+        "restored_rows": 1,
+        "all_columns": [
+          "id",
+          "kb_id",
+          "candidate_id",
+          "created_by",
+          "published_version",
+          "revision",
+          "acl_revision",
+          "acl_global",
+          "status",
+          "enabled",
+          "reviewed_by",
+          "created_at",
+          "updated_at",
+          "cache_enabled"
+        ],
+        "field_equal": {
+          "id": true,
+          "kb_id": true,
+          "candidate_id": true,
+          "created_by": true,
+          "published_version": true,
+          "revision": true,
+          "acl_revision": true,
+          "acl_global": true,
+          "status": true,
+          "enabled": true,
+          "reviewed_by": true,
+          "created_at": true,
+          "updated_at": true,
+          "cache_enabled": true
+        },
+        "row_association_equal": true,
+        "source_digest": "e1fc4fc35cffa5930e40d813b06bc83fd06341e69a9a4bd3c825222c0c1a916b",
+        "restored_digest": "e1fc4fc35cffa5930e40d813b06bc83fd06341e69a9a4bd3c825222c0c1a916b"
+      },
+      {
+        "table": "public.index_activation_audit",
+        "source_rows": 0,
+        "restored_rows": 0,
+        "all_columns": [
+          "audit_id",
+          "scheme_identity",
+          "config_identity",
+          "previous_scheme",
+          "previous_config",
+          "actor",
+          "reason",
+          "action",
+          "validation_report",
+          "created_at"
+        ],
+        "field_equal": {
+          "audit_id": true,
+          "scheme_identity": true,
+          "config_identity": true,
+          "previous_scheme": true,
+          "previous_config": true,
+          "actor": true,
+          "reason": true,
+          "action": true,
+          "validation_report": true,
+          "created_at": true
+        },
+        "row_association_equal": true,
+        "source_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "restored_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "table": "public.index_registry",
+        "source_rows": 1,
+        "restored_rows": 1,
+        "all_columns": [
+          "identity",
+          "is_active",
+          "validated_at",
+          "expected_item_count"
+        ],
+        "field_equal": {
+          "identity": true,
+          "is_active": true,
+          "validated_at": true,
+          "expected_item_count": true
+        },
+        "row_association_equal": true,
+        "source_digest": "0012bae8a6fb60b6f01aace71fd7993bcf32abd641dcecb554a74375a93188e8",
+        "restored_digest": "0012bae8a6fb60b6f01aace71fd7993bcf32abd641dcecb554a74375a93188e8"
+      },
+      {
+        "table": "public.indexed_chunks",
+        "source_rows": 2,
+        "restored_rows": 2,
+        "all_columns": [
+          "document_id",
+          "document_version",
+          "chunk_id",
+          "scheme_identity",
+          "body",
+          "metadata",
+          "vector",
+          "status",
+          "error_code",
+          "error_reason",
+          "retry_count",
+          "updated_at",
+          "row_id",
+          "chunk_version",
+          "content_fingerprint",
+          "fingerprint_algorithm",
+          "generated_at",
+          "provenance_state"
+        ],
+        "field_equal": {
+          "document_id": true,
+          "document_version": true,
+          "chunk_id": true,
+          "scheme_identity": true,
+          "body": true,
+          "metadata": true,
+          "vector": true,
+          "status": true,
+          "error_code": true,
+          "error_reason": true,
+          "retry_count": true,
+          "updated_at": true,
+          "row_id": true,
+          "chunk_version": true,
+          "content_fingerprint": true,
+          "fingerprint_algorithm": true,
+          "generated_at": true,
+          "provenance_state": true
+        },
+        "row_association_equal": true,
+        "source_digest": "00ba2ff9894ab019b6257a143b4fc79829605f880a120b21805ed2921e7eb624",
+        "restored_digest": "00ba2ff9894ab019b6257a143b4fc79829605f880a120b21805ed2921e7eb624"
+      },
+      {
+        "table": "public.knowledge_acl_departments",
+        "source_rows": 0,
+        "restored_rows": 0,
+        "all_columns": [
+          "document_id",
+          "subject_id"
+        ],
+        "field_equal": {
+          "document_id": true,
+          "subject_id": true
+        },
+        "row_association_equal": true,
+        "source_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "restored_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "table": "public.knowledge_acl_roles",
+        "source_rows": 0,
+        "restored_rows": 0,
+        "all_columns": [
+          "document_id",
+          "subject_id"
+        ],
+        "field_equal": {
+          "document_id": true,
+          "subject_id": true
+        },
+        "row_association_equal": true,
+        "source_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "restored_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "table": "public.knowledge_acl_users",
+        "source_rows": 0,
+        "restored_rows": 0,
+        "all_columns": [
+          "document_id",
+          "subject_id"
+        ],
+        "field_equal": {
+          "document_id": true,
+          "subject_id": true
+        },
+        "row_association_equal": true,
+        "source_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "restored_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "table": "public.knowledge_audits",
+        "source_rows": 0,
+        "restored_rows": 0,
+        "all_columns": [
+          "id",
+          "document_id",
+          "actor_id",
+          "actor_name",
+          "action",
+          "revision_before",
+          "revision_after",
+          "before_data",
+          "after_data",
+          "request_id",
+          "created_at"
+        ],
+        "field_equal": {
+          "id": true,
+          "document_id": true,
+          "actor_id": true,
+          "actor_name": true,
+          "action": true,
+          "revision_before": true,
+          "revision_after": true,
+          "before_data": true,
+          "after_data": true,
+          "request_id": true,
+          "created_at": true
+        },
+        "row_association_equal": true,
+        "source_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "restored_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "table": "public.knowledge_bases",
+        "source_rows": 1,
+        "restored_rows": 1,
+        "all_columns": [
+          "id",
+          "active_snapshot_id",
+          "revision",
+          "active_embedding_profile"
+        ],
+        "field_equal": {
+          "id": true,
+          "active_snapshot_id": true,
+          "revision": true,
+          "active_embedding_profile": true
+        },
+        "row_association_equal": true,
+        "source_digest": "5bc1064542cbd4afcf48cb8192e9386d8dc104232068c64a390498bdbf8703ea",
+        "restored_digest": "5bc1064542cbd4afcf48cb8192e9386d8dc104232068c64a390498bdbf8703ea"
+      },
+      {
+        "table": "public.knowledge_document_managers",
+        "source_rows": 1,
+        "restored_rows": 1,
+        "all_columns": [
+          "document_id",
+          "user_id"
+        ],
+        "field_equal": {
+          "document_id": true,
+          "user_id": true
+        },
+        "row_association_equal": true,
+        "source_digest": "df52846b5e59cd7d2a22fd3ff1b20886f21589488e44ee1f689b9634b7fdc054",
+        "restored_digest": "df52846b5e59cd7d2a22fd3ff1b20886f21589488e44ee1f689b9634b7fdc054"
+      },
+      {
+        "table": "public.knowledge_document_versions",
+        "source_rows": 1,
+        "restored_rows": 1,
+        "all_columns": [
+          "document_id",
+          "version",
+          "upload_id",
+          "title",
+          "category",
+          "body",
+          "parse_report",
+          "source_catalog",
+          "id_map",
+          "chunk_manifest",
+          "chunk_revision",
+          "embedding_profile",
+          "profile_fingerprint",
+          "scheme_metadata",
+          "created_at"
+        ],
+        "field_equal": {
+          "document_id": true,
+          "version": true,
+          "upload_id": true,
+          "title": true,
+          "category": true,
+          "body": true,
+          "parse_report": true,
+          "source_catalog": true,
+          "id_map": true,
+          "chunk_manifest": true,
+          "chunk_revision": true,
+          "embedding_profile": true,
+          "profile_fingerprint": true,
+          "scheme_metadata": true,
+          "created_at": true
+        },
+        "row_association_equal": true,
+        "source_digest": "e6231e14f401cce3c40bd6bce328d84d74db79ac4d36451d3d5ec423878b3df3",
+        "restored_digest": "e6231e14f401cce3c40bd6bce328d84d74db79ac4d36451d3d5ec423878b3df3"
+      },
+      {
+        "table": "public.knowledge_documents",
+        "source_rows": 1,
+        "restored_rows": 1,
+        "all_columns": [
+          "id",
+          "kb_id",
+          "created_by",
+          "format",
+          "enabled",
+          "deleted_at",
+          "published_version",
+          "pending_version",
+          "acl_global",
+          "revision",
+          "acl_revision",
+          "created_at",
+          "updated_at"
+        ],
+        "field_equal": {
+          "id": true,
+          "kb_id": true,
+          "created_by": true,
+          "format": true,
+          "enabled": true,
+          "deleted_at": true,
+          "published_version": true,
+          "pending_version": true,
+          "acl_global": true,
+          "revision": true,
+          "acl_revision": true,
+          "created_at": true,
+          "updated_at": true
+        },
+        "row_association_equal": true,
+        "source_digest": "4a2a9eca8c922cdb3e5778c70e881af1326bd58a19d47d90c04f23de0593795b",
+        "restored_digest": "4a2a9eca8c922cdb3e5778c70e881af1326bd58a19d47d90c04f23de0593795b"
+      },
+      {
+        "table": "public.knowledge_gap_occurrences",
+        "source_rows": 0,
+        "restored_rows": 0,
+        "all_columns": [
+          "request_id",
+          "gap_id",
+          "evaluation",
+          "created_at"
+        ],
+        "field_equal": {
+          "request_id": true,
+          "gap_id": true,
+          "evaluation": true,
+          "created_at": true
+        },
+        "row_association_equal": true,
+        "source_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "restored_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "table": "public.knowledge_gap_task_changes",
+        "source_rows": 0,
+        "restored_rows": 0,
+        "all_columns": [
+          "id",
+          "task_id",
+          "actor_id",
+          "action",
+          "data",
+          "created_at"
+        ],
+        "field_equal": {
+          "id": true,
+          "task_id": true,
+          "actor_id": true,
+          "action": true,
+          "data": true,
+          "created_at": true
+        },
+        "row_association_equal": true,
+        "source_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "restored_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "table": "public.knowledge_gap_tasks",
+        "source_rows": 0,
+        "restored_rows": 0,
+        "all_columns": [
+          "id",
+          "gap_id",
+          "assignee_id",
+          "created_by",
+          "status",
+          "document_id",
+          "document_version",
+          "note",
+          "revision",
+          "created_at",
+          "updated_at"
+        ],
+        "field_equal": {
+          "id": true,
+          "gap_id": true,
+          "assignee_id": true,
+          "created_by": true,
+          "status": true,
+          "document_id": true,
+          "document_version": true,
+          "note": true,
+          "revision": true,
+          "created_at": true,
+          "updated_at": true
+        },
+        "row_association_equal": true,
+        "source_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "restored_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "table": "public.knowledge_gap_verifications",
+        "source_rows": 0,
+        "restored_rows": 0,
+        "all_columns": [
+          "id",
+          "task_id",
+          "idempotency_key",
+          "actor_id",
+          "status",
+          "task_revision",
+          "gap_revision",
+          "owner_revision",
+          "document_id",
+          "document_version",
+          "policy",
+          "evaluation",
+          "retrieval",
+          "failure_code",
+          "created_at",
+          "finished_at"
+        ],
+        "field_equal": {
+          "id": true,
+          "task_id": true,
+          "idempotency_key": true,
+          "actor_id": true,
+          "status": true,
+          "task_revision": true,
+          "gap_revision": true,
+          "owner_revision": true,
+          "document_id": true,
+          "document_version": true,
+          "policy": true,
+          "evaluation": true,
+          "retrieval": true,
+          "failure_code": true,
+          "created_at": true,
+          "finished_at": true
+        },
+        "row_association_equal": true,
+        "source_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "restored_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "table": "public.knowledge_gaps",
+        "source_rows": 0,
+        "restored_rows": 0,
+        "all_columns": [
+          "id",
+          "owner_id",
+          "question",
+          "normalized_question",
+          "status",
+          "revision",
+          "evaluation",
+          "created_at",
+          "updated_at"
+        ],
+        "field_equal": {
+          "id": true,
+          "owner_id": true,
+          "question": true,
+          "normalized_question": true,
+          "status": true,
+          "revision": true,
+          "evaluation": true,
+          "created_at": true,
+          "updated_at": true
+        },
+        "row_association_equal": true,
+        "source_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "restored_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "table": "public.knowledge_import_tasks",
+        "source_rows": 1,
+        "restored_rows": 1,
+        "all_columns": [
+          "id",
+          "kb_id",
+          "document_id",
+          "document_version",
+          "upload_id",
+          "submitted_by",
+          "action",
+          "idempotency_key",
+          "request_fingerprint",
+          "status",
+          "stage",
+          "progress",
+          "attempt",
+          "lease_owner",
+          "lease_token",
+          "lease_expires_at",
+          "heartbeat_at",
+          "deadline_at",
+          "checkpoint",
+          "embedding_profile",
+          "profile_fingerprint",
+          "scheme_identity",
+          "error_code",
+          "cancel_requested",
+          "created_at",
+          "updated_at",
+          "next_run_at",
+          "cancelled_at",
+          "recovery_state"
+        ],
+        "field_equal": {
+          "id": true,
+          "kb_id": true,
+          "document_id": true,
+          "document_version": true,
+          "upload_id": true,
+          "submitted_by": true,
+          "action": true,
+          "idempotency_key": true,
+          "request_fingerprint": true,
+          "status": true,
+          "stage": true,
+          "progress": true,
+          "attempt": true,
+          "lease_owner": true,
+          "lease_token": true,
+          "lease_expires_at": true,
+          "heartbeat_at": true,
+          "deadline_at": true,
+          "checkpoint": true,
+          "embedding_profile": true,
+          "profile_fingerprint": true,
+          "scheme_identity": true,
+          "error_code": true,
+          "cancel_requested": true,
+          "created_at": true,
+          "updated_at": true,
+          "next_run_at": true,
+          "cancelled_at": true,
+          "recovery_state": true
+        },
+        "row_association_equal": true,
+        "source_digest": "5b6c99054e5e1852eecd08b86f6595ed20683455899a1930eed4f2bba62d35ba",
+        "restored_digest": "5b6c99054e5e1852eecd08b86f6595ed20683455899a1930eed4f2bba62d35ba"
+      },
+      {
+        "table": "public.knowledge_model_receipts",
+        "source_rows": 4,
+        "restored_rows": 4,
+        "all_columns": [
+          "source_request_id",
+          "task_id",
+          "receipt",
+          "created_at"
+        ],
+        "field_equal": {
+          "source_request_id": true,
+          "task_id": true,
+          "receipt": true,
+          "created_at": true
+        },
+        "row_association_equal": true,
+        "source_digest": "a16f00afe6e8bffdab3369ba1cd5b5260cbc672824cce03063f9d206e06fc8aa",
+        "restored_digest": "a16f00afe6e8bffdab3369ba1cd5b5260cbc672824cce03063f9d206e06fc8aa"
+      },
+      {
+        "table": "public.knowledge_publish_operations",
+        "source_rows": 1,
+        "restored_rows": 1,
+        "all_columns": [
+          "id",
+          "task_id",
+          "kb_id",
+          "document_id",
+          "document_version",
+          "base_snapshot_id",
+          "target_snapshot_id",
+          "state",
+          "manifest",
+          "created_at",
+          "finalized_at"
+        ],
+        "field_equal": {
+          "id": true,
+          "task_id": true,
+          "kb_id": true,
+          "document_id": true,
+          "document_version": true,
+          "base_snapshot_id": true,
+          "target_snapshot_id": true,
+          "state": true,
+          "manifest": true,
+          "created_at": true,
+          "finalized_at": true
+        },
+        "row_association_equal": true,
+        "source_digest": "bf1239e8fefcd7c47f95c96e4921b36ed841ea5de848a6e16d75184cfbb8147d",
+        "restored_digest": "bf1239e8fefcd7c47f95c96e4921b36ed841ea5de848a6e16d75184cfbb8147d"
+      },
+      {
+        "table": "public.knowledge_uploads",
+        "source_rows": 1,
+        "restored_rows": 1,
+        "all_columns": [
+          "id",
+          "document_id",
+          "uploaded_by",
+          "original_filename",
+          "size_bytes",
+          "sha256",
+          "content",
+          "created_at"
+        ],
+        "field_equal": {
+          "id": true,
+          "document_id": true,
+          "uploaded_by": true,
+          "original_filename": true,
+          "size_bytes": true,
+          "sha256": true,
+          "content": true,
+          "created_at": true
+        },
+        "row_association_equal": true,
+        "source_digest": "987ac19989b21ab20edfeec10f38664adeb7d9796d6d79da97d1b6b67e32dc4e",
+        "restored_digest": "987ac19989b21ab20edfeec10f38664adeb7d9796d6d79da97d1b6b67e32dc4e"
+      },
+      {
+        "table": "public.model_effective_versions",
+        "source_rows": 1,
+        "restored_rows": 1,
+        "all_columns": [
+          "version",
+          "configuration",
+          "database_revision",
+          "created_at"
+        ],
+        "field_equal": {
+          "version": true,
+          "configuration": true,
+          "database_revision": true,
+          "created_at": true
+        },
+        "row_association_equal": true,
+        "source_digest": "051ec1f30425ea1a7dec7f82dc645c2614232bf613425387c53f6f1a32e25591",
+        "restored_digest": "051ec1f30425ea1a7dec7f82dc645c2614232bf613425387c53f6f1a32e25591"
+      },
+      {
+        "table": "public.model_settings",
+        "source_rows": 1,
+        "restored_rows": 1,
+        "all_columns": [
+          "singleton",
+          "revision",
+          "embedding",
+          "chat",
+          "embedding_key",
+          "chat_key"
+        ],
+        "field_equal": {
+          "singleton": true,
+          "revision": true,
+          "embedding": true,
+          "chat": true,
+          "embedding_key": true,
+          "chat_key": true
+        },
+        "row_association_equal": true,
+        "source_digest": "998d24a34074645e3d12902d8476265f7547f7905d9e6a31926f2d731bc2dbbe",
+        "restored_digest": "998d24a34074645e3d12902d8476265f7547f7905d9e6a31926f2d731bc2dbbe"
+      },
+      {
+        "table": "public.model_settings_history",
+        "source_rows": 0,
+        "restored_rows": 0,
+        "all_columns": [
+          "revision",
+          "actor_id",
+          "configuration",
+          "created_at"
+        ],
+        "field_equal": {
+          "revision": true,
+          "actor_id": true,
+          "configuration": true,
+          "created_at": true
+        },
+        "row_association_equal": true,
+        "source_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "restored_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "table": "public.organization_audits",
+        "source_rows": 1,
+        "restored_rows": 1,
+        "all_columns": [
+          "id",
+          "actor_id",
+          "actor_name",
+          "entity_type",
+          "entity_id",
+          "action",
+          "before_data",
+          "after_data",
+          "created_at"
+        ],
+        "field_equal": {
+          "id": true,
+          "actor_id": true,
+          "actor_name": true,
+          "entity_type": true,
+          "entity_id": true,
+          "action": true,
+          "before_data": true,
+          "after_data": true,
+          "created_at": true
+        },
+        "row_association_equal": true,
+        "source_digest": "cf50dc0f6eb8073ddf3088409c36db7d15a9ed890b5ebb0058ad97f60c5752ef",
+        "restored_digest": "cf50dc0f6eb8073ddf3088409c36db7d15a9ed890b5ebb0058ad97f60c5752ef"
+      },
+      {
+        "table": "public.physical_index_configs",
+        "source_rows": 0,
+        "restored_rows": 0,
+        "all_columns": [
+          "scheme_identity",
+          "identity",
+          "algorithm",
+          "build_parameters",
+          "query_parameters",
+          "resource_table",
+          "index_name",
+          "is_active",
+          "validated_at"
+        ],
+        "field_equal": {
+          "scheme_identity": true,
+          "identity": true,
+          "algorithm": true,
+          "build_parameters": true,
+          "query_parameters": true,
+          "resource_table": true,
+          "index_name": true,
+          "is_active": true,
+          "validated_at": true
+        },
+        "row_association_equal": true,
+        "source_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "restored_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "table": "public.roles",
+        "source_rows": 1,
+        "restored_rows": 1,
+        "all_columns": [
+          "id",
+          "name",
+          "permissions",
+          "revision"
+        ],
+        "field_equal": {
+          "id": true,
+          "name": true,
+          "permissions": true,
+          "revision": true
+        },
+        "row_association_equal": true,
+        "source_digest": "02c4c6dfc8d0417f895e6be8ce905c59d5bfbbc0f3840e3cd29975ca975a1705",
+        "restored_digest": "02c4c6dfc8d0417f895e6be8ce905c59d5bfbbc0f3840e3cd29975ca975a1705"
+      },
+      {
+        "table": "public.schema_migrations",
+        "source_rows": 17,
+        "restored_rows": 17,
+        "all_columns": [
+          "name",
+          "applied_at"
+        ],
+        "field_equal": {
+          "name": true,
+          "applied_at": true
+        },
+        "row_association_equal": true,
+        "source_digest": "fb192b37fadebee9233e761fb08da82160d89cba4cea6eea9ff922eef1be26f8",
+        "restored_digest": "fb192b37fadebee9233e761fb08da82160d89cba4cea6eea9ff922eef1be26f8"
+      },
+      {
+        "table": "public.user_roles",
+        "source_rows": 2,
+        "restored_rows": 2,
+        "all_columns": [
+          "user_id",
+          "role_id"
+        ],
+        "field_equal": {
+          "user_id": true,
+          "role_id": true
+        },
+        "row_association_equal": true,
+        "source_digest": "f8fbf2758c2c55ff296791e8566ec8a1ef685f172e1c8f711d6bc2617e314964",
+        "restored_digest": "f8fbf2758c2c55ff296791e8566ec8a1ef685f172e1c8f711d6bc2617e314964"
+      },
+      {
+        "table": "public.users",
+        "source_rows": 2,
+        "restored_rows": 2,
+        "all_columns": [
+          "id",
+          "username",
+          "display_name",
+          "password_hash",
+          "department_id",
+          "enabled",
+          "authz_revision",
+          "revision",
+          "created_at"
+        ],
+        "field_equal": {
+          "id": true,
+          "username": true,
+          "display_name": true,
+          "password_hash": true,
+          "department_id": true,
+          "enabled": true,
+          "authz_revision": true,
+          "revision": true,
+          "created_at": true
+        },
+        "row_association_equal": true,
+        "source_digest": "afdb3fc771fb8c99f65000fe4a6c0460eddf6a490bb9e2b9eb7d1a72a62ce9a2",
+        "restored_digest": "afdb3fc771fb8c99f65000fe4a6c0460eddf6a490bb9e2b9eb7d1a72a62ce9a2"
+      },
+      {
+        "table": "retrieval.bm25_doc_79f1fd8bc1214ed24748d0f2727f292679d9ba0e",
+        "source_rows": 1,
+        "restored_rows": 1,
+        "all_columns": [
+          "id",
+          "evidence_key",
+          "knowledge_base_id",
+          "document_id",
+          "document_version",
+          "chunk_id",
+          "chunk_version",
+          "body",
+          "body_models",
+          "source",
+          "metadata",
+          "parent_key"
+        ],
+        "field_equal": {
+          "id": true,
+          "evidence_key": true,
+          "knowledge_base_id": true,
+          "document_id": true,
+          "document_version": true,
+          "chunk_id": true,
+          "chunk_version": true,
+          "body": true,
+          "body_models": true,
+          "source": true,
+          "metadata": true,
+          "parent_key": true
+        },
+        "row_association_equal": true,
+        "source_digest": "4eb743480f986bdcf408a898eb3944eeba65a1d30ceb1c4f8a37f67cebe6edaf",
+        "restored_digest": "4eb743480f986bdcf408a898eb3944eeba65a1d30ceb1c4f8a37f67cebe6edaf"
+      },
+      {
+        "table": "retrieval.bm25_doc_f81aaaca41e9b5895b9a4fd04272cf4e0a753aa2",
+        "source_rows": 1,
+        "restored_rows": 1,
+        "all_columns": [
+          "id",
+          "evidence_key",
+          "knowledge_base_id",
+          "document_id",
+          "document_version",
+          "chunk_id",
+          "chunk_version",
+          "body",
+          "body_models",
+          "source",
+          "metadata",
+          "parent_key"
+        ],
+        "field_equal": {
+          "id": true,
+          "evidence_key": true,
+          "knowledge_base_id": true,
+          "document_id": true,
+          "document_version": true,
+          "chunk_id": true,
+          "chunk_version": true,
+          "body": true,
+          "body_models": true,
+          "source": true,
+          "metadata": true,
+          "parent_key": true
+        },
+        "row_association_equal": true,
+        "source_digest": "4eb743480f986bdcf408a898eb3944eeba65a1d30ceb1c4f8a37f67cebe6edaf",
+        "restored_digest": "4eb743480f986bdcf408a898eb3944eeba65a1d30ceb1c4f8a37f67cebe6edaf"
+      },
+      {
+        "table": "retrieval.bm25_faq_f81aaaca41e9b5895b9a4fd04272cf4e0a753aa2",
+        "source_rows": 1,
+        "restored_rows": 1,
+        "all_columns": [
+          "id",
+          "question_key",
+          "evidence_key",
+          "knowledge_base_id",
+          "question_ordinal",
+          "body",
+          "body_models"
+        ],
+        "field_equal": {
+          "id": true,
+          "question_key": true,
+          "evidence_key": true,
+          "knowledge_base_id": true,
+          "question_ordinal": true,
+          "body": true,
+          "body_models": true
+        },
+        "row_association_equal": true,
+        "source_digest": "8b9eb97bf8d231a21bdf106c1f841f39204ac2e6c85e15c17f11ff42665dbc09",
+        "restored_digest": "8b9eb97bf8d231a21bdf106c1f841f39204ac2e6c85e15c17f11ff42665dbc09"
+      },
+      {
+        "table": "retrieval.bm25_resources",
+        "source_rows": 2,
+        "restored_rows": 2,
+        "all_columns": [
+          "knowledge_base_id",
+          "snapshot_id",
+          "table_name",
+          "index_name",
+          "analyzer_fingerprint",
+          "analyzer_definition",
+          "index_definition",
+          "evidence_keys"
+        ],
+        "field_equal": {
+          "knowledge_base_id": true,
+          "snapshot_id": true,
+          "table_name": true,
+          "index_name": true,
+          "analyzer_fingerprint": true,
+          "analyzer_definition": true,
+          "index_definition": true,
+          "evidence_keys": true
+        },
+        "row_association_equal": true,
+        "source_digest": "e6781e1e5a97f7f91b17b91c5eaaeb63b96ec76deead18edf733999b9de47414",
+        "restored_digest": "e6781e1e5a97f7f91b17b91c5eaaeb63b96ec76deead18edf733999b9de47414"
+      },
+      {
+        "table": "retrieval.content",
+        "source_rows": 1,
+        "restored_rows": 1,
+        "all_columns": [
+          "evidence_key",
+          "knowledge_base_id",
+          "document_id",
+          "document_version",
+          "chunk_id",
+          "chunk_version",
+          "body",
+          "source",
+          "metadata",
+          "parent_key"
+        ],
+        "field_equal": {
+          "evidence_key": true,
+          "knowledge_base_id": true,
+          "document_id": true,
+          "document_version": true,
+          "chunk_id": true,
+          "chunk_version": true,
+          "body": true,
+          "source": true,
+          "metadata": true,
+          "parent_key": true
+        },
+        "row_association_equal": true,
+        "source_digest": "45e36814ff8b7a889de2d1c3d5ccc6dde249b46ce78debb511a039919b9fada1",
+        "restored_digest": "45e36814ff8b7a889de2d1c3d5ccc6dde249b46ce78debb511a039919b9fada1"
+      },
+      {
+        "table": "retrieval.faq_bm25_resources",
+        "source_rows": 1,
+        "restored_rows": 1,
+        "all_columns": [
+          "knowledge_base_id",
+          "snapshot_id",
+          "table_name",
+          "index_name",
+          "analyzer_fingerprint",
+          "analyzer_definition",
+          "index_definition",
+          "item_keys"
+        ],
+        "field_equal": {
+          "knowledge_base_id": true,
+          "snapshot_id": true,
+          "table_name": true,
+          "index_name": true,
+          "analyzer_fingerprint": true,
+          "analyzer_definition": true,
+          "index_definition": true,
+          "item_keys": true
+        },
+        "row_association_equal": true,
+        "source_digest": "18c2ab85c2ab94843cb2c7c4c7345626aa899acb1b84e9f33ee7e05e604a69f9",
+        "restored_digest": "18c2ab85c2ab94843cb2c7c4c7345626aa899acb1b84e9f33ee7e05e604a69f9"
+      },
+      {
+        "table": "retrieval.faq_items",
+        "source_rows": 1,
+        "restored_rows": 1,
+        "all_columns": [
+          "evidence_key",
+          "knowledge_base_id",
+          "item_id",
+          "version",
+          "standard_question",
+          "similar_questions",
+          "answer",
+          "conditions",
+          "source"
+        ],
+        "field_equal": {
+          "evidence_key": true,
+          "knowledge_base_id": true,
+          "item_id": true,
+          "version": true,
+          "standard_question": true,
+          "similar_questions": true,
+          "answer": true,
+          "conditions": true,
+          "source": true
+        },
+        "row_association_equal": true,
+        "source_digest": "0e9711bb6b4b104fbb217e3522572240a671239e5ec714f9c83c5a372fbc81ed",
+        "restored_digest": "0e9711bb6b4b104fbb217e3522572240a671239e5ec714f9c83c5a372fbc81ed"
+      },
+      {
+        "table": "retrieval.faq_questions",
+        "source_rows": 1,
+        "restored_rows": 1,
+        "all_columns": [
+          "question_key",
+          "knowledge_base_id",
+          "evidence_key",
+          "question_ordinal",
+          "question"
+        ],
+        "field_equal": {
+          "question_key": true,
+          "knowledge_base_id": true,
+          "evidence_key": true,
+          "question_ordinal": true,
+          "question": true
+        },
+        "row_association_equal": true,
+        "source_digest": "bd021b9c25e295c19b8f5ab37df588ff4a6d030bd12a7adcb21876f4141b6544",
+        "restored_digest": "bd021b9c25e295c19b8f5ab37df588ff4a6d030bd12a7adcb21876f4141b6544"
+      },
+      {
+        "table": "retrieval.faq_snapshot_members",
+        "source_rows": 1,
+        "restored_rows": 1,
+        "all_columns": [
+          "knowledge_base_id",
+          "snapshot_id",
+          "evidence_key"
+        ],
+        "field_equal": {
+          "knowledge_base_id": true,
+          "snapshot_id": true,
+          "evidence_key": true
+        },
+        "row_association_equal": true,
+        "source_digest": "a185910752d896ff649795e616be95cc478310ee9f8b8a8d49ea3bd5cdad4b9d",
+        "restored_digest": "a185910752d896ff649795e616be95cc478310ee9f8b8a8d49ea3bd5cdad4b9d"
+      },
+      {
+        "table": "retrieval.faq_vector_snapshots",
+        "source_rows": 1,
+        "restored_rows": 1,
+        "all_columns": [
+          "knowledge_base_id",
+          "snapshot_id",
+          "binding",
+          "resource_table"
+        ],
+        "field_equal": {
+          "knowledge_base_id": true,
+          "snapshot_id": true,
+          "binding": true,
+          "resource_table": true
+        },
+        "row_association_equal": true,
+        "source_digest": "0cd84d8ef26f724e0b9f8f932b80c6de82ea2d7967760006f068d96d9c70444a",
+        "restored_digest": "0cd84d8ef26f724e0b9f8f932b80c6de82ea2d7967760006f068d96d9c70444a"
+      },
+      {
+        "table": "retrieval.publications",
+        "source_rows": 1,
+        "restored_rows": 1,
+        "all_columns": [
+          "knowledge_base_id",
+          "snapshot_id"
+        ],
+        "field_equal": {
+          "knowledge_base_id": true,
+          "snapshot_id": true
+        },
+        "row_association_equal": true,
+        "source_digest": "c2cfbc386b4c21b63e9653f6bae50f3c055d0fe43c6826f6c8918ad4dc158999",
+        "restored_digest": "c2cfbc386b4c21b63e9653f6bae50f3c055d0fe43c6826f6c8918ad4dc158999"
+      },
+      {
+        "table": "retrieval.rfv_6bcce27ab34e670f03c55a600d36de70f8dfcec8",
+        "source_rows": 1,
+        "restored_rows": 1,
+        "all_columns": [
+          "question_key",
+          "vector"
+        ],
+        "field_equal": {
+          "question_key": true,
+          "vector": true
+        },
+        "row_association_equal": true,
+        "source_digest": "76501a613c745730c1f8dcf198bfb30d4fc7d4f512aff01997c3aefae94a2efb",
+        "restored_digest": "76501a613c745730c1f8dcf198bfb30d4fc7d4f512aff01997c3aefae94a2efb"
+      },
+      {
+        "table": "retrieval.rv_4aa8174f4f1b56aa72124c330817523383883276",
+        "source_rows": 1,
+        "restored_rows": 1,
+        "all_columns": [
+          "evidence_key",
+          "vector"
+        ],
+        "field_equal": {
+          "evidence_key": true,
+          "vector": true
+        },
+        "row_association_equal": true,
+        "source_digest": "d09ad4766f64f0dbd161772da9752a479dcdfda90a094a71b14f79a2bcd7ccbf",
+        "restored_digest": "d09ad4766f64f0dbd161772da9752a479dcdfda90a094a71b14f79a2bcd7ccbf"
+      },
+      {
+        "table": "retrieval.rv_6bcce27ab34e670f03c55a600d36de70f8dfcec8",
+        "source_rows": 1,
+        "restored_rows": 1,
+        "all_columns": [
+          "evidence_key",
+          "vector"
+        ],
+        "field_equal": {
+          "evidence_key": true,
+          "vector": true
+        },
+        "row_association_equal": true,
+        "source_digest": "d09ad4766f64f0dbd161772da9752a479dcdfda90a094a71b14f79a2bcd7ccbf",
+        "restored_digest": "d09ad4766f64f0dbd161772da9752a479dcdfda90a094a71b14f79a2bcd7ccbf"
+      },
+      {
+        "table": "retrieval.snapshot_members",
+        "source_rows": 2,
+        "restored_rows": 2,
+        "all_columns": [
+          "knowledge_base_id",
+          "snapshot_id",
+          "evidence_key"
+        ],
+        "field_equal": {
+          "knowledge_base_id": true,
+          "snapshot_id": true,
+          "evidence_key": true
+        },
+        "row_association_equal": true,
+        "source_digest": "6da9a8984662b02227ae22b1276a546bc09bc4d4ff6fc7fdd92fc1e084e3f49e",
+        "restored_digest": "6da9a8984662b02227ae22b1276a546bc09bc4d4ff6fc7fdd92fc1e084e3f49e"
+      },
+      {
+        "table": "retrieval.snapshots",
+        "source_rows": 2,
+        "restored_rows": 2,
+        "all_columns": [
+          "knowledge_base_id",
+          "snapshot_id",
+          "manifest",
+          "published_at"
+        ],
+        "field_equal": {
+          "knowledge_base_id": true,
+          "snapshot_id": true,
+          "manifest": true,
+          "published_at": true
+        },
+        "row_association_equal": true,
+        "source_digest": "850dc2f23031cce154d63e96f020243918d58cbaf658dc5f5b8d28b831d109b9",
+        "restored_digest": "850dc2f23031cce154d63e96f020243918d58cbaf658dc5f5b8d28b831d109b9"
+      },
+      {
+        "table": "retrieval.vector_snapshots",
+        "source_rows": 2,
+        "restored_rows": 2,
+        "all_columns": [
+          "knowledge_base_id",
+          "snapshot_id",
+          "binding",
+          "resource_table"
+        ],
+        "field_equal": {
+          "knowledge_base_id": true,
+          "snapshot_id": true,
+          "binding": true,
+          "resource_table": true
+        },
+        "row_association_equal": true,
+        "source_digest": "eea3fe00e4861d0b0e04ac8a5f0d7279c2dea2dc808e9ef657299548c5e6c81c",
+        "restored_digest": "eea3fe00e4861d0b0e04ac8a5f0d7279c2dea2dc808e9ef657299548c5e6c81c"
+      }
+    ],
+    "all_equal": true
+  },
+  "original_bytes": [
+    {
+      "upload_id": "c525e160-3322-49a3-8cae-a80054ffe239",
+      "length": 158,
+      "sha256": "1252837023b1c4753fa44de348d451fb628cbdd5a02e78b314339aee7d9790b6"
+    }
+  ],
+  "baseline": {
+    "documents": 1,
+    "deleted_documents": 0,
+    "citations": 1,
+    "faqs": 1,
+    "users": 2
+  },
+  "api": {
+    "transport": "real HTTP on loopback ephemeral port",
+    "started": true,
+    "stopped": true
+  },
+  "old_snapshot": {
+    "snapshot_id": "a083764f-0112-4cd3-bd3c-455441df7f7c",
+    "raw_store_read_before_delete": true,
+    "current_authorization_excludes_deleted": true,
+    "raw_store_read_with_predelete_pin_after_delete": true,
+    "note": "Internal immutable store pin is probed separately from public live authorization. Raw storage retention is not a public permission decision."
+  },
+  "fixture": {
+    "created_only_in_restored_database": true,
+    "origin": "minimal SQL fixture derived from existing document identity; not original backup data or real generated answer",
+    "conversation_id": "928a5a5c-8fd7-415f-bee3-0e6dc783d01f",
+    "citation_id": "154a18e1-de45-45da-a5e6-9d7141d8a1cc",
+    "document_id": "fc30c0e5-8372-4465-ad0d-2019edcb1780",
+    "old_snapshot_id": "a083764f-0112-4cd3-bd3c-455441df7f7c",
+    "rows_added": {
+      "chat_conversations": 1,
+      "chat_turns": 1,
+      "chat_terminal_events": 1,
+      "chat_citations": 1,
+      "chat_used_evidence": 1
+    },
+    "history_policy": "Conversation metadata remains HTTP 200; historical answer is replaced by current-evidence-unavailable marker.",
+    "old_answer_sha256": "1509562f8452267a32b90fe1d787e55c1b91d4d85c4d98b4247cce11196f2c1c",
+    "returned_answer_sha256": "91ce44e9a97f39ecf9309241ed5437bfb9af7b75b3bd189311e3fd9b87c25204"
+  },
+  "history_after_delete": {
+    "status": 200,
+    "body_sha256": "ba37b963a39718f49b2625f8062941c7728f6230fcafd6c72f8d4f29184e6519",
+    "top_level_fields": [
+      "id",
+      "created_at",
+      "updated_at",
+      "messages"
+    ]
+  },
+  "completed": true,
+  "source_preservation_audit": {
+    "read_only": true,
+    "all_tables_unchanged": true,
+    "tables": [
+      {
+        "table": "public.analytics_pending",
+        "unchanged": true
+      },
+      {
+        "table": "public.analytics_turns",
+        "unchanged": true
+      },
+      {
+        "table": "public.analytics_visits",
+        "unchanged": true
+      },
+      {
+        "table": "public.analytics_worker_state",
+        "unchanged": true
+      },
+      {
+        "table": "public.audit_operation_scopes",
+        "unchanged": true
+      },
+      {
+        "table": "public.audit_scope_audits",
+        "unchanged": true
+      },
+      {
+        "table": "public.auth_sessions",
+        "unchanged": true
+      },
+      {
+        "table": "public.chat_citations",
+        "unchanged": true
+      },
+      {
+        "table": "public.chat_conversations",
+        "unchanged": true
+      },
+      {
+        "table": "public.chat_model_calls",
+        "unchanged": true
+      },
+      {
+        "table": "public.chat_terminal_events",
+        "unchanged": true
+      },
+      {
+        "table": "public.chat_turns",
+        "unchanged": true
+      },
+      {
+        "table": "public.chat_used_evidence",
+        "unchanged": true
+      },
+      {
+        "table": "public.departments",
+        "unchanged": true
+      },
+      {
+        "table": "public.embedding_request_attempts",
+        "unchanged": true
+      },
+      {
+        "table": "public.embedding_schemes",
+        "unchanged": true
+      },
+      {
+        "table": "public.faq_acl_departments",
+        "unchanged": true
+      },
+      {
+        "table": "public.faq_acl_roles",
+        "unchanged": true
+      },
+      {
+        "table": "public.faq_acl_users",
+        "unchanged": true
+      },
+      {
+        "table": "public.faq_answer_cache",
+        "unchanged": true
+      },
+      {
+        "table": "public.faq_candidate_members",
+        "unchanged": true
+      },
+      {
+        "table": "public.faq_candidate_reviews",
+        "unchanged": true
+      },
+      {
+        "table": "public.faq_candidates",
+        "unchanged": true
+      },
+      {
+        "table": "public.faq_managers",
+        "unchanged": true
+      },
+      {
+        "table": "public.faq_mining_configs",
+        "unchanged": true
+      },
+      {
+        "table": "public.faq_mining_jobs",
+        "unchanged": true
+      },
+      {
+        "table": "public.faq_versions",
+        "unchanged": true
+      },
+      {
+        "table": "public.faqs",
+        "unchanged": true
+      },
+      {
+        "table": "public.index_activation_audit",
+        "unchanged": true
+      },
+      {
+        "table": "public.index_registry",
+        "unchanged": true
+      },
+      {
+        "table": "public.indexed_chunks",
+        "unchanged": true
+      },
+      {
+        "table": "public.knowledge_acl_departments",
+        "unchanged": true
+      },
+      {
+        "table": "public.knowledge_acl_roles",
+        "unchanged": true
+      },
+      {
+        "table": "public.knowledge_acl_users",
+        "unchanged": true
+      },
+      {
+        "table": "public.knowledge_audits",
+        "unchanged": true
+      },
+      {
+        "table": "public.knowledge_bases",
+        "unchanged": true
+      },
+      {
+        "table": "public.knowledge_document_managers",
+        "unchanged": true
+      },
+      {
+        "table": "public.knowledge_document_versions",
+        "unchanged": true
+      },
+      {
+        "table": "public.knowledge_documents",
+        "unchanged": true
+      },
+      {
+        "table": "public.knowledge_gap_occurrences",
+        "unchanged": true
+      },
+      {
+        "table": "public.knowledge_gap_task_changes",
+        "unchanged": true
+      },
+      {
+        "table": "public.knowledge_gap_tasks",
+        "unchanged": true
+      },
+      {
+        "table": "public.knowledge_gap_verifications",
+        "unchanged": true
+      },
+      {
+        "table": "public.knowledge_gaps",
+        "unchanged": true
+      },
+      {
+        "table": "public.knowledge_import_tasks",
+        "unchanged": true
+      },
+      {
+        "table": "public.knowledge_model_receipts",
+        "unchanged": true
+      },
+      {
+        "table": "public.knowledge_publish_operations",
+        "unchanged": true
+      },
+      {
+        "table": "public.knowledge_uploads",
+        "unchanged": true
+      },
+      {
+        "table": "public.model_effective_versions",
+        "unchanged": true
+      },
+      {
+        "table": "public.model_settings",
+        "unchanged": true
+      },
+      {
+        "table": "public.model_settings_history",
+        "unchanged": true
+      },
+      {
+        "table": "public.organization_audits",
+        "unchanged": true
+      },
+      {
+        "table": "public.physical_index_configs",
+        "unchanged": true
+      },
+      {
+        "table": "public.roles",
+        "unchanged": true
+      },
+      {
+        "table": "public.schema_migrations",
+        "unchanged": true
+      },
+      {
+        "table": "public.user_roles",
+        "unchanged": true
+      },
+      {
+        "table": "public.users",
+        "unchanged": true
+      },
+      {
+        "table": "retrieval.bm25_doc_79f1fd8bc1214ed24748d0f2727f292679d9ba0e",
+        "unchanged": true
+      },
+      {
+        "table": "retrieval.bm25_doc_f81aaaca41e9b5895b9a4fd04272cf4e0a753aa2",
+        "unchanged": true
+      },
+      {
+        "table": "retrieval.bm25_faq_f81aaaca41e9b5895b9a4fd04272cf4e0a753aa2",
+        "unchanged": true
+      },
+      {
+        "table": "retrieval.bm25_resources",
+        "unchanged": true
+      },
+      {
+        "table": "retrieval.content",
+        "unchanged": true
+      },
+      {
+        "table": "retrieval.faq_bm25_resources",
+        "unchanged": true
+      },
+      {
+        "table": "retrieval.faq_items",
+        "unchanged": true
+      },
+      {
+        "table": "retrieval.faq_questions",
+        "unchanged": true
+      },
+      {
+        "table": "retrieval.faq_snapshot_members",
+        "unchanged": true
+      },
+      {
+        "table": "retrieval.faq_vector_snapshots",
+        "unchanged": true
+      },
+      {
+        "table": "retrieval.publications",
+        "unchanged": true
+      },
+      {
+        "table": "retrieval.rfv_6bcce27ab34e670f03c55a600d36de70f8dfcec8",
+        "unchanged": true
+      },
+      {
+        "table": "retrieval.rv_4aa8174f4f1b56aa72124c330817523383883276",
+        "unchanged": true
+      },
+      {
+        "table": "retrieval.rv_6bcce27ab34e670f03c55a600d36de70f8dfcec8",
+        "unchanged": true
+      },
+      {
+        "table": "retrieval.snapshot_members",
+        "unchanged": true
+      },
+      {
+        "table": "retrieval.snapshots",
+        "unchanged": true
+      },
+      {
+        "table": "retrieval.vector_snapshots",
+        "unchanged": true
+      }
+    ]
+  },
+  "groups": {
+    "original_backup_complete_comparison": {
+      "tables": 74,
+      "columns": 578,
+      "rows": 81,
+      "all_equal": true,
+      "acl_version_original_bytes": "all columns and full row associations compared before any mutation"
+    },
+    "original_backup_http": {
+      "enabled_users_logged_in": 2,
+      "document_faq_chunks_download_citation_history_status": 200,
+      "original_download_sha256": "1252837023b1c4753fa44de348d451fb628cbdd5a02e78b314339aee7d9790b6",
+      "original_download_equal": true,
+      "faq_independent_after_document_delete": true
+    },
+    "supplemental_document_revocation_fixture": {
+      "added_rows": 5,
+      "fixture_not_in_original_backup": true,
+      "before_citation_status": 200,
+      "after_citation_status": 404,
+      "after_download_status": 404,
+      "after_chunks_status": 404,
+      "history_http_status": 200,
+      "history_original_answer_replaced_with_unavailable_marker": true,
+      "all_required_checks_passed": true
+    }
+  }
+}

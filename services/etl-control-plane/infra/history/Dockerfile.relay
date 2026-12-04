@@ -1,0 +1,5 @@
+FROM python:3.12-alpine
+COPY scripts/history_tcp_relay.py /opt/history/history_tcp_relay.py
+RUN addgroup -S relay && adduser -S -G relay relay
+USER relay
+ENTRYPOINT ["python", "/opt/history/history_tcp_relay.py"]

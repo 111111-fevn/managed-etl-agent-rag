@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "source_database": "<redacted owned database name>",
+  "dump": {
+    "format": "custom",
+    "path": "<restricted local artifact path>",
+    "sha256": "5b785894d80d2ba29f70de173bc1bbd586b6cc10a72fe29ce493992474d70b17",
+    "size_bytes": 241059,
+    "command_shape": "docker exec knowledge-platform-postgres sh -c pg_dump -Fc --no-owner --no-privileges -U $POSTGRES_USER -d <owned-db> -f /tmp/<dump>"
+  },
+  "restore": {
+    "database": "unique knowledge_restore_<uuid>",
+    "pg_restore": "completed --exit-on-error",
+    "metrics_equal_excluding_database": true,
+    "cleaned": true
+  },
+  "source_counts": {
+    "documents": 1,
+    "uploads": 1,
+    "versions": 1,
+    "tasks": 1,
+    "faq": 1,
+    "faq_versions": 1,
+    "chat": 1,
+    "terminal": 1,
+    "model_settings": 1,
+    "visits": 1,
+    "analytics_turns": 1,
+    "analytics_pending": 0,
+    "retrieval": {
+      "snapshots": 2,
+      "snapshot_members": 2,
+      "resources": 0,
+      "resource_versions": 0
+    }
+  },
+  "original_byte_sha256": "1252837023b1c4753fa44de348d451fb628cbdd5a02e78b314339aee7d9790b6",
+  "version_rows": [
+    {
+      "document_id": "fc30c0e5-8372-4465-ad0d-2019edcb1780",
+      "version": "fc506fd6-ef0a-4f9c-8ba8-b47f2c72ad3b",
+      "upload_id": "c525e160-3322-49a3-8cae-a80054ffe239",
+      "chunk_revision": "d1740de1-61ee-4b4b-91b8-bafc0af442c8",
+      "profile_fingerprint": "0e47ec66a3a73dff73eb8ef27fd4b415ee837cb0253ae8f66a5c985e4ab03ea9"
+    }
+  ],
+  "retrieval": {
+    "snapshots": [
+      {
+        "knowledge_base_id": "default",
+        "snapshot_id": "7ea8be8a-8074-4d72-b6a5-e0c9bec974d9",
+        "published_at": "2026-11-15T11:05:52.944067+08:00"
+      },
+      {
+        "knowledge_base_id": "default",
+        "snapshot_id": "a083764f-0112-4cd3-bd3c-455441df7f7c",
+        "published_at": "2026-11-15T11:05:55.923908+08:00"
+      }
+    ],
+    "snapshot_members": [
+      {
+        "knowledge_base_id": "default",
+        "snapshot_id": "7ea8be8a-8074-4d72-b6a5-e0c9bec974d9"
+      },
+      {
+        "knowledge_base_id": "default",
+        "snapshot_id": "a083764f-0112-4cd3-bd3c-455441df7f7c"
+      }
+    ],
+    "resources": [],
+    "resource_versions": []
+  },
+  "model_registration": [
+    {
+      "revision": 0,
+      "embedding": {},
+      "chat": {}
+    }
+  ],
+  "acl_terminal_faq_analytics": {
+    "terminal": [
+      {
+        "request_id": "f217ef63-a82f-4713-bea3-fa8050f2fafd",
+        "finished_at": "2026-11-15T11:05:58.633209+08:00"
+      }
+    ],
+    "faq": [
+      {
+        "id": "f1526868-f229-4fd5-b2d6-67b6a54433fc",
+        "status": "published",
+        "published_version": "a05a6cdb-333b-4956-8052-f07500023e12",
+        "revision": 1,
+        "acl_revision": 1
+      }
+    ],
+    "analytics_visits": [
+      {
+        "event_id": "e85bc230-f9d1-4e9c-a95e-00ec302d7e5d",
+        "owner_id": "833de689-852c-4d00-8d18-f29d19123615",
+        "occurred_at": "2026-11-15T11:05:58.763057+08:00",
+        "fixture": null
+      }
+    ],
+    "analytics_turns": [
+      {
+        "request_id": "f217ef63-a82f-4713-bea3-fa8050f2fafd",
+        "owner_id": "833de689-852c-4d00-8d18-f29d19123615",
+        "projection_version": "analytics-turn-v1"
+      }
+    ]
+  },
+  "http": {
+    "source_before": "not_probed",
+    "restored": "not_probed",
+    "reason": "No API process started; SQL restore verification completed"
+  },
+  "safety": {
+    "source_preserved": true,
+    "shared_test_databases_touched": false,
+    "credentials_emitted": false,
+    "source_db_writes": "none",
+    "restore_db_writes": "create/restore/drop only"
+  }
+}

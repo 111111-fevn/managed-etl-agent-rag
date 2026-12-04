@@ -1,0 +1,103 @@
+{
+  "package_version": "0.1.0",
+  "added_migrations": [
+    "0018_faq_cache.sql",
+    "0019_analytics.sql"
+  ],
+  "all_migrations": [
+    "0001_identity.sql",
+    "0002_organization.sql",
+    "0003_model_settings.sql",
+    "0003a_model_effective_versions.sql",
+    "0004_knowledge.sql",
+    "0005_chat.sql",
+    "0006_import_recovery.sql",
+    "0009_chat_history.sql",
+    "0010_audit_scope.sql",
+    "0011_audit_assign_admin.sql",
+    "0012_chat_evidence_count.sql",
+    "0013_active_embedding_profile.sql",
+    "0014_faq_mining.sql",
+    "0015_knowledge_gaps.sql",
+    "0016_faq_publishing.sql",
+    "0018_faq_cache.sql",
+    "0019_analytics.sql"
+  ],
+  "source_paths": {
+    "knowledge_platform.app": "<rag-project-root>\\.local\\delivery-15-17-venv\\Lib\\site-packages\\knowledge_platform\\app.py",
+    "knowledge_platform.faq.matching": "<rag-project-root>\\.local\\delivery-15-17-venv\\Lib\\site-packages\\knowledge_platform\\faq\\matching.py",
+    "knowledge_platform.faq.semantic": "<rag-project-root>\\.local\\delivery-15-17-venv\\Lib\\site-packages\\knowledge_platform\\faq\\semantic.py",
+    "knowledge_platform.analytics.routes": "<rag-project-root>\\.local\\delivery-15-17-venv\\Lib\\site-packages\\knowledge_platform\\analytics\\routes.py",
+    "knowledge_platform.analytics.worker": "<rag-project-root>\\.local\\delivery-15-17-venv\\Lib\\site-packages\\knowledge_platform\\analytics\\worker.py",
+    "app.modules.1_documentIngestionAndParsing": "<rag-project-root>\\.local\\delivery-15-17-venv\\Lib\\site-packages\\app\\modules\\1_documentIngestionAndParsing\\__init__.py",
+    "app.modules.4_retrievalAndFusion": "<rag-project-root>\\.local\\delivery-15-17-venv\\Lib\\site-packages\\app\\modules\\4_retrievalAndFusion\\__init__.py"
+  },
+  "actual_chat": {
+    "status": "unavailable",
+    "reason": "No configured real provider credentials"
+  },
+  "repeat_migration_noop": true,
+  "ready": {
+    "status": "ok",
+    "retrieval_ready": true,
+    "postgresql_version": "17.11 (Debian 17.11-1.pgdg12+2)",
+    "extensions": {
+      "vector": {
+        "name": "vector",
+        "default_version": "0.8.6",
+        "installed_version": "0.8.6"
+      },
+      "pg_search": {
+        "name": "pg_search",
+        "default_version": "0.26.4",
+        "installed_version": "0.26.4"
+      }
+    },
+    "migrations": [
+      "0001_identity.sql",
+      "0002_organization.sql",
+      "0003a_model_effective_versions.sql",
+      "0003_model_settings.sql",
+      "0004_knowledge.sql",
+      "0005_chat.sql",
+      "0006_import_recovery.sql",
+      "0009_chat_history.sql",
+      "0010_audit_scope.sql",
+      "0011_audit_assign_admin.sql",
+      "0012_chat_evidence_count.sql",
+      "0013_active_embedding_profile.sql",
+      "0014_faq_mining.sql",
+      "0015_knowledge_gaps.sql",
+      "0016_faq_publishing.sql",
+      "0018_faq_cache.sql",
+      "0019_analytics.sql"
+    ]
+  },
+  "database_name": "knowledge_delivery_5f7b12dc51ab",
+  "document_id": "fc30c0e5-8372-4465-ad0d-2019edcb1780",
+  "task_id": "85b2999a-451b-40f2-acfa-0486968f7c2c",
+  "faq_id": "f1526868-f229-4fd5-b2d6-67b6a54433fc",
+  "request_id": "f217ef63-a82f-4713-bea3-fa8050f2fafd",
+  "uploaded_sha256": "1252837023b1c4753fa44de348d451fb628cbdd5a02e78b314339aee7d9790b6",
+  "original_download_equal": true,
+  "faq_search_items": 2,
+  "no_chat_calls": true,
+  "visit_id": "e85bc230-f9d1-4e9c-a95e-00ec302d7e5d",
+  "metrics": {
+    "pv": 1,
+    "uv": 1,
+    "accepted": 1,
+    "completed": 1,
+    "failed": 0,
+    "cancelled": 0,
+    "in_progress": 0,
+    "documents": 1,
+    "faqs": 1,
+    "faq_direct": 1,
+    "faq_direct_rate": 1.0,
+    "sufficient": 1,
+    "evidence_coverage_rate": 1.0
+  },
+  "fixture": true,
+  "http_import_read_download_faq_chat_analytics": true
+}

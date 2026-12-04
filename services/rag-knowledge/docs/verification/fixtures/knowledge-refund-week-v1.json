@@ -1,0 +1,2198 @@
+{
+  "schema_version": "1.0",
+  "dataset": "knowledge-refund-week",
+  "version": "v1",
+  "fixture": true,
+  "language": "zh-CN",
+  "purpose": "A-06/#17人工冻结演示样本，不是生产访问、生产分布或生产质量样本。",
+  "provenance": {
+    "source": "human_authored_demo_fixture",
+    "requirements": [
+      "docs/acceptance.md:9",
+      "docs/acceptance.md:93-101",
+      "docs/acceptance.md:155-164"
+    ],
+    "model_calls": 0,
+    "measurements_performed": false,
+    "quality_claim": "none"
+  },
+  "window": {
+    "timezone": "Asia/Shanghai",
+    "start_inclusive": "2026-11-02T00:00:00+08:00",
+    "end_exclusive": "2026-11-09T00:00:00+08:00",
+    "as_of": "2026-11-09T00:00:00+08:00",
+    "duration_days": 7,
+    "semantics": "演示受控时钟固定为as_of；不得替换为系统当前时间。"
+  },
+  "intent_definition": {
+    "id": "fruit_damage_refund_application",
+    "label": "水果到货破损后申请退款的办理流程",
+    "canonical_question": "收到的水果破损了，怎么申请退款？",
+    "positive_count": 51,
+    "included_context": "水果到货即发现破损，咨询如何发起退款申请。",
+    "excluded_conditions": [
+      "无破损仅口味偏好",
+      "只问物流/清关/发票",
+      "其他业务",
+      "审核或到账时效",
+      "仅换货/补发",
+      "售后期限或超时",
+      "已食用/已处置/缺证据/拒绝举证",
+      "部分退款比例/金额",
+      "责任归属或举证争议"
+    ],
+    "policy_answers_provided": false,
+    "notes": "不编造退款资格、金额、期限、证明材料和处理政策。"
+  },
+  "identity_bindings": {
+    "mode": "symbolic_refs_must_be_bound_by_demo_runner",
+    "miner_K": {
+      "actor_ref": "miner_K",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope": {
+        "allowed_user_refs": [],
+        "allowed_department_refs": [
+          "dept_customer_service_fresh"
+        ]
+      }
+    },
+    "actors": [
+      {
+        "actor_ref": "fresh_user_1",
+        "department_ref": "dept_customer_service_fresh"
+      },
+      {
+        "actor_ref": "fresh_user_2",
+        "department_ref": "dept_customer_service_fresh"
+      },
+      {
+        "actor_ref": "fresh_user_3",
+        "department_ref": "dept_customer_service_fresh"
+      },
+      {
+        "actor_ref": "fresh_user_4",
+        "department_ref": "dept_customer_service_fresh"
+      },
+      {
+        "actor_ref": "fresh_user_5",
+        "department_ref": "dept_customer_service_fresh"
+      },
+      {
+        "actor_ref": "fresh_user_6",
+        "department_ref": "dept_customer_service_fresh"
+      },
+      {
+        "actor_ref": "enterprise_user_1",
+        "department_ref": "dept_customer_service_enterprise"
+      }
+    ],
+    "departments": [
+      {
+        "department_ref": "dept_customer_service_fresh",
+        "label": "演示客服一部"
+      },
+      {
+        "department_ref": "dept_customer_service_enterprise",
+        "label": "演示客服二部"
+      }
+    ],
+    "scope_ref_notes": "分组标签不授予权限；必须服务端绑定实际用户/直属部门运营集合，无部门继承。"
+  },
+  "expected_summary": {
+    "total_records": 69,
+    "positive_target_records": 51,
+    "different_intent_records": 12,
+    "cross_scope_records": 4,
+    "knowledge_gap_probe_records": 2,
+    "eligible_records_for_miner_K": 65,
+    "target_cluster_frequency_for_miner_K": 51,
+    "target_cluster_frequency_after_same_fixture_replay": 51,
+    "same_text_outside_scope_contributes": 0,
+    "target_daily_counts": [
+      8,
+      8,
+      7,
+      7,
+      7,
+      7,
+      7
+    ],
+    "positive_threshold_fixture": {
+      "min_frequency_for_demo": 51,
+      "expected_frequency_eligible": true,
+      "semantic_threshold": null,
+      "semantic_threshold_status": "must_calibrate_with_real_embedding_and_record_version",
+      "count_boundary_probe": "先导入positive-001至positive-050未达51，再加入positive-051达到51；只断言频次条件，不保证语义推荐成功。"
+    },
+    "semantic_results": "not_run",
+    "candidate_or_faq_publication": "not_run"
+  },
+  "import_contract": {
+    "fixture_marker_must_survive_import": true,
+    "bind_refs_before_import": true,
+    "preflight_only_until_explicit_database_ownership": true,
+    "deduplicate_by": [
+      "dataset",
+      "dataset_version",
+      "event_id"
+    ],
+    "repeat_import_policy": "同event_id与幂等键重放不得累计频次。",
+    "do_not_rewrite_fixture_times": true,
+    "actual_request_ids_and_model_receipts": "由实际执行产生，fixture event_id不能冒充request_id；不得编造分数/usage。",
+    "operational_metrics": "仅专用fixture演示视图复算；生产用量和质量报告排除。",
+    "ui_capture_probe": "另从UI真实提问一轮证明采集，单独打标并排除51条冻结频次断言。",
+    "knowledge_gap_probe": "知识语料故意不含清关答案，完整授权检索但不足才入缺口；技术故障不入缺口。",
+    "answer_generation": "未附答案/embedding/相似度/usage/性能结论。"
+  },
+  "records": [
+    {
+      "id": "positive-001",
+      "event_id": "fixture:knowledge-refund-week:v1:positive-001",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:positive-001",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-02T08:11:00+08:00",
+      "question": "收到的水果破损了，怎么申请退款？",
+      "actor_ref": "fresh_user_1",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "positive",
+      "expected_intent": "fruit_damage_refund_application",
+      "expected_cluster_id": "fruit_damage_refund_application",
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": true,
+        "count_toward_target_frequency": 1,
+        "exclude_from_target_reason": null
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "positive-002",
+      "event_id": "fixture:knowledge-refund-week:v1:positive-002",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:positive-002",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-02T09:18:00+08:00",
+      "question": "水果送到后发现破损，退款要怎么操作？",
+      "actor_ref": "fresh_user_2",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "positive",
+      "expected_intent": "fruit_damage_refund_application",
+      "expected_cluster_id": "fruit_damage_refund_application",
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": true,
+        "count_toward_target_frequency": 1,
+        "exclude_from_target_reason": null
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "positive-003",
+      "event_id": "fixture:knowledge-refund-week:v1:positive-003",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:positive-003",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-02T10:25:00+08:00",
+      "question": "买的水果收到时已经破损了，我该如何退款？",
+      "actor_ref": "fresh_user_3",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "positive",
+      "expected_intent": "fruit_damage_refund_application",
+      "expected_cluster_id": "fruit_damage_refund_application",
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": true,
+        "count_toward_target_frequency": 1,
+        "exclude_from_target_reason": null
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "positive-004",
+      "event_id": "fixture:knowledge-refund-week:v1:positive-004",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:positive-004",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-02T11:32:00+08:00",
+      "question": "刚收到的水果有破损，想申请退款该怎么弄？",
+      "actor_ref": "fresh_user_4",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "positive",
+      "expected_intent": "fruit_damage_refund_application",
+      "expected_cluster_id": "fruit_damage_refund_application",
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": true,
+        "count_toward_target_frequency": 1,
+        "exclude_from_target_reason": null
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "positive-005",
+      "event_id": "fixture:knowledge-refund-week:v1:positive-005",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:positive-005",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-02T12:39:00+08:00",
+      "question": "水果到货就破损了，请问退款怎么申请？",
+      "actor_ref": "fresh_user_5",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "positive",
+      "expected_intent": "fruit_damage_refund_application",
+      "expected_cluster_id": "fruit_damage_refund_application",
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": true,
+        "count_toward_target_frequency": 1,
+        "exclude_from_target_reason": null
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "positive-006",
+      "event_id": "fixture:knowledge-refund-week:v1:positive-006",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:positive-006",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-02T13:46:00+08:00",
+      "question": "收到一箱破损的水果，退款流程是什么？",
+      "actor_ref": "fresh_user_6",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "positive",
+      "expected_intent": "fruit_damage_refund_application",
+      "expected_cluster_id": "fruit_damage_refund_application",
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": true,
+        "count_toward_target_frequency": 1,
+        "exclude_from_target_reason": null
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "positive-007",
+      "event_id": "fixture:knowledge-refund-week:v1:positive-007",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:positive-007",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-02T14:53:00+08:00",
+      "question": "水果收到了，但有破损，应该从哪里申请退款？",
+      "actor_ref": "fresh_user_1",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "positive",
+      "expected_intent": "fruit_damage_refund_application",
+      "expected_cluster_id": "fruit_damage_refund_application",
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": true,
+        "count_toward_target_frequency": 1,
+        "exclude_from_target_reason": null
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "positive-008",
+      "event_id": "fixture:knowledge-refund-week:v1:positive-008",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:positive-008",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-02T15:15:00+08:00",
+      "question": "我收到的水果破了，想退款要走什么流程？",
+      "actor_ref": "fresh_user_2",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "positive",
+      "expected_intent": "fruit_damage_refund_application",
+      "expected_cluster_id": "fruit_damage_refund_application",
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": true,
+        "count_toward_target_frequency": 1,
+        "exclude_from_target_reason": null
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "positive-009",
+      "event_id": "fixture:knowledge-refund-week:v1:positive-009",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:positive-009",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-03T08:11:00+08:00",
+      "question": "到手的水果有破损，申请退款有哪些步骤？",
+      "actor_ref": "fresh_user_3",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "positive",
+      "expected_intent": "fruit_damage_refund_application",
+      "expected_cluster_id": "fruit_damage_refund_application",
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": true,
+        "count_toward_target_frequency": 1,
+        "exclude_from_target_reason": null
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "positive-010",
+      "event_id": "fixture:knowledge-refund-week:v1:positive-010",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:positive-010",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-03T09:18:00+08:00",
+      "question": "水果送来时就破损了，能告诉我怎么申请退款吗？",
+      "actor_ref": "fresh_user_4",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "positive",
+      "expected_intent": "fruit_damage_refund_application",
+      "expected_cluster_id": "fruit_damage_refund_application",
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": true,
+        "count_toward_target_frequency": 1,
+        "exclude_from_target_reason": null
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "positive-011",
+      "event_id": "fixture:knowledge-refund-week:v1:positive-011",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:positive-011",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-03T10:25:00+08:00",
+      "question": "这次收到的水果是破损的，退款申请在哪提交？",
+      "actor_ref": "fresh_user_5",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "positive",
+      "expected_intent": "fruit_damage_refund_application",
+      "expected_cluster_id": "fruit_damage_refund_application",
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": true,
+        "count_toward_target_frequency": 1,
+        "exclude_from_target_reason": null
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "positive-012",
+      "event_id": "fixture:knowledge-refund-week:v1:positive-012",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:positive-012",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-03T11:32:00+08:00",
+      "question": "买回来的水果送到就破损了，要怎样办理退款？",
+      "actor_ref": "fresh_user_6",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "positive",
+      "expected_intent": "fruit_damage_refund_application",
+      "expected_cluster_id": "fruit_damage_refund_application",
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": true,
+        "count_toward_target_frequency": 1,
+        "exclude_from_target_reason": null
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "positive-013",
+      "event_id": "fixture:knowledge-refund-week:v1:positive-013",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:positive-013",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-03T12:39:00+08:00",
+      "question": "收到水果后发现破损，退款入口在哪里？",
+      "actor_ref": "fresh_user_1",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "positive",
+      "expected_intent": "fruit_damage_refund_application",
+      "expected_cluster_id": "fruit_damage_refund_application",
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": true,
+        "count_toward_target_frequency": 1,
+        "exclude_from_target_reason": null
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "positive-014",
+      "event_id": "fixture:knowledge-refund-week:v1:positive-014",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:positive-014",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-03T13:46:00+08:00",
+      "question": "水果到货后看见有破损，我要怎么发起退款？",
+      "actor_ref": "fresh_user_2",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "positive",
+      "expected_intent": "fruit_damage_refund_application",
+      "expected_cluster_id": "fruit_damage_refund_application",
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": true,
+        "count_toward_target_frequency": 1,
+        "exclude_from_target_reason": null
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "positive-015",
+      "event_id": "fixture:knowledge-refund-week:v1:positive-015",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:positive-015",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-03T14:53:00+08:00",
+      "question": "送来的水果破损了，申请退款应该怎么做？",
+      "actor_ref": "fresh_user_3",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "positive",
+      "expected_intent": "fruit_damage_refund_application",
+      "expected_cluster_id": "fruit_damage_refund_application",
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": true,
+        "count_toward_target_frequency": 1,
+        "exclude_from_target_reason": null
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "positive-016",
+      "event_id": "fixture:knowledge-refund-week:v1:positive-016",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:positive-016",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-03T15:15:00+08:00",
+      "question": "我买的水果到货破损，想知道退款流程。",
+      "actor_ref": "fresh_user_4",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "positive",
+      "expected_intent": "fruit_damage_refund_application",
+      "expected_cluster_id": "fruit_damage_refund_application",
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": true,
+        "count_toward_target_frequency": 1,
+        "exclude_from_target_reason": null
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "positive-017",
+      "event_id": "fixture:knowledge-refund-week:v1:positive-017",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:positive-017",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-04T08:11:00+08:00",
+      "question": "水果收到就是破损的，怎么办理退款手续？",
+      "actor_ref": "fresh_user_5",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "positive",
+      "expected_intent": "fruit_damage_refund_application",
+      "expected_cluster_id": "fruit_damage_refund_application",
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": true,
+        "count_toward_target_frequency": 1,
+        "exclude_from_target_reason": null
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "positive-018",
+      "event_id": "fixture:knowledge-refund-week:v1:positive-018",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:positive-018",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-04T09:18:00+08:00",
+      "question": "水果有到货破损的情况，退款应该如何申请？",
+      "actor_ref": "fresh_user_6",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "positive",
+      "expected_intent": "fruit_damage_refund_application",
+      "expected_cluster_id": "fruit_damage_refund_application",
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": true,
+        "count_toward_target_frequency": 1,
+        "exclude_from_target_reason": null
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "positive-019",
+      "event_id": "fixture:knowledge-refund-week:v1:positive-019",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:positive-019",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-04T10:25:00+08:00",
+      "question": "这箱水果收到有破损，想退款该从哪一步开始？",
+      "actor_ref": "fresh_user_1",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "positive",
+      "expected_intent": "fruit_damage_refund_application",
+      "expected_cluster_id": "fruit_damage_refund_application",
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": true,
+        "count_toward_target_frequency": 1,
+        "exclude_from_target_reason": null
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "positive-020",
+      "event_id": "fixture:knowledge-refund-week:v1:positive-020",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:positive-020",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-04T11:32:00+08:00",
+      "question": "我这单水果送到后发现破损，退款要在哪里申请？",
+      "actor_ref": "fresh_user_2",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "positive",
+      "expected_intent": "fruit_damage_refund_application",
+      "expected_cluster_id": "fruit_damage_refund_application",
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": true,
+        "count_toward_target_frequency": 1,
+        "exclude_from_target_reason": null
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "positive-021",
+      "event_id": "fixture:knowledge-refund-week:v1:positive-021",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:positive-021",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-04T12:39:00+08:00",
+      "question": "收到的水果出现破损，怎样提交退款申请？",
+      "actor_ref": "fresh_user_3",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "positive",
+      "expected_intent": "fruit_damage_refund_application",
+      "expected_cluster_id": "fruit_damage_refund_application",
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": true,
+        "count_toward_target_frequency": 1,
+        "exclude_from_target_reason": null
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "positive-022",
+      "event_id": "fixture:knowledge-refund-week:v1:positive-022",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:positive-022",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-04T13:46:00+08:00",
+      "question": "水果送到家已经破损了，怎么走退款流程？",
+      "actor_ref": "fresh_user_4",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "positive",
+      "expected_intent": "fruit_damage_refund_application",
+      "expected_cluster_id": "fruit_damage_refund_application",
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": true,
+        "count_toward_target_frequency": 1,
+        "exclude_from_target_reason": null
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "positive-023",
+      "event_id": "fixture:knowledge-refund-week:v1:positive-023",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:positive-023",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-04T14:53:00+08:00",
+      "question": "到货水果有破损，退款的申请步骤是什么？",
+      "actor_ref": "fresh_user_5",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "positive",
+      "expected_intent": "fruit_damage_refund_application",
+      "expected_cluster_id": "fruit_damage_refund_application",
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": true,
+        "count_toward_target_frequency": 1,
+        "exclude_from_target_reason": null
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "positive-024",
+      "event_id": "fixture:knowledge-refund-week:v1:positive-024",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:positive-024",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-05T08:11:00+08:00",
+      "question": "刚拿到的水果是破损的，想申请退款怎么办？",
+      "actor_ref": "fresh_user_6",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "positive",
+      "expected_intent": "fruit_damage_refund_application",
+      "expected_cluster_id": "fruit_damage_refund_application",
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": true,
+        "count_toward_target_frequency": 1,
+        "exclude_from_target_reason": null
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "positive-025",
+      "event_id": "fixture:knowledge-refund-week:v1:positive-025",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:positive-025",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-05T09:18:00+08:00",
+      "question": "我收到破损水果了，请问该怎么退款？",
+      "actor_ref": "fresh_user_1",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "positive",
+      "expected_intent": "fruit_damage_refund_application",
+      "expected_cluster_id": "fruit_damage_refund_application",
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": true,
+        "count_toward_target_frequency": 1,
+        "exclude_from_target_reason": null
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "positive-026",
+      "event_id": "fixture:knowledge-refund-week:v1:positive-026",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:positive-026",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-05T10:25:00+08:00",
+      "question": "水果一送到就发现破损，退款申请怎么填？",
+      "actor_ref": "fresh_user_2",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "positive",
+      "expected_intent": "fruit_damage_refund_application",
+      "expected_cluster_id": "fruit_damage_refund_application",
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": true,
+        "count_toward_target_frequency": 1,
+        "exclude_from_target_reason": null
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "positive-027",
+      "event_id": "fixture:knowledge-refund-week:v1:positive-027",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:positive-027",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-05T11:32:00+08:00",
+      "question": "送到的水果有破损，退款手续该怎么办？",
+      "actor_ref": "fresh_user_3",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "positive",
+      "expected_intent": "fruit_damage_refund_application",
+      "expected_cluster_id": "fruit_damage_refund_application",
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": true,
+        "count_toward_target_frequency": 1,
+        "exclude_from_target_reason": null
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "positive-028",
+      "event_id": "fixture:knowledge-refund-week:v1:positive-028",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:positive-028",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-05T12:39:00+08:00",
+      "question": "水果收货后发现破损问题，如何提出退款申请？",
+      "actor_ref": "fresh_user_4",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "positive",
+      "expected_intent": "fruit_damage_refund_application",
+      "expected_cluster_id": "fruit_damage_refund_application",
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": true,
+        "count_toward_target_frequency": 1,
+        "exclude_from_target_reason": null
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "positive-029",
+      "event_id": "fixture:knowledge-refund-week:v1:positive-029",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:positive-029",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-05T13:46:00+08:00",
+      "question": "买的这箱水果到货破损，申请退款怎么处理？",
+      "actor_ref": "fresh_user_5",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "positive",
+      "expected_intent": "fruit_damage_refund_application",
+      "expected_cluster_id": "fruit_damage_refund_application",
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": true,
+        "count_toward_target_frequency": 1,
+        "exclude_from_target_reason": null
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "positive-030",
+      "event_id": "fixture:knowledge-refund-week:v1:positive-030",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:positive-030",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-05T14:53:00+08:00",
+      "question": "这次水果送来有破损，想问下退款怎么办理。",
+      "actor_ref": "fresh_user_6",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "positive",
+      "expected_intent": "fruit_damage_refund_application",
+      "expected_cluster_id": "fruit_damage_refund_application",
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": true,
+        "count_toward_target_frequency": 1,
+        "exclude_from_target_reason": null
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "positive-031",
+      "event_id": "fixture:knowledge-refund-week:v1:positive-031",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:positive-031",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-06T08:11:00+08:00",
+      "question": "到手发现水果破损了，退款要从哪里操作？",
+      "actor_ref": "fresh_user_1",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "positive",
+      "expected_intent": "fruit_damage_refund_application",
+      "expected_cluster_id": "fruit_damage_refund_application",
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": true,
+        "count_toward_target_frequency": 1,
+        "exclude_from_target_reason": null
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "positive-032",
+      "event_id": "fixture:knowledge-refund-week:v1:positive-032",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:positive-032",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-06T09:18:00+08:00",
+      "question": "收到水果有破损，想走退款流程，应该怎么开始？",
+      "actor_ref": "fresh_user_2",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "positive",
+      "expected_intent": "fruit_damage_refund_application",
+      "expected_cluster_id": "fruit_damage_refund_application",
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": true,
+        "count_toward_target_frequency": 1,
+        "exclude_from_target_reason": null
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "positive-033",
+      "event_id": "fixture:knowledge-refund-week:v1:positive-033",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:positive-033",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-06T10:25:00+08:00",
+      "question": "我订的水果到货后是破损的，怎么提交退款？",
+      "actor_ref": "fresh_user_3",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "positive",
+      "expected_intent": "fruit_damage_refund_application",
+      "expected_cluster_id": "fruit_damage_refund_application",
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": true,
+        "count_toward_target_frequency": 1,
+        "exclude_from_target_reason": null
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "positive-034",
+      "event_id": "fixture:knowledge-refund-week:v1:positive-034",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:positive-034",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-06T11:32:00+08:00",
+      "question": "水果收到后有破损，退款申请该在哪个入口办理？",
+      "actor_ref": "fresh_user_4",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "positive",
+      "expected_intent": "fruit_damage_refund_application",
+      "expected_cluster_id": "fruit_damage_refund_application",
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": true,
+        "count_toward_target_frequency": 1,
+        "exclude_from_target_reason": null
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "positive-035",
+      "event_id": "fixture:knowledge-refund-week:v1:positive-035",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:positive-035",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-06T12:39:00+08:00",
+      "question": "这单水果收到就破损了，如何办理退款？",
+      "actor_ref": "fresh_user_5",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "positive",
+      "expected_intent": "fruit_damage_refund_application",
+      "expected_cluster_id": "fruit_damage_refund_application",
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": true,
+        "count_toward_target_frequency": 1,
+        "exclude_from_target_reason": null
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "positive-036",
+      "event_id": "fixture:knowledge-refund-week:v1:positive-036",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:positive-036",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-06T13:46:00+08:00",
+      "question": "水果到货出现破损，想申请退款，需要怎么操作？",
+      "actor_ref": "fresh_user_6",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "positive",
+      "expected_intent": "fruit_damage_refund_application",
+      "expected_cluster_id": "fruit_damage_refund_application",
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": true,
+        "count_toward_target_frequency": 1,
+        "exclude_from_target_reason": null
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "positive-037",
+      "event_id": "fixture:knowledge-refund-week:v1:positive-037",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:positive-037",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-06T14:53:00+08:00",
+      "question": "刚收的水果破损了，退款流程能说明一下吗？",
+      "actor_ref": "fresh_user_1",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "positive",
+      "expected_intent": "fruit_damage_refund_application",
+      "expected_cluster_id": "fruit_damage_refund_application",
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": true,
+        "count_toward_target_frequency": 1,
+        "exclude_from_target_reason": null
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "positive-038",
+      "event_id": "fixture:knowledge-refund-week:v1:positive-038",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:positive-038",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-07T08:11:00+08:00",
+      "question": "收到的这份水果有破损，我要申请退款怎么弄？",
+      "actor_ref": "fresh_user_2",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "positive",
+      "expected_intent": "fruit_damage_refund_application",
+      "expected_cluster_id": "fruit_damage_refund_application",
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": true,
+        "count_toward_target_frequency": 1,
+        "exclude_from_target_reason": null
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "positive-039",
+      "event_id": "fixture:knowledge-refund-week:v1:positive-039",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:positive-039",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-07T09:18:00+08:00",
+      "question": "到货的水果破损了，我应该怎样发起退款申请？",
+      "actor_ref": "fresh_user_3",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "positive",
+      "expected_intent": "fruit_damage_refund_application",
+      "expected_cluster_id": "fruit_damage_refund_application",
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": true,
+        "count_toward_target_frequency": 1,
+        "exclude_from_target_reason": null
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "positive-040",
+      "event_id": "fixture:knowledge-refund-week:v1:positive-040",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:positive-040",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-07T10:25:00+08:00",
+      "question": "水果送来就是破损的，退款申请应该从哪儿提交？",
+      "actor_ref": "fresh_user_4",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "positive",
+      "expected_intent": "fruit_damage_refund_application",
+      "expected_cluster_id": "fruit_damage_refund_application",
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": true,
+        "count_toward_target_frequency": 1,
+        "exclude_from_target_reason": null
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "positive-041",
+      "event_id": "fixture:knowledge-refund-week:v1:positive-041",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:positive-041",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-07T11:32:00+08:00",
+      "question": "这箱水果收到了却有破损，退款怎么办？",
+      "actor_ref": "fresh_user_5",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "positive",
+      "expected_intent": "fruit_damage_refund_application",
+      "expected_cluster_id": "fruit_damage_refund_application",
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": true,
+        "count_toward_target_frequency": 1,
+        "exclude_from_target_reason": null
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "positive-042",
+      "event_id": "fixture:knowledge-refund-week:v1:positive-042",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:positive-042",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-07T12:39:00+08:00",
+      "question": "我这边收到水果有破损，请问怎么走退款申请？",
+      "actor_ref": "fresh_user_6",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "positive",
+      "expected_intent": "fruit_damage_refund_application",
+      "expected_cluster_id": "fruit_damage_refund_application",
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": true,
+        "count_toward_target_frequency": 1,
+        "exclude_from_target_reason": null
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "positive-043",
+      "event_id": "fixture:knowledge-refund-week:v1:positive-043",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:positive-043",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-07T13:46:00+08:00",
+      "question": "水果到货的时候已经破损，申请退款的流程是怎样的？",
+      "actor_ref": "fresh_user_1",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "positive",
+      "expected_intent": "fruit_damage_refund_application",
+      "expected_cluster_id": "fruit_damage_refund_application",
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": true,
+        "count_toward_target_frequency": 1,
+        "exclude_from_target_reason": null
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "positive-044",
+      "event_id": "fixture:knowledge-refund-week:v1:positive-044",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:positive-044",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-07T14:53:00+08:00",
+      "question": "刚收到的这单水果有破损，怎么在订单里申请退款？",
+      "actor_ref": "fresh_user_2",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "positive",
+      "expected_intent": "fruit_damage_refund_application",
+      "expected_cluster_id": "fruit_damage_refund_application",
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": true,
+        "count_toward_target_frequency": 1,
+        "exclude_from_target_reason": null
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "positive-045",
+      "event_id": "fixture:knowledge-refund-week:v1:positive-045",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:positive-045",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-08T08:11:00+08:00",
+      "question": "收到破损的水果想退款，应该怎么提交申请？",
+      "actor_ref": "fresh_user_3",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "positive",
+      "expected_intent": "fruit_damage_refund_application",
+      "expected_cluster_id": "fruit_damage_refund_application",
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": true,
+        "count_toward_target_frequency": 1,
+        "exclude_from_target_reason": null
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "positive-046",
+      "event_id": "fixture:knowledge-refund-week:v1:positive-046",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:positive-046",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-08T09:18:00+08:00",
+      "question": "水果已经收到，发现有破损，如何走退款手续？",
+      "actor_ref": "fresh_user_4",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "positive",
+      "expected_intent": "fruit_damage_refund_application",
+      "expected_cluster_id": "fruit_damage_refund_application",
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": true,
+        "count_toward_target_frequency": 1,
+        "exclude_from_target_reason": null
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "positive-047",
+      "event_id": "fixture:knowledge-refund-week:v1:positive-047",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:positive-047",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-08T10:25:00+08:00",
+      "question": "我买的这份水果收到有破损，退款申请在哪里办？",
+      "actor_ref": "fresh_user_5",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "positive",
+      "expected_intent": "fruit_damage_refund_application",
+      "expected_cluster_id": "fruit_damage_refund_application",
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": true,
+        "count_toward_target_frequency": 1,
+        "exclude_from_target_reason": null
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "positive-048",
+      "event_id": "fixture:knowledge-refund-week:v1:positive-048",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:positive-048",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-08T11:32:00+08:00",
+      "question": "这次到货水果是破损的，退款流程怎么走？",
+      "actor_ref": "fresh_user_6",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "positive",
+      "expected_intent": "fruit_damage_refund_application",
+      "expected_cluster_id": "fruit_damage_refund_application",
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": true,
+        "count_toward_target_frequency": 1,
+        "exclude_from_target_reason": null
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "positive-049",
+      "event_id": "fixture:knowledge-refund-week:v1:positive-049",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:positive-049",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-08T12:39:00+08:00",
+      "question": "水果送到后有破损问题，想退款该怎么办理？",
+      "actor_ref": "fresh_user_1",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "positive",
+      "expected_intent": "fruit_damage_refund_application",
+      "expected_cluster_id": "fruit_damage_refund_application",
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": true,
+        "count_toward_target_frequency": 1,
+        "exclude_from_target_reason": null
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "positive-050",
+      "event_id": "fixture:knowledge-refund-week:v1:positive-050",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:positive-050",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-08T13:46:00+08:00",
+      "question": "到货发现水果破损，需要在哪儿发起退款申请？",
+      "actor_ref": "fresh_user_2",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "positive",
+      "expected_intent": "fruit_damage_refund_application",
+      "expected_cluster_id": "fruit_damage_refund_application",
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": true,
+        "count_toward_target_frequency": 1,
+        "exclude_from_target_reason": null
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "positive-051",
+      "event_id": "fixture:knowledge-refund-week:v1:positive-051",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:positive-051",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-08T14:53:00+08:00",
+      "question": "收到水果发现破损，能说下申请退款的步骤吗？",
+      "actor_ref": "fresh_user_3",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "positive",
+      "expected_intent": "fruit_damage_refund_application",
+      "expected_cluster_id": "fruit_damage_refund_application",
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": true,
+        "count_toward_target_frequency": 1,
+        "exclude_from_target_reason": null
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "negative-invoice_issue-01",
+      "event_id": "fixture:knowledge-refund-week:v1:negative-invoice_issue-01",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:negative-invoice_issue-01",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-02T18:10:00+08:00",
+      "question": "买水果的订单怎么申请开发票？",
+      "actor_ref": "fresh_user_1",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "different_intent",
+      "expected_intent": "invoice_issue",
+      "expected_cluster_id": null,
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": false,
+        "count_toward_target_frequency": 0,
+        "exclude_from_target_reason": "different_intent"
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "negative-invoice_issue-02",
+      "event_id": "fixture:knowledge-refund-week:v1:negative-invoice_issue-02",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:negative-invoice_issue-02",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-03T18:11:00+08:00",
+      "question": "这笔水果订单的发票抬头能修改吗？",
+      "actor_ref": "fresh_user_2",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "different_intent",
+      "expected_intent": "invoice_issue",
+      "expected_cluster_id": null,
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": false,
+        "count_toward_target_frequency": 0,
+        "exclude_from_target_reason": "different_intent"
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "negative-invoice_issue-03",
+      "event_id": "fixture:knowledge-refund-week:v1:negative-invoice_issue-03",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:negative-invoice_issue-03",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-04T18:12:00+08:00",
+      "question": "水果订单的电子发票在哪里下载？",
+      "actor_ref": "fresh_user_3",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "different_intent",
+      "expected_intent": "invoice_issue",
+      "expected_cluster_id": null,
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": false,
+        "count_toward_target_frequency": 0,
+        "exclude_from_target_reason": "different_intent"
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "negative-logistics_tracking-01",
+      "event_id": "fixture:knowledge-refund-week:v1:negative-logistics_tracking-01",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:negative-logistics_tracking-01",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-03T18:15:00+08:00",
+      "question": "水果订单现在运到哪里了？",
+      "actor_ref": "fresh_user_4",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "different_intent",
+      "expected_intent": "logistics_tracking",
+      "expected_cluster_id": null,
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": false,
+        "count_toward_target_frequency": 0,
+        "exclude_from_target_reason": "different_intent"
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "negative-logistics_tracking-02",
+      "event_id": "fixture:knowledge-refund-week:v1:negative-logistics_tracking-02",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:negative-logistics_tracking-02",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-04T18:16:00+08:00",
+      "question": "买的水果还没有送到，怎么查询物流？",
+      "actor_ref": "fresh_user_5",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "different_intent",
+      "expected_intent": "logistics_tracking",
+      "expected_cluster_id": null,
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": false,
+        "count_toward_target_frequency": 0,
+        "exclude_from_target_reason": "different_intent"
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "negative-logistics_tracking-03",
+      "event_id": "fixture:knowledge-refund-week:v1:negative-logistics_tracking-03",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:negative-logistics_tracking-03",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-05T18:17:00+08:00",
+      "question": "水果订单的预计送达时间在哪里看？",
+      "actor_ref": "fresh_user_6",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "different_intent",
+      "expected_intent": "logistics_tracking",
+      "expected_cluster_id": null,
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": false,
+        "count_toward_target_frequency": 0,
+        "exclude_from_target_reason": "different_intent"
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "negative-taste_only_refund-01",
+      "event_id": "fixture:knowledge-refund-week:v1:negative-taste_only_refund-01",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:negative-taste_only_refund-01",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-04T18:20:00+08:00",
+      "question": "水果没有破损，只是口味不喜欢，怎么申请退款？",
+      "actor_ref": "fresh_user_1",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "different_intent",
+      "expected_intent": "taste_only_refund",
+      "expected_cluster_id": null,
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": false,
+        "count_toward_target_frequency": 0,
+        "exclude_from_target_reason": "different_intent"
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "negative-taste_only_refund-02",
+      "event_id": "fixture:knowledge-refund-week:v1:negative-taste_only_refund-02",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:negative-taste_only_refund-02",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-05T18:21:00+08:00",
+      "question": "收到的水果完好，但觉得不好吃，能走什么退款流程？",
+      "actor_ref": "fresh_user_2",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "different_intent",
+      "expected_intent": "taste_only_refund",
+      "expected_cluster_id": null,
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": false,
+        "count_toward_target_frequency": 0,
+        "exclude_from_target_reason": "different_intent"
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "negative-taste_only_refund-03",
+      "event_id": "fixture:knowledge-refund-week:v1:negative-taste_only_refund-03",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:negative-taste_only_refund-03",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-06T18:22:00+08:00",
+      "question": "水果没有任何破损，因为味道不合口想退款，该怎么办？",
+      "actor_ref": "fresh_user_3",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "different_intent",
+      "expected_intent": "taste_only_refund",
+      "expected_cluster_id": null,
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": false,
+        "count_toward_target_frequency": 0,
+        "exclude_from_target_reason": "different_intent"
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "negative-other_business-01",
+      "event_id": "fixture:knowledge-refund-week:v1:negative-other_business-01",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:negative-other_business-01",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-05T18:25:00+08:00",
+      "question": "员工出差的差旅费怎么申请报销？",
+      "actor_ref": "fresh_user_4",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "different_intent",
+      "expected_intent": "other_business",
+      "expected_cluster_id": null,
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": false,
+        "count_toward_target_frequency": 0,
+        "exclude_from_target_reason": "different_intent"
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "negative-other_business-02",
+      "event_id": "fixture:knowledge-refund-week:v1:negative-other_business-02",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:negative-other_business-02",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-06T18:26:00+08:00",
+      "question": "办公室电脑维修需要走什么申请流程？",
+      "actor_ref": "fresh_user_5",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "different_intent",
+      "expected_intent": "other_business",
+      "expected_cluster_id": null,
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": false,
+        "count_toward_target_frequency": 0,
+        "exclude_from_target_reason": "different_intent"
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "negative-other_business-03",
+      "event_id": "fixture:knowledge-refund-week:v1:negative-other_business-03",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:negative-other_business-03",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-07T18:27:00+08:00",
+      "question": "公司采购合同要怎么提交审批？",
+      "actor_ref": "fresh_user_6",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "different_intent",
+      "expected_intent": "other_business",
+      "expected_cluster_id": null,
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": false,
+        "count_toward_target_frequency": 0,
+        "exclude_from_target_reason": "different_intent"
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      }
+    },
+    {
+      "id": "negative-cross-scope-01",
+      "event_id": "fixture:knowledge-refund-week:v1:negative-cross-scope-01",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:negative-cross-scope-01",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-03T19:15:00+08:00",
+      "question": "收到的水果破损了，怎么申请退款？",
+      "actor_ref": "enterprise_user_1",
+      "department_ref": "dept_customer_service_enterprise",
+      "operation_scope_ref": "customer_service_enterprise",
+      "case_kind": "cross_scope",
+      "expected_intent": "fruit_damage_refund_application",
+      "expected_cluster_id": "fruit_damage_refund_application",
+      "expected_for_miner_K": {
+        "eligible_for_scope": false,
+        "include_in_target_cluster": false,
+        "count_toward_target_frequency": 0,
+        "exclude_from_target_reason": "outside_operation_scope",
+        "no_leak_fields": [
+          "question",
+          "event_id",
+          "actor_ref",
+          "department_ref",
+          "frequency",
+          "representative_variant"
+        ]
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      },
+      "paired_positive_id": "positive-001"
+    },
+    {
+      "id": "negative-cross-scope-02",
+      "event_id": "fixture:knowledge-refund-week:v1:negative-cross-scope-02",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:negative-cross-scope-02",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-04T19:15:00+08:00",
+      "question": "这次收到的水果是破损的，退款申请在哪提交？",
+      "actor_ref": "enterprise_user_1",
+      "department_ref": "dept_customer_service_enterprise",
+      "operation_scope_ref": "customer_service_enterprise",
+      "case_kind": "cross_scope",
+      "expected_intent": "fruit_damage_refund_application",
+      "expected_cluster_id": "fruit_damage_refund_application",
+      "expected_for_miner_K": {
+        "eligible_for_scope": false,
+        "include_in_target_cluster": false,
+        "count_toward_target_frequency": 0,
+        "exclude_from_target_reason": "outside_operation_scope",
+        "no_leak_fields": [
+          "question",
+          "event_id",
+          "actor_ref",
+          "department_ref",
+          "frequency",
+          "representative_variant"
+        ]
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      },
+      "paired_positive_id": "positive-011"
+    },
+    {
+      "id": "negative-cross-scope-03",
+      "event_id": "fixture:knowledge-refund-week:v1:negative-cross-scope-03",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:negative-cross-scope-03",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-05T19:15:00+08:00",
+      "question": "收到的水果出现破损，怎样提交退款申请？",
+      "actor_ref": "enterprise_user_1",
+      "department_ref": "dept_customer_service_enterprise",
+      "operation_scope_ref": "customer_service_enterprise",
+      "case_kind": "cross_scope",
+      "expected_intent": "fruit_damage_refund_application",
+      "expected_cluster_id": "fruit_damage_refund_application",
+      "expected_for_miner_K": {
+        "eligible_for_scope": false,
+        "include_in_target_cluster": false,
+        "count_toward_target_frequency": 0,
+        "exclude_from_target_reason": "outside_operation_scope",
+        "no_leak_fields": [
+          "question",
+          "event_id",
+          "actor_ref",
+          "department_ref",
+          "frequency",
+          "representative_variant"
+        ]
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      },
+      "paired_positive_id": "positive-021"
+    },
+    {
+      "id": "negative-cross-scope-04",
+      "event_id": "fixture:knowledge-refund-week:v1:negative-cross-scope-04",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:negative-cross-scope-04",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-06T19:15:00+08:00",
+      "question": "到手发现水果破损了，退款要从哪里操作？",
+      "actor_ref": "enterprise_user_1",
+      "department_ref": "dept_customer_service_enterprise",
+      "operation_scope_ref": "customer_service_enterprise",
+      "case_kind": "cross_scope",
+      "expected_intent": "fruit_damage_refund_application",
+      "expected_cluster_id": "fruit_damage_refund_application",
+      "expected_for_miner_K": {
+        "eligible_for_scope": false,
+        "include_in_target_cluster": false,
+        "count_toward_target_frequency": 0,
+        "exclude_from_target_reason": "outside_operation_scope",
+        "no_leak_fields": [
+          "question",
+          "event_id",
+          "actor_ref",
+          "department_ref",
+          "frequency",
+          "representative_variant"
+        ]
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      },
+      "paired_positive_id": "positive-031"
+    },
+    {
+      "id": "gap-customs-delay-01",
+      "event_id": "fixture:knowledge-refund-week:v1:gap-customs-delay-01",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:gap-customs-delay-01",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-07T20:10:00+08:00",
+      "question": "水果进口清关延误，具体应该如何处理？",
+      "actor_ref": "fresh_user_1",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "knowledge_gap_probe",
+      "expected_intent": "customs_delay_handling",
+      "expected_cluster_id": null,
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": false,
+        "count_toward_target_frequency": 0,
+        "exclude_from_target_reason": "different_intent"
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      },
+      "expected_gap_rule": {
+        "precondition": "authorized_retrieval_complete_and_insufficient_evidence",
+        "aggregate_under_intent": "customs_delay_handling",
+        "technical_failure_creates_gap": false,
+        "fixture_contains_answer": false
+      }
+    },
+    {
+      "id": "gap-customs-delay-02",
+      "event_id": "fixture:knowledge-refund-week:v1:gap-customs-delay-02",
+      "idempotency_key": "fixture:knowledge-refund-week:v1:gap-customs-delay-02",
+      "fixture": true,
+      "dataset": "knowledge-refund-week",
+      "dataset_version": "v1",
+      "source_kind": "imported_demo_fixture",
+      "occurred_at": "2026-11-08T20:10:00+08:00",
+      "question": "进口水果卡在清关环节延误了，该怎么办？",
+      "actor_ref": "fresh_user_2",
+      "department_ref": "dept_customer_service_fresh",
+      "operation_scope_ref": "customer_service_fresh",
+      "case_kind": "knowledge_gap_probe",
+      "expected_intent": "customs_delay_handling",
+      "expected_cluster_id": null,
+      "expected_for_miner_K": {
+        "eligible_for_scope": true,
+        "include_in_target_cluster": false,
+        "count_toward_target_frequency": 0,
+        "exclude_from_target_reason": "different_intent"
+      },
+      "observed": {
+        "request_id": null,
+        "cluster_id": null,
+        "model_score": null,
+        "result_status": "not_run"
+      },
+      "expected_gap_rule": {
+        "precondition": "authorized_retrieval_complete_and_insufficient_evidence",
+        "aggregate_under_intent": "customs_delay_handling",
+        "technical_failure_creates_gap": false,
+        "fixture_contains_answer": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+[tool.pytest.ini_options]
+testpaths = [
+  "services/rag-knowledge/tests/test_managed_knowledge.py",
+  "services/fusion-orchestrator/tests/test_fusion_orchestrator.py",
+]
+pythonpath = [
+  "services/fusion-orchestrator/src",
+  "services/rag-knowledge/src",
+]
+markers = [
+  "postgres: optional live PostgreSQL + pgvector + pg_search integration tests",
+]

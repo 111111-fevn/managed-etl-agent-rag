@@ -1,0 +1,22 @@
+"""Compatibility imports for audioTranscriptionAndVideoUnderstanding."""
+from ..audioTranscriptionAndVideoUnderstanding import (
+    AUDIO_FORMATS,
+    VIDEO_FORMATS,
+    VIDEO_PROMPT_VERSION,
+    ConversionResult,
+    Diagnostic,
+    MediaError,
+    ProcessingOptions,
+    Segment,
+    Source,
+    StepFunClient,
+    StepFunConfig,
+    StepFunError,
+    __all__,
+    assemble_result,
+    convert_bytes,
+    convert_file,
+    prepare,
+    probe,
+    resolve_config,
+)

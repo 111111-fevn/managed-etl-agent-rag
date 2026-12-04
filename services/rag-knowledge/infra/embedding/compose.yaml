@@ -1,0 +1,57 @@
+name: kb-embedding
+
+services:
+  embedding:
+    # Existing local CPU image, pinned to the tested 1.8.3 build.
+    image: ghcr.io/huggingface/text-embeddings-inference:cpu-1.8@sha256:8de25e75ce39617f17f2f6c77d60a4f75b65e779ed5005420eb1400072a15c1c
+    pull_policy: never
+    container_name: kb-bge-m3-tei
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:18081:80"
+    environment:
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      OMP_NUM_THREADS: "4"
+      MKL_NUM_THREADS: "4"
+      RAYON_NUM_THREADS: "4"
+    volumes:
+      - type: bind
+        source: ${BGE_MODEL_PATH:?Set BGE_MODEL_PATH to the copied local bge-m3 directory}
+        target: /model
+        read_only: true
+        bind:
+          create_host_path: false
+      # Limit accepted token length without changing source/model weights or truncating input.
+      - type: bind
+        source: ./sentence_bert_config.json
+        target: /model/sentence_bert_config.json
+        read_only: true
+        bind:
+          create_host_path: false
+    command:
+      - --model-id
+      - /model
+      - --hostname
+      - 0.0.0.0
+      - --pooling
+      - cls
+      - --dtype
+      - float32
+      - --max-batch-tokens
+      - "512"
+      - --max-batch-requests
+      - "8"
+      - --max-client-batch-size
+      - "8"
+      - --max-concurrent-requests
+      - "8"
+      - --tokenization-workers
+      - "2"
+      - --json-output
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://127.0.0.1:80/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
